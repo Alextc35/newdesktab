@@ -192,12 +192,18 @@ Its cropped viewBox leaves only a small transparent margin around the mark.
 Browser tests and Store screenshots use the same Node loopback server. Packaging
 requires Python 3.9 or newer; if your platform calls it `python` or `py`, invoke
 that interpreter with `scripts/package-extension.py` instead of the npm alias.
-Before submission, verify Chrome Sync between two real browser profiles/devices
-and open the unpacked ZIP in Brave. Automated tests cover data merging and browser
-storage, but do not verify propagation through Google's profile service.
+Before submission, verify Sync between two real Chrome profiles/devices and,
+when changing Edge support, between two desktop Edge profiles/devices. Enable
+native profile Sync and **Extensions** on each device with the same account and
+extension ID. Chrome and Edge use separate services. Also open the unpacked ZIP
+in Brave and verify that Sync stays unavailable. Automated tests cover data
+merging and browser storage, but do not verify propagation through either
+provider's profile service. See the [Sync diagnostics](../development/DEVELOPMENT.md#verify-sync).
 
 When running `test:extension` against installed Google Chrome 137 or newer, set
 `NEWDESKTAB_EXTENSION_CDP=1` as well as `NEWDESKTAB_BROWSER_PATH` and
 `NEWDESKTAB_EXTENSION_PATH`. The test loads the package through DevTools in a
 fresh temporary profile. Chromium, Chrome for Testing and Brave use the default
-loading path. Record the browsers and versions in `RELEASE_REVIEW.md`.
+loading path. Record the browsers, versions and results in the current release's
+section of [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md); the existing release
+review retains its historical scope.

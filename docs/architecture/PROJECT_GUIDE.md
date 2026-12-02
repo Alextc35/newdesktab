@@ -10,7 +10,7 @@ individual contracts in greater detail.
 > **Product:** New DeskTab<br>
 > **Application:** Chromium Manifest V3 extension<br>
 > **Technology:** JavaScript ES modules, native HTML and CSS<br>
-> **Reference release:** 1.1.2 (public data schema 2)
+> **Reference release:** 1.2.0 (public data schema 2)
 
 All source paths below are relative to `src/` unless they explicitly begin with
 `src/`, `tests/` or `scripts/`.
@@ -20,7 +20,8 @@ All source paths below are relative to `src/` unless they explicitly begin with
 New DeskTab replaces the browser's new-tab page with a visual workspace for
 bookmarks, folders and bundled widgets. Each workspace has an independent layout.
 The extension has no backend of its own. Workspace data uses the browser profile's
-`chrome.storage.local` or, in supported Google Chrome, `chrome.storage.sync`.
+`chrome.storage.local` or, in supported Google Chrome and desktop Microsoft Edge,
+`chrome.storage.sync`.
 Local media and device preferences have separate device-only storage.
 
 ```text
@@ -134,7 +135,7 @@ parser reads a separate inert document; imported markup never enters the UI.
 ```text
 domain/
 ├── bookmarks/      bookmark identity, URL, appearance and presets
-├── folders/        folder rules and internal layout
+├── folders/        folder rules, appearance presets and internal layout
 ├── recycle-bin/    entries, restoration and expiry
 ├── settings/       portable preferences, language catalog and media rules
 └── workspaces/     workspace identity and navigation
@@ -251,7 +252,7 @@ choice as optional `devicePreferences.dailyTipsEnabled` metadata. It stays out
 of Sync and application data; older backups retain the current choice. Tip
 history and the last offered day remain on the device and outside backups.
 
-Release 1.1.2 retains `schemaVersion: 2`, introduced in 1.1.0 for nested folders
+Release 1.2.0 retains `schemaVersion: 2`, introduced in 1.1.0 for nested folders
 and recycled folder trees. Public schema 1 migrates on load; pre-release
 development snapshots are unsupported. New profiles start with empty
 bookmark, folder and widget collections. Future versioned schemas are rejected
@@ -274,6 +275,12 @@ Missing, cyclic or cross-workspace parents are repaired during normalization.
 
 Appearance presets contain visual fields only. They never carry identity,
 URL, timestamps, membership or placement.
+`settings.bookmarkDefault` and `settings.folderDefault` define each item's new-item
+appearance; `settings.bookmarkPresets` and `settings.folderPresets` are separate
+named libraries. Default editors use Library then Style; regular editors use
+General, Style and an apply-only Library. Loading a named style changes only the
+editor draft until the item is saved. The folder-default preview uses a bundled
+sample bookmark without adding a persisted item.
 
 ### Widget instances
 
@@ -501,8 +508,8 @@ progress stays in the import button instead of adding a status block.
 Bookmarks-bar children are placed directly on Main. Other populated browser
 roots keep their folders; empty native roots are omitted. With no populated
 toolbar, a single populated browser root containing only links is flattened.
-User subfolders are preserved, and imported folders have a transparent outer
-background. New desktop items fill free cells left to right and top to bottom,
+User subfolders are preserved, and imported folders use the configured folder
+default appearance. New desktop items fill free cells left to right and top to bottom,
 avoiding existing items. Unchanged source items are not duplicated on reimport.
 When all imported roots cannot fit, an overflow folder contains them; no free
 cell for that folder produces `MAIN_WORKSPACE_FULL` before state changes.
@@ -538,15 +545,19 @@ newly staged local files rather than leaving partial changes.
 
 ## 9. Persistence, Sync and concurrency
 
-Local is the initial mode and uses `chrome.storage.local`. Sync is enabled only
-when `platform/browser/browserCapabilities.js` recognizes supported Google
-Chrome. `platform/sync/syncTransport.js` serializes versioned data into
-quota-safe `chrome.storage.sync` chunks.
+Local is the initial mode and uses `chrome.storage.local`. Sync is enabled when
+`platform/browser/browserCapabilities.js` recognizes supported Google Chrome or
+desktop Microsoft Edge. Each browser uses its own profile account and sync
+service; there is no cross-browser transport. Each device must have native
+profile Sync and extension synchronization enabled, with the same account and
+extension ID. Selecting the extension's Sync mode cannot activate browser-profile
+Sync. `platform/sync/syncTransport.js` serializes versioned data into quota-safe
+`chrome.storage.sync` chunks; accepting a write locally does not prove remote delivery.
 
 The manifest declares `storage`, `unlimitedStorage`, `activeTab` and `bookmarks`.
 `bookmarks` permits native tree detection/import; the source bookmarks are never
 edited. `unlimitedStorage` supports large Local collections, but does not change
-Chrome Sync's approximately 100 KB total quota. Browser imports preflight that
+`storage.sync`'s approximately 100 KB total quota. Browser imports preflight that
 quota and fail before committing oversized data. The favicon provider retains
 the restricted host permission `https://t3.gstatic.com/*`.
 
@@ -604,7 +615,7 @@ loads bundled dictionaries and does not call translation services.
 
 `platform/images/localImages.js` and `localVideos.js` resolve device-local media.
 Shared state can retain references, but local binary files are not sent through
-Chrome Sync. Complete backups carry referenced media when exported; their ZIP
+browser Sync. Complete backups carry referenced media when exported; their ZIP
 container belongs to `platform/backup/backupArchive.js`.
 
 ## 11. Add a bundled widget

@@ -31,6 +31,11 @@ The 1.1.1 Spanish correction uses “Principal”, matching `workspace.main`, in
 import prompts, release notes and the shared Spanish manual. Keep the same
 workspace name consistent across each locale's related messages.
 
+Version 1.2.0 adds folder-default and style-library messages plus browser-specific
+Sync copy. Keep bookmark and folder libraries distinct, and preserve the separate
+Chrome, Edge and unavailable-browser descriptions. The Sync card should name only
+the detected supported browser; the general manual can explain both services.
+
 `node scripts/generate-locales.mjs` generates the additional catalogs from
 English using Google Translate during development. It preserves brands,
 variables and manual destinations, and caches translated strings under

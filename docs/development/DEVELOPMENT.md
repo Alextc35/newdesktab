@@ -15,8 +15,9 @@ npm ci
 npm run check
 ```
 
-To open the source extension, enable Developer mode in `chrome://extensions` or
-`brave://extensions`, choose **Load unpacked**, and select the repository root.
+To open the source extension, enable Developer mode in `chrome://extensions`,
+`edge://extensions` or `brave://extensions`, choose **Load unpacked**, and select
+the repository root.
 Chrome/Chromium 123 or newer is required. Open a new tab. After editing source
 files, reload the extension and the affected tab.
 
@@ -59,7 +60,7 @@ packaging and smoke tests of both extracted Store and developer packages. See
 
 ### Bookmark import, folder trees and schema changes
 
-Release 1.1.2 retains public data schema 2, introduced in 1.1.0 and defined by
+Release 1.2.0 retains public data schema 2, introduced in 1.1.0 and defined by
 `DATA_SCHEMA_VERSION` in
 [`schemaVersion.js`](../../src/platform/storage/schemaVersion.js). Public schema 1
 data migrates on load. Use the constant for current-schema fixtures and
@@ -90,7 +91,7 @@ fixtures simulate native APIs and do not prove access to a real user profile.
 
 The manifest includes `bookmarks` for read-only native import and
 `unlimitedStorage` for large Local collections. Native Chrome bookmarks are never
-changed. Unlimited Local storage does not increase Chrome Sync's approximately
+changed. Unlimited Local storage does not increase browser Sync's approximately
 100 KB total quota; exercise quota preflight and failed-persistence rollback
 when changing import persistence. Reloads and extension updates retain profile
 storage, while uninstalling removes extension-owned local data. Use exported
@@ -249,7 +250,29 @@ Chrome Web Store distribution provides that identity; development installs
 need a stable manifest key or a consistent packaging workflow.
 
 Automated tests exercise storage behavior, formats and change reconciliation.
-Real Chrome Sync propagation must be checked using two Google Chrome profiles
-or devices with synchronization configured. Brave and other Chromium browsers
-use Local mode. The [user guide](../guide/USER_GUIDE.md) explains the options
-and limitations.
+Real propagation must be checked separately with two Google Chrome profiles/devices
+or two desktop Microsoft Edge profiles/devices:
+
+1. Sign in to the browser profile with the same Google or Microsoft account on
+   both devices. A website sign-in does not sign in the browser profile.
+2. Enable native profile Sync and its **Extensions** category on each device.
+3. Confirm the same extension ID in both extensions pages. For unpacked installs,
+   use the developer package, which preserves the stable manifest key.
+4. Select **Synchronized** in New DeskTab on both devices, make a small change on
+   one, and confirm its arrival on the other. Repeat in the opposite direction.
+
+In Edge, `edge://sync-internals` helps distinguish native-profile problems from
+extension storage problems. **Transport State: Disabled**, **Not signed in** or
+**Sync Feature Enabled: false** requires fixing the browser profile first.
+An active profile should report **Transport State: Active**, **Sync Feature
+Enabled: true** and **Extension settings: Running**. The datatype's entry count
+covers the profile's extension settings; it does not prove that a particular
+New DeskTab write reached another device.
+
+The automated harness covers browser detection and storage flows; it cannot
+establish that the account service transfers data. A successful local
+`chrome.storage.sync` write or the panel's last-update timestamp also does not
+prove server delivery: the browser can accept writes while offline or while
+profile Sync is inactive. Compare the resulting workspace on the second device.
+Chrome and Edge synchronize separately. Brave and other Chromium browsers use
+Local mode. The [user guide](../guide/USER_GUIDE.md) explains the options and limitations.

@@ -8,7 +8,7 @@ state, widget and shared boundaries. The former `ui/`, `core/`, `css/` and `js/`
 transition directories have been retired; every remaining module has an
 explicit tested owner directly under `src/`.
 
-This reference describes release 1.1.2 and public data schema 2. The refactoring
+This reference describes release 1.2.0 and public data schema 2. The refactoring
 milestones below are historical records; they do not override current contracts.
 
 ## Direction and dependency rules
@@ -373,6 +373,27 @@ This move is intentionally schema-neutral. The persisted `settings` object,
 live-preview behavior, storage-mode workflow and HTML/CSS contracts are
 unchanged. Feature-action tests protect partial updates and the recycle-bin
 placement side effect when its visibility is enabled.
+
+Bookmark and folder defaults have separate appearance-only libraries under
+`settings.bookmarkPresets` and `settings.folderPresets`. `folderSection.js`
+composes the production folder editor in preset mode; both item editors share
+`features/item-editor/presetLibrary.js` for library controls and listener cleanup.
+Applying a default persists it independently, while library edits remain in the
+Settings draft until Save. New folders, browser imports and bulk default styling
+use `settings.folderDefault`; existing folder appearances stay unchanged.
+Regular bookmark and folder editors expose a third Library tab with apply-only
+controls, reading their respective persisted libraries. Loading a preset updates
+the appearance draft and participates in editor undo/redo; the item's Save action
+commits it. Default-appearance editors open Library before Style and retain the
+library-management controls. The shared controller cleans up both modes.
+Storage normalization supplies the additive fields without changing schema 2.
+Folder defaults and presets participate in device-image slots, backups and
+identity-based concurrent merges. Saving Settings reapplies folder-appearance
+draft changes onto the latest state so updates received while it was open survive.
+The folder-default preview supplies a synthetic bookmark with the bundled New
+DeskTab logo when bookmark previews are enabled; it is never saved as workspace
+data. Production folder thumbnails retain bookmark fallback backgrounds and icon
+inversion, including when the folder's own fill is transparent.
 
 ## Search feature boundary
 
@@ -783,8 +804,8 @@ legacy persisted fields only through `workspaceSelectors.js`.
 `src/domain/settings/gridInteractionModes.js` owns the persisted drag and
 resize contracts and normalizes missing or unknown values to safe defaults.
 `src/platform/browser/browserCapabilities.js` keeps browser detection out of
-Settings and only enables synchronized storage for tested, branded Google
-Chrome environments.
+Settings and enables synchronized storage for Google Chrome and desktop
+Microsoft Edge environments.
 
 `src/state/appStore.js` owns live state, subscriptions and the persistence
 queue. `src/state/gridHistory.js` owns bounded grid-content undo/redo
@@ -923,7 +944,13 @@ notice preferences remain device-specific. Complete backups include the supporte
 workspace data, referenced media and the daily-tip enabled/disabled preference,
 not every device-only preference.
 
-`browserCapabilities.js` currently permits Sync only in Google Chrome. Brave
+`browserCapabilities.js` permits Sync in Google Chrome and desktop Microsoft Edge,
+detecting their specific browser identities before the Chrome-compatible fallback.
+Each uses its own browser account and sync service. Native profile Sync and its
+extension-settings datatype must be active on every participating device, with
+the same account and extension ID; the extension cannot enable profile Sync.
+A successful storage write confirms local acceptance by the browser API, not
+delivery to another device. Brave
 and unverified Chromium browsers stay in Local mode because exposing
 `chrome.storage.sync` does not guarantee that their profile service propagates
 NewDeskTab data. The storage facade exposes quota usage for both areas through
@@ -954,7 +981,7 @@ The complete JSON envelope, including the one nested in a ZIP, optionally carrie
 it through device-local storage after application-data persistence. Older backups
 without the flag retain the current choice. Daily-tip history and the last offered
 day stay out of backups; neither the flag nor history enters application data or
-Chrome Sync.
+browser Sync.
 
 `platform/backup/backupArchive.js` owns this container. Videos use ZIP STORE and
 256 KiB streams rather than base64. Blob output is browser managed; no entire
@@ -1063,7 +1090,7 @@ for errors and results instead of adding a redundant loading message.
 The manifest declares `bookmarks` for native tree access and `unlimitedStorage`
 for large Local collections, alongside `storage` and `activeTab`. It retains the
 favicon host permission `https://t3.gstatic.com/*`. `unlimitedStorage` does not
-raise Chrome Sync's approximately 100 KB total quota; an oversized synchronized
+raise browser Sync's approximately 100 KB total quota; an oversized synchronized
 import fails before committing and asks the user to use Local mode.
 
 ## UI coordination
@@ -1085,7 +1112,7 @@ The settings illustration uses a scoped colorful layout of one-by-one,
 two-by-one and one-by-two cards, with a clock in the grid and a bundled landscape
 inside the shared Multimedia folder artwork. Icons and captions keep the main
 grid's vertical alignment. These shapes and colors remain
-preview-only; the guide explains Chrome profile synchronization there.
+preview-only; the guide explains browser profile synchronization there.
 
 Bookmark favicon candidates are computed in `features/bookmarks/faviconOrigins.js`
 with a locally bundled public-suffix parser. Missing icons try parent origins down
@@ -1121,7 +1148,7 @@ reopen the guide over a settings draft without discarding it. Information keeps
 the project details and release history.
 `platform/storage/deviceOnboarding.js` atomically claims the first welcome with
 a Web Lock and stores offered/completed/dismissed status in a device-only key;
-it never enters application data, Chrome Sync or backups. This optional storage
+it never enters application data, browser Sync or backups. This optional storage
 read does not block startup. At widths of 600px or less, release notes, the guide,
 the manual and daily tips stay hidden, with a flash asking the user to widen the
 window. Pending introductions remain unclaimed and suspended panels resume when

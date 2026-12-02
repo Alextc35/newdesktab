@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Chrome &nbsp;·&nbsp; 52 languages &nbsp;·&nbsp; No account required
+  Chrome &amp; Edge &nbsp;·&nbsp; 52 languages &nbsp;·&nbsp; No account required
 </p>
 
 <p align="center">
@@ -50,7 +50,8 @@ spaces for work, study or whatever you are into.
 ## Make it yours
 
 Start with a few links, then shape the space around the way you use the web.
-Save favorite styles as presets and reuse them across your bookmarks.
+Choose default appearances for new bookmarks and folders, and save favorite
+styles in their separate preset libraries.
 
 <table>
   <tr>
@@ -76,8 +77,8 @@ Save favorite styles as presets and reuse them across your bookmarks.
   or folder. Existing favorites are identified in the popup.
 - **Edit with room to change your mind.** Select several bookmarks, move or style
   them together, and undo or redo workspace changes.
-- **Keep your bookmarks in sync.** Enable optional Chrome Sync to share bookmarks
-  and settings across your Google Chrome devices.
+- **Keep your workspace in sync.** Enable optional browser Sync to share bookmarks,
+  folders, workspaces and settings across your Chrome devices or your Edge devices.
 - **Keep a copy.** Export your New DeskTab bookmarks or make a complete backup,
   including the local media referenced by your workspace.
 - **Learn as you go.** A welcome guide, searchable manual and optional daily tips
@@ -94,9 +95,12 @@ Save favorite styles as presets and reuse them across your bookmarks.
 
 ## Get started
 
-The current release is **1.1.2**. See the [changelog](CHANGELOG.md) for the update details.
+The current source version is **1.2.0**; the published Chrome Web Store release is
+**1.1.2**. See the [changelog](CHANGELOG.md) and
+[release checklist](docs/releases/RELEASE_CHECKLIST.md) for changes and validation.
 
-Requires **Chrome / Chromium 123 or newer**, or a compatible Brave version.
+Requires **Chrome / Chromium 123 or newer**, a compatible Microsoft Edge version,
+or a compatible Brave version.
 To install only the extension files, generate a clean package first.
 Packaging requires **Node.js/npm and Python 3.9 or newer**. If you already have
 a generated extension ZIP, start at step 3.
@@ -119,7 +123,8 @@ a generated extension ZIP, start at step 3.
 
 3. Extract the generated `dist/newdesktab-<version>-dev.zip` into a folder you will
    keep on your computer.
-4. Open `chrome://extensions` in Chrome or `brave://extensions` in Brave.
+4. Open `chrome://extensions` in Chrome, `edge://extensions` in Edge, or
+   `brave://extensions` in Brave.
 5. Turn on **Developer mode**, choose **Load unpacked**, and select the
    **extracted folder containing `manifest.json`**.
 6. Open a new tab. Follow the welcome guide and optionally import your Chrome
@@ -141,9 +146,14 @@ The [user guide](docs/guide/USER_GUIDE.md) covers customization, shortcuts and b
 New DeskTab starts in **Local mode**, saving your workspace in your browser profile.
 It has no New DeskTab account, developer-operated backend or analytics.
 
-Optional **Chrome Sync** can share bookmark data and settings through your Google
-Chrome profile. Brave uses Local mode. Uploaded images and videos stay on the
-device; complete backups can carry referenced local media to another profile.
+Optional **browser Sync** can share bookmark data, folders, workspaces and settings
+through your Chrome profile and Google Account, or your Edge profile and Microsoft
+account. On every device, sign in to the browser profile, enable browser Sync and
+its **Extensions** category, and use the same account and extension ID. Selecting
+**Synchronized** in New DeskTab alone cannot activate browser-profile Sync.
+Chrome and Edge synchronize separately. Brave uses
+Local mode. Uploaded images and videos stay on the device; complete backups can
+carry referenced local media to another profile.
 
 Export a complete backup before changing installations. Uninstalling removes
 the extension's local data. To update an unpacked installation, replace its

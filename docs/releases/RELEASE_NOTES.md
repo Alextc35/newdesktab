@@ -2,6 +2,13 @@
 
 [Documentation index](../README.md) · [Localization](../development/LOCALIZATION.md) · [Publishing](CHROME_WEB_STORE.md)
 
+Version 1.2.0 adds folder defaults and preset libraries, a Library tab in
+bookmark and folder editors, and optional desktop Microsoft Edge synchronization.
+Folder-default previews use a local New DeskTab sample; actual folder previews
+preserve the fallback icon background, including when the folder fill is transparent.
+The [release checklist](RELEASE_CHECKLIST.md) records validation and publication
+status separately from the installed version's release-note content.
+
 The first eligible tab opened with a new version offers its release notes in a
 modal. Each version is offered once per browser profile, including the first
 installation. The 1.0.0 entry contains the author's story and thanks, six feature
@@ -81,7 +88,7 @@ version if a development environment simulates a version without a catalog entry
 profile when available. A hidden tab or a tab with another dialog waits for an
 eligible moment. Failed writes do not count as successfully recorded offers.
 
-This marker is excluded from Chrome Sync and workspace backups. Importing a
+This marker is excluded from browser Sync and workspace backups. Importing a
 backup, deleting workspace data or consulting history manually does not re-offer
 an already recorded release. Downgrading does not repeat it either. The marker
 is independent of the workspace data schema, currently version 2.

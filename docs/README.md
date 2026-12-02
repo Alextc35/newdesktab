@@ -8,11 +8,12 @@ release procedures. All documentation is maintained in English.
 
 New DeskTab is published on the [Chrome Web Store](https://chromewebstore.google.com/detail/new-desktab/inafkeeciknpocbamagdmdnbbfmpdlmp).
 
-The current release is **1.1.2**, with public data schema **2**. Its user guide
-covers Chrome/HTML import into Main, nested folders and navigation for large
-collections, with Keep bookmark size as the default window-resizing behavior.
-The schema-1 migration is automatic; versioned audit reports below
-retain their original findings.
+The current source version is **1.2.0**, with public data schema **2**; the
+published Chrome Web Store release remains **1.1.2**. The user guide includes
+separate bookmark and folder style libraries, folder previews and browser Sync
+in Google Chrome or desktop Microsoft Edge, alongside import and nested folders.
+The schema-1 migration is automatic. Versioned audit reports below retain their
+original findings; the release checklist records each candidate's validation.
 
 ## Find what you need
 

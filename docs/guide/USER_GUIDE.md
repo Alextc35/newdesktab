@@ -16,7 +16,7 @@ your workspace between browser profiles.
 - [Search and widgets](#search-and-widgets)
 - [Keyboard and pointer controls](#keyboard-and-pointer-controls)
 - [Themes, wallpapers and languages](#themes-wallpapers-and-languages)
-- [Local storage and Chrome Sync](#local-storage-and-chrome-sync)
+- [Local storage and browser Sync](#local-storage-and-browser-sync)
 - [Exports, backups and recovery](#exports-backups-and-recovery)
 - [Help and privacy](#help-and-privacy)
 
@@ -24,7 +24,7 @@ your workspace between browser profiles.
 
 New DeskTab requires Chrome 123 or newer, or a compatible Chromium-based browser.
 Brave works in Local mode. Optional cross-device synchronization is available
-only in supported Google Chrome.
+in supported Google Chrome and desktop Microsoft Edge.
 
 To install a clean extension package:
 
@@ -36,7 +36,7 @@ To install a clean extension package:
    The packaging script needs no development dependency installation.
 3. Extract `dist/newdesktab-<version>-dev.zip` into a permanent folder. If you already
    have a generated extension ZIP, start with this step.
-4. Open `chrome://extensions` or `brave://extensions`.
+4. Open `chrome://extensions`, `edge://extensions` or `brave://extensions`.
 5. Enable **Developer Mode**.
 6. Choose **Load unpacked** and select the extracted folder containing
    `manifest.json`.
@@ -84,7 +84,7 @@ Suggestions use the saved name and site's hostname locally. Search follows the
 interface language and ignores accents.
 
 The same catalog is available for folders, the recycle bin and default bookmark
-styles. Symbols follow the item's colors and appear consistently in the grid,
+and folder styles. Symbols follow the item's colors and appear consistently in the grid,
 lists and previews. Choosing the original folder artwork restores bookmark
 previews and its cover image.
 
@@ -92,8 +92,26 @@ For a bookmark's normal caption, **Style → Icon → Position** places its icon
 name at the bottom left or bottom right. The right-hand position puts the name
 before the icon. This choice is preserved in appearance presets and backups.
 
-Save a named appearance preset to reuse a style. Presets contain appearance
-only: applying one does not copy a bookmark's URL, identity or grid position.
+In **Settings → Bookmarks**, configure the default appearance separately for new
+bookmarks and new folders. Each editor includes its own **Library** for saving,
+loading and deleting named styles. **Apply** saves the default appearance; library
+changes are saved with the main Settings **Save** action. Existing items keep
+their appearance until you edit them or apply their configured default style.
+Newly imported bookmarks and folders also use their configured defaults.
+
+When editing a bookmark or folder, the third **Library** tab loads a saved style
+into the current draft. Preview the result, then **Save** to apply it or **Cancel**
+to discard it. These editors offer **General → Style → Library**; manage saved
+styles from Settings. Default-appearance editors open **Library** first,
+followed by **Style**.
+
+Presets contain appearance only: applying one preserves the item's name, URL,
+identity, folder membership and grid position.
+
+With **Show bookmark previews** enabled, the default-folder editor illustrates
+the result with the bundled New DeskTab logo. This sample is never added to your
+bookmarks. Actual folder previews preserve a bookmark logo's fallback background,
+including when the folder fill is transparent.
 
 ### Select and change several items
 
@@ -105,7 +123,7 @@ destination remain in their original workspace.
 
 For selections without widgets, the toolbar also duplicates bookmarks and
 whole folders or applies default styles. The style action applies the configured
-bookmark default to bookmarks and the built-in folder default to folders.
+bookmark default to bookmarks and the configured folder default to folders.
 Duplication and styling are disabled when a selection includes a widget.
 Deleted bookmarks and folders go to the recycle bin; widget deletion is
 permanent and requires confirmation.
@@ -211,7 +229,7 @@ permanent: it is not sent to the recycle bin and cannot be undone.
 
 These are the default shortcuts. The first five letter shortcuts can be changed
 under **Settings → Shortcuts**. Custom values are included in complete backups
-and synchronized shared settings when Chrome Sync is enabled.
+and synchronized shared settings when browser Sync is enabled.
 
 | Key or gesture | Action |
 | --- | --- |
@@ -281,7 +299,7 @@ choose a rotation interval to cycle through the ordered collection.
 
 Previews use the desktop's aspect ratio and a cover crop. Videos play muted and
 loop. Each local video can be up to **200 MiB** (shown as 200 MB in the interface).
-Local media files stay on this device, outside Chrome Sync.
+Local media files stay on this device, outside browser Sync.
 
 In Sync mode, a separate image or video URL provides a shared fallback. It is
 shown only when this device has no personal wallpaper and is not part of the
@@ -295,18 +313,21 @@ from Spain, Latin American Spanish and Brazilian Portuguese are among them.
 The welcome guide, help and release notes are localized too. Switching language
 does not call an online translation service.
 
-## Local storage and Chrome Sync
+## Local storage and browser Sync
 
 New DeskTab starts in **Local** mode. **Settings → Sync** offers:
 
 | Mode | Where data is stored |
 | --- | --- |
-| **Only on this device** | Inside this browser profile, using Chrome's local extension storage. |
-| **Synchronized** | In browser-managed Chrome Sync storage, according to the Google Chrome profile and Google Account configuration. |
+| **Only on this device** | Inside this browser profile, using local extension storage. |
+| **Synchronized** | In browser-managed Sync storage, according to your Chrome profile and Google Account or your Edge profile and Microsoft account. |
 
-Sync is enabled only in branded Google Chrome. Brave and other Chromium
-browsers remain usable in Local mode; their Sync option is disabled because
-cross-device propagation has not been reliable. See [the compatibility issue](https://github.com/Alextc35/newdesktab/issues/1).
+Sync is available in Google Chrome and desktop Microsoft Edge. The Sync panel
+names the detected browser. Use the same browser and account on each device,
+with native profile Sync and its **Extensions** category enabled on every device.
+Chrome and Edge synchronize separately. Brave
+and other Chromium browsers remain usable in Local mode; their Sync option
+stays disabled. See [the compatibility issue](https://github.com/Alextc35/newdesktab/issues/1).
 
 New DeskTab has no account system or backend of its own. The developer cannot
 access your synchronized workspace through the extension.
@@ -317,7 +338,13 @@ Complete backups include the current profile's trash entries.
 
 ### Enable, disable and monitor Sync
 
-When enabling Sync for the first time, local data is uploaded if that Chrome
+Before choosing **Synchronized**, sign in to the browser profile itself on both
+devices. In Edge, open `edge://settings/profiles/sync`, activate Sync and enable
+**Extensions** using the same Microsoft account. Signing in to a Microsoft
+website or choosing **Synchronized** in New DeskTab does not activate the browser's
+profile Sync. Check these settings separately on your desktop and laptop.
+
+When enabling Sync for the first time, local data is uploaded if that browser
 profile has no existing New DeskTab data. **If synchronized data already exists,
 it takes precedence** to avoid overwriting it. Export a complete backup before
 changing modes if you want to preserve the current workspace separately.
@@ -326,6 +353,13 @@ Returning to Local mode creates a local copy and leaves the synchronized copy
 in place. The Sync panel shows used, total and available capacity, save status
 and the latest synchronized update. Quota or persistence failures are reported
 in the interface; follow the retry notice when a write fails.
+
+The panel reports writes accepted by the browser's storage API; its last-update
+time does not confirm delivery to another device. If a change does not arrive,
+check that profile Sync is active on both devices, that **Extensions** is enabled
+and that both installations have the same extension ID. A disconnected profile
+can still accept extension storage writes locally. See
+[Sync diagnostics](../development/DEVELOPMENT.md#verify-sync) for Edge's native status.
 
 An open New DeskTab page displays a brief message when data arrives from another
 synchronized device. Writes from the current device do not trigger that local
@@ -381,7 +415,7 @@ The standard confirmation appears before writing the selected data. On success,
 the import dialog closes automatically and a flash reports the saved result.
 While saving, progress appears in the import button without an extra loading block.
 Unsupported link protocols are skipped and reported. Large collections may
-exceed Chrome Sync's storage allowance; switch DeskTab to Local mode and retry.
+exceed the browser's Sync storage allowance; switch DeskTab to Local mode and retry.
 
 On a new profile, the first welcome guide leads to this same import offer when
 supported Chrome bookmarks are detected. You can choose **Not now** and import
@@ -417,7 +451,7 @@ Uninstalling the extension removes its local data from that browser profile,
 including bookmarks, settings, media, trash and the selected storage mode. A fresh
 installation starts in Local mode and does not automatically recover the former
 workspace. Export a complete backup before uninstalling or moving profiles, then
-restore it after installation. Chrome Sync is not a substitute for that backup.
+restore it after installation. Browser Sync is not a substitute for that backup.
 
 For an unpacked-extension update, replace the files in the existing installation
 folder and use **Reload** on `chrome://extensions`. Keep the same manifest key and

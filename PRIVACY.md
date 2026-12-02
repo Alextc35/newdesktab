@@ -1,11 +1,11 @@
 # NewDeskTab Privacy Policy
 
-Last updated: November 24, 2026
+Last updated: December 2, 2026
 
 NewDeskTab replaces the browser's new tab page with a customizable bookmark
 workspace. It does not require a NewDeskTab account or use a NewDeskTab-operated
 backend. This policy describes the extension, including its local storage,
-optional Google Chrome synchronization, and requests for external media.
+optional Google Chrome or Microsoft Edge synchronization, and requests for external media.
 
 ## Information used by NewDeskTab
 
@@ -20,7 +20,7 @@ NewDeskTab uses this information to display, edit, search, save and restore your
 workspace. It requests the `storage` permission for this purpose. It does not
 use a fixed bookmark-count limit. The `unlimitedStorage` permission lets large
 local collections exceed Chrome's default extension storage quota, subject to
-available disk space. It does not increase Chrome Sync's storage allowance.
+available disk space. It does not increase the browser's Sync storage allowance.
 NewDeskTab does not read your general browsing history, passwords or other
 websites' page contents. Its search operates on your NewDeskTab bookmarks.
 
@@ -50,9 +50,12 @@ backups without it preserve the current choice. Guide state,
 tip history and release-notice history are excluded from workspace backups.
 No notification history is sent to the developer.
 
-If you enable Sync in supported Google Chrome, bookmark data and shared
-settings are stored using `chrome.storage.sync`. Chrome manages transfer and
-availability according to your browser profile and Google Account settings.
+If you enable Sync in supported Google Chrome or desktop Microsoft Edge, bookmark
+data, folders, workspaces, appearance presets and shared settings are stored using
+`chrome.storage.sync`. The browser manages transfer and availability according to
+your profile and Google Account settings in Chrome or Microsoft account settings
+in Edge. Chrome and Edge use separate synchronization services; NewDeskTab does
+not transfer workspace data between those services.
 NewDeskTab also stores synchronization metadata, including a generated device
 identifier and update timestamps, to distinguish local and remote changes.
 The extension does not give its developer access to that synchronized data.
@@ -63,8 +66,9 @@ synchronized, and only appears on the page in Sync mode when no personal
 wallpaper is available. An older shared wallpaper list may remain in Sync as a frozen
 migration copy so devices upgrading later can retain their previous wallpapers;
 subsequent edits to personal wallpapers never update that copy.
-See [Google's privacy policy](https://policies.google.com/privacy) for Google's
-handling of its services.
+See [Google's privacy policy](https://policies.google.com/privacy) and
+[Microsoft's privacy statement](https://privacy.microsoft.com/privacystatement)
+for their handling of synchronization services.
 
 ## Requests for favicons and other media
 
@@ -127,7 +131,7 @@ clear the extension's storage using browser tools, or remove the extension.
 Uninstalling removes the profile's local extension data, including local media
 and device preferences; reinstalling does not restore it automatically. Keep an
 exported complete backup if you need to recover it later. Delete exported files
-separately. Google controls the retention of data within its services.
+separately. Google and Microsoft control the retention of data within their respective services.
 
 ## Analytics, advertising and support
 

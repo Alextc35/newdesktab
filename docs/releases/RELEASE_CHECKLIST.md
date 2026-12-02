@@ -15,6 +15,70 @@ New DeskTab **1.1.2** is published on the [Chrome Web Store](https://chromewebst
 The project author confirmed these dates and the current published version.
 The release validation records below retain their original scope.
 
+## Release 1.2.0 — December 2, 2026
+
+This minor release adds separate bookmark and folder style libraries, a
+configurable folder default, an apply-only Library tab in bookmark and folder
+editors, and native desktop
+Microsoft Edge Sync support. Default-appearance editors open Library before
+Style. Folder previews illustrate the configured default with a bundled sample
+and preserve bookmark fallback backgrounds with transparent folder fills.
+Public schema 2, permissions and the minimum Chrome version remain unchanged.
+Version 1.2.0 has not been published to the Store.
+
+The project author confirmed real Edge-to-Edge propagation using unpacked
+installations with the same extension ID and Microsoft account. The laptop had
+reported **Not signed in**, **Transport State: Disabled** and **Sync Feature
+Enabled: false**; synchronization worked after its native browser-profile Sync
+was activated. This manual confirmation is separate from simulated storage
+tests and does not imply Chrome-to-Edge synchronization.
+
+Validation completed locally on December 3, 2026, on Windows with Node.js 24.14.0
+and bundled Chromium 151.0.7922.34.
+The checks below were collected locally; the GitHub Actions workflow targets
+Ubuntu. Remote results for each pushed commit are available in
+[GitHub Actions](https://github.com/Alextc35/newdesktab/actions/workflows/ci.yml).
+
+- [x] Complete a clean `npm ci` and pass ESLint, all 397 unit tests and all 101
+  DOM tests (`npm run check`). Coverage includes folder defaults, preset
+  normalization, concurrent settings edits, explicit resets, browser detection
+  and durable HTML/File imports without duplicates.
+- [x] Pass all 454 Playwright scenarios with the CI configuration: one worker,
+  no retries, failures or skips (19.1 minutes). New regressions cover Library
+  tabs, draft application/cancellation/Undo/Redo, synthetic folder-default
+  previews, fallback backgrounds in transparent folders, browser-specific
+  synchronization text and unsupported-browser blocking.
+- [x] Pass `npm audit --audit-level=high` in both projects with zero reported
+  vulnerabilities. Update `cross-spawn` to 7.1.2 and scope the promotional
+  renderer's `ws` override to 8.23.0, retaining its pinned Remotion version.
+- [x] Audit source reachability: all 210 JavaScript modules and all 49 stylesheets
+  are reachable. No confirmed orphan remains. Account for dynamically generated
+  editor classes and retain documented import adapters with service-level coverage.
+- [x] Pass both Python packaging tests. Verify all 448 runtime entries in each
+  final ZIP against source; Store omits the public development key and the
+  developer package retains it. Both ZIPs have verified SHA-256 sidecars.
+- [x] Extract and smoke-test both ZIPs in separate temporary Chromium profiles,
+  covering startup, persistence, folder editing, popup save, shortcuts, ZIP video
+  backup, local grid scroll and caption positioning under extension CSP.
+- [x] Validate the promotional-video CI commands after a clean install: TypeScript,
+  dependency audit and both real interaction frames (landscape at 15.3 seconds,
+  vertical at 11.5 seconds). Correct vulnerable transitive dependencies without
+  changing the pinned Remotion version or the historical 1.0.0 footage.
+- [x] Check 139 local Markdown file links and 19 heading anchors across 19
+  documents, and check whitespace.
+- [x] Update `checkout` and `setup-node` to v6 in all three CI jobs, retaining
+  their existing commands, caches and permissions. Both actions declare Node 24
+  in their official [checkout](https://raw.githubusercontent.com/actions/checkout/v6/action.yml)
+  and [setup-node](https://raw.githubusercontent.com/actions/setup-node/v6/action.yml)
+  metadata, aligning the workflow with [GitHub's Node 20 retirement](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/).
+
+Artifacts prepared for review:
+
+| Package | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `newdesktab-1.2.0.zip` | 3,864,397 | `ee3b525b00a3c950e084504a80eb51628e798a610fefa8d74d9330e4c88c5a8c` |
+| `newdesktab-1.2.0-dev.zip` | 3,864,737 | `fcc3be30fd960ba1bce1755574ea338d4c24741dc9d8e9261dd391c6856192cc` |
+
 ## Release 1.1.2 — November 24, 2026
 
 This patch corrects how open pages apply Chrome Sync storage updates: startup
@@ -59,8 +123,9 @@ Validated on Windows with Node.js 24.14.0 and bundled Chromium 151.0.7922.34.
 
 The [Store checksum](../../dist/newdesktab-1.1.2.zip.sha256) and
 [developer checksum](../../dist/newdesktab-1.1.2-dev.zip.sha256) accompany the ZIPs.
-`dist/` retains only these four release artifacts. Supporting logs, raw benchmark
-results and extracted packages were removed after validation. The initial
+At the 1.1.2 closeout, `dist/` retained only those four release artifacts.
+Supporting logs, raw benchmark results and extracted packages were removed after
+validation. The initial
 sandboxed server attempt and the browser run interrupted before completion are
 not counted as validation. The successful complete run was recorded in
 `e2e-final.log` before cleanup.

@@ -13,7 +13,7 @@ ownership and the runtime in depth.
 1. Use Node.js 24 or a compatible current LTS release.
 2. Run `npm ci`.
 3. Run `npm run check` before and after your change.
-4. Load the repository folder from `chrome://extensions` or
+4. Load the repository folder from `chrome://extensions`, `edge://extensions` or
    `brave://extensions` with Developer Mode enabled.
 
 For browser journeys, install Chromium once with
@@ -33,8 +33,9 @@ For browser journeys, install Chromium once with
 * Keep browser-import preparation and selection in `src/domain/bookmarks`;
   Chrome access, persistence and UI belong to `src/features/bookmarks`. Parse
   bookmark HTML in an inert document and never render its exported markup.
-* Use `BookmarkPreset` for appearance only. Never add identity, grid or timestamp
-  fields to a preset.
+* Use `BookmarkPreset` and `FolderPreset` for appearance only. Never add identity,
+  grid or timestamp fields to a preset. Keep their default styles and libraries
+  separate; new settings fields must be normalized on import and synchronization.
 * Reuse the production bookmark renderer for previews.
 * Every event-owning component must clean up its listeners.
 * Add a data migration when persisted structures change.

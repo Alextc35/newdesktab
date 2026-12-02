@@ -2,8 +2,9 @@
 
 Proyecto audiovisual editable de lanzamiento de **New DeskTab 1.0.0**. La superficie del producto procede de la extensión real instalada en Chromium: no se ha reconstruido su interfaz. Los favoritos son datos de demostración que enlazan a sitios reales. La instalación original comienza con un escritorio vacío.
 
-Las capturas y los vídeos conservan la versión 1.0.0 que muestran. La extensión
-actual es 1.1.2 e incorpora importación de Chrome/HTML y carpetas anidadas;
+Las capturas y los vídeos conservan la versión 1.0.0 que muestran. Este checkout
+prepara la extensión 1.2.0; la versión publicada en la tienda es la 1.1.2. Para
+consultar los cambios posteriores a las capturas,
 consulta el [changelog](../CHANGELOG.md). Volver a ejecutar la captura utiliza el
 checkout actual y requiere revisar el montaje y sus textos antes de publicarlo.
 
@@ -42,6 +43,8 @@ La versión vertical tiene una secuencia y composición propias: presentación, 
 ## Instalar y visualizar
 
 Requisitos: Node.js 24, npm, FFmpeg y FFprobe en el PATH. Remotion/React/TypeScript/Playwright están fijados en `package-lock.json`.
+
+El renderizador fija `ws` 8.23.0 mediante un override limitado a `@remotion/renderer` para corregir su dependencia vulnerable. Se puede retirar cuando Remotion incorpore una versión corregida de `ws`.
 
 ```powershell
 cd promo-video
@@ -139,6 +142,6 @@ Documentación de las herramientas: [renderMedia](https://www.remotion.dev/docs/
 
 Se muestran funciones implementadas de la versión 1.0.0. Gmail, Notion, Figma, etc. son marcadores de ejemplo, no aplicaciones nativas ni integraciones incluidas. La búsqueda es de favoritos de New DeskTab. El reloj existe, aunque el proyecto lo documenta como una función en desarrollo. No se anuncia una tienda, un servicio o una función futura.
 
-La llamada a la acción usa la dirección pública verificada en el propio repositorio: `https://github.com/Alextc35/newdesktab`. No se encontró una URL pública de Chrome Web Store. La investigación y las referencias de código están en `RESEARCH.md`.
+La llamada a la acción del montaje 1.0.0 conserva la dirección de GitHub: `https://github.com/Alextc35/newdesktab`. La extensión dispone actualmente de una [ficha de Chrome Web Store](https://chromewebstore.google.com/detail/new-desktab/inafkeeciknpocbamagdmdnbbfmpdlmp); cambiar la llamada a la acción requiere revisar el montaje antes de volver a publicarlo. La investigación original y las referencias de código están en `RESEARCH.md`.
 
-No se ha modificado el código de producción de la extensión. Antes del trabajo, pasaron ESLint, 308 pruebas de Node y 85 pruebas de Vitest. El proyecto audiovisual tiene dependencias y configuración separadas.
+El proyecto audiovisual tiene dependencias y configuración separadas. Como registro del trabajo audiovisual de la versión 1.0.0, antes de su creación pasaron ESLint, 308 pruebas de Node y 85 pruebas de Vitest; esas cifras no describen la validación del checkout actual. La creación del montaje no modificó el código de producción de la extensión.

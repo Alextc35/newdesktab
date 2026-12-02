@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.0 — 2026-12-02
+
+- Add configurable default folder appearances and a separate folder preset library under Settings → Bookmarks.
+- Open default-appearance editors in Library, and expose saved style libraries as a third tab when editing bookmarks and folders.
+- Apply folder defaults to newly created and imported folders and to the bulk default-style action.
+- Enable optional synchronization in desktop Microsoft Edge through the browser's own profile service.
+- Show synchronization descriptions for the detected browser and keep unsupported browsers disabled.
+- Preserve concurrent folder-style changes when saving Settings and honor explicit settings resets.
+- Show a local New DeskTab bookmark sample in folder-default previews and preserve favicon fallback backgrounds inside transparent folders.
+- Update all 52 interface languages and bundled manuals for folder presets and Edge synchronization.
+- Update development dependency locks to fix audited `cross-spawn` and `ws` vulnerabilities.
+
+Release validation and publication status are recorded in the [technical checklist](docs/releases/RELEASE_CHECKLIST.md). This version has not been published.
+
 ## 1.1.2 — 2026-11-24
 
 - Refresh open New DeskTab pages when Chrome Sync changes arrive, without requiring a switch to Local and back to Sync.
