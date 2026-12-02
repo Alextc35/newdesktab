@@ -13,7 +13,7 @@
     "success": "Uvoženih je {{count}} zaznamkov in {{folders}} map.",
     "empty": "Zaznamkov za uvoz ni bilo mogoče najti.",
     "error": "Vaših zaznamkov ni bilo mogoče uvoziti. Poskusite znova ali izberite drugo datoteko.",
-    "quotaError": "Ti zaznamki presegajo Chrome Sync prostora za shranjevanje. Preklopite v način Lokalno v nastavitve → Sinhronizacija, nato poskusite znova.",
+    "quotaError": "Ti zaznamki presegajo Chrome / Edge Sync prostora za shranjevanje. Preklopite v način Lokalno v nastavitve → Sinhronizacija, nato poskusite znova.",
     "unavailable": "Neposredni uvoz iz Chroma ni na voljo. Namesto tega lahko uvozite datoteko z zaznamki HTML.",
     "chromeButton": "Uvoz iz Google Chrome",
     "htmlButton": "Uvozi datoteko HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Glavni nima prostora za te zaznamke. Sprostite eno mrežno celico in poskusite znova."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Privzeta mapa · Microsoft Edge",
+      "folders": "Izberite videz, ki se bo uporabljal pri ustvarjanju novih map. Shranite sloge in jih znova uporabite pri nastavljanju privzete mape.",
+      "sync": "Microsoft Edge sinhronizira New DeskTab prek vašega Microsoft Računa. New DeskTab ne izvaja lastnega strežnika za sinhronizacijo. Prijavite se in omogočite sinhronizacijo razširitev v svojem profilu Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sinhronizacija brez preklapljanja načinov",
       "sync": "Changes received through Chrome Sync now refresh open New DeskTab tabs without switching to Local and back to Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Naj se počuti kot ti.",
-        "body": "V nastavitvah → [[wallpapers|Tema]] izberite barvo, sliko ali ozadje videa in zasukajte priljubljena ozadja. V nastavitvah → [[sync|Sinhronizacija]] sinhronizirajte svoj prostor med napravami z računom, s katerim ste prijavljeni v svoj profil Chrome.",
+        "body": "V nastavitvah → [[wallpapers|Tema]] izberite barvo, sliko ali ozadje videa in zasukajte priljubljena ozadja. V nastavitvah → [[sync|Sinhronizacija]] sinhronizirajte svoj prostor med napravami z računom, s katerim ste prijavljeni v svoj profil Google Chrome / Microsoft Edge.",
         "hint": "Dodajte [[clock|ura]] iz + → Pripomočki. Svoje mape lahko prilagodite tudi [[appearance|videz]]."
       },
       "ready": {
         "title": "Poznaš bistvo.",
         "body": "Pritisnite [[search|/]], da poiščete zaznamek. Za obnovitev sprememb uporabite puščice [[history|razveljavi in ponovi]]; izbrisani zaznamki gredo na [[trash|koš za smeti]].",
-        "hint": "Spremembe se samodejno shranijo. V nastavitvah izvozite [[backup|varnostno kopiranje]] ali omogočite izbirno Google Chrome [[sync|sinhronizacijo]]."
+        "hint": "Spremembe se samodejno shranijo. V nastavitvah izvozite [[backup|varnostno kopiranje]] ali omogočite izbirno Google Chrome / Microsoft Edge [[sync|sinhronizacijo]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elementi premaknjeni v izbrani delovni prostor"
     },
     "settings": {
+      "folderDefaultSaved": "Videz privzete mape je shranjen.",
+      "folderDefaultError": "Videza privzete mape ni bilo mogoče shraniti.",
       "saved": "Nastavitve shranjene",
       "bookmarkDefaultSaved": "Privzeti videz zaznamka je shranjen",
       "bookmarkDefaultError": "Ni bilo mogoče shraniti privzetega videza zaznamka",
@@ -479,6 +486,9 @@
       "cancel": "Želite zavreči spremembe koša?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Želite zavreči spremembe videza privzete mape?"
+      },
       "cancel": "Želite zavreči spremembe nastavitev?",
       "reset": "Ponastaviti vse nastavitve? Zaznamki ne bodo izbrisani.",
       "deleteAllData": "Želite izbrisati vse lokalne podatke NewDeskTab iz te naprave? Zaznamki, mape, pripomočki, nastavitve, elementi koša, lokalne slike in lokalni videoposnetki bodo trajno izbrisani. Podatki v oblaku ne bodo spremenjeni. Če je sinhronizacija aktivna, bo ta naprava najprej preklopila na lokalno. Tega dejanja ni mogoče razveljaviti.",
@@ -777,6 +787,16 @@
       "help": "pomoč",
       "information": "Informacije"
     },
+    "folder": {
+      "title": "Privzeta mapa",
+      "description": "Izberite videz, ki se bo uporabljal pri ustvarjanju novih map.",
+      "configure": "Konfigurirajte privzeto mapo",
+      "editorTitle": "Videz privzete mape",
+      "presets": {
+        "title": "Knjižnica slogov",
+        "description": "Shranite sloge in jih znova uporabite pri nastavljanju privzete mape."
+      }
+    },
     "general": {
       "title": "Splošno",
       "subtitle": "nastavitve",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sinhronizirano",
         "description": "Na voljo v Google Chrome profilih, povezanih z istim računom.",
+        "edgeDescription": "Na voljo v Microsoft Edge profilih, povezanih z istim računom.",
+        "unavailableDescription": "Sinhronizacija v tem brskalniku ni na voljo.",
         "tooltip": "Informacije o sinhronizaciji"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sinhronizira New DeskTab prek vašega Google Računa. New DeskTab ne izvaja lastnega strežnika za sinhronizacijo.",
+        "edge": "Microsoft Edge sinhronizira New DeskTab prek vašega Microsoft Računa. New DeskTab ne izvaja lastnega strežnika za sinhronizacijo. Prijavite se in omogočite sinhronizacijo razširitev v svojem profilu Microsoft Edge.",
         "brave": "Ni na voljo v Brave: lahko shrani New DeskTab podatkov v chrome.storage.sync, vendar jih trenutno ne razširja med napravami.",
-        "unsupported": "Sinhronizirana shramba je trenutno na voljo samo v Google Chrome. Drugi brskalniki ostanejo onemogočeni, dokler ni preverjena podpora med napravami."
+        "unsupported": "Sinhronizacija v tem brskalniku ni na voljo."
       },
       "existingNotice": "Sprejem preklopa na sinhronizirano naloži vse sinhronizirane podatke, ki že obstajajo.",
       "deleteData": "Izbriši sinhronizirane podatke",

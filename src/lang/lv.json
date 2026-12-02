@@ -13,7 +13,7 @@
     "success": "Importētas {{count}} grāmatzīmes un {{folders}} mapes.",
     "empty": "Importējamās grāmatzīmes netika atrastas.",
     "error": "Nevarēja importēt jūsu grāmatzīmes. Mēģiniet vēlreiz vai izvēlieties citu failu.",
-    "quotaError": "Šīs grāmatzīmes pārsniedz Chrome Sync krātuves vietu. Pārslēdzieties uz Vietējais režīmu Iestatījumi → Sinhronizēt, pēc tam mēģiniet vēlreiz.",
+    "quotaError": "Šīs grāmatzīmes pārsniedz Chrome / Edge Sync krātuves vietu. Pārslēdzieties uz Vietējais režīmu Iestatījumi → Sinhronizēt, pēc tam mēģiniet vēlreiz.",
     "unavailable": "Importēšana tieši no Chrome nav pieejama. Tā vietā varat importēt HTML grāmatzīmju failu.",
     "chromeButton": "Importēt no Google Chrome",
     "htmlButton": "Importēt HTML failu",
@@ -39,6 +39,11 @@
     "mainFull": "Galvenā nav brīvas vietas šīm grāmatzīmēm. Atbrīvojiet vienu režģa šūnu un mēģiniet vēlreiz."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Noklusējuma mape · Microsoft Edge",
+      "folders": "Izvēlieties izskatu, kas tiks izmantots, veidojot jaunas mapes. Saglabājiet stilus un atkārtoti izmantojiet tos, iestatot noklusējuma mapi.",
+      "sync": "Microsoft Edge sinhronizē New DeskTab, izmantojot jūsu Microsoft kontu. New DeskTab nedarbina savu sinhronizācijas serveri. Pierakstieties un iespējojiet paplašinājumu sinhronizāciju savā Microsoft Edge profilā."
+    },
     "v1_1_2": {
       "title": "Sinhronizācija bez režīmu pārslēgšanas",
       "sync": "Izmaiņas, kas saņemtas, izmantojot Chrome Sync, tagad atsvaidzina atvērtās New DeskTab cilnes, nepārslēdzoties uz lokālo un atpakaļ uz sinhronizāciju.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Lieciet justies kā jūs.",
-        "body": "Sadaļā Iestatījumi → [[wallpapers|Tēma]] izvēlieties krāsu, attēla vai video fonu un pagrieziet iecienītākās fona tapetes. Sadaļā Iestatījumi → [[sync|Sinhronizācija]] sinhronizējiet savu vietu dažādās ierīcēs, izmantojot kontu, kurā esat pierakstījies savā Chrome profilā.",
+        "body": "Sadaļā Iestatījumi → [[wallpapers|Tēma]] izvēlieties krāsu, attēla vai video fonu un pagrieziet iecienītākās fona tapetes. Sadaļā Iestatījumi → [[sync|Sinhronizācija]] sinhronizējiet savu vietu dažādās ierīcēs, izmantojot kontu, kurā esat pierakstījies savā Google Chrome / Microsoft Edge profilā.",
         "hint": "Pievienojiet [[clock|pulkstenis]] no + → Logrīki. Varat arī pielāgot savas mapes [[appearance|izskats]]."
       },
       "ready": {
         "title": "Jūs zināt būtisko.",
         "body": "Nospiediet [[search|/]], lai atrastu grāmatzīmi. Izmantojiet [[history|atsaukt un pārtaisīt]] bultiņas, lai atgūtu izmaiņas; dzēstās grāmatzīmes pāriet uz [[trash|atkritni]].",
-        "hint": "Izmaiņas tiek saglabātas automātiski. Sadaļā Iestatījumi eksportējiet [[backup|dublējums]] vai iespējojiet izvēles Google Chrome [[sync|sinhronizācija]]."
+        "hint": "Izmaiņas tiek saglabātas automātiski. Sadaļā Iestatījumi eksportējiet [[backup|dublējums]] vai iespējojiet izvēles Google Chrome / Microsoft Edge [[sync|sinhronizācija]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Vienumi ir pārvietoti uz atlasīto darbvietu"
     },
     "settings": {
+      "folderDefaultSaved": "Noklusējuma mapes izskats ir saglabāts.",
+      "folderDefaultError": "Neizdevās saglabāt noklusējuma mapes izskatu.",
       "saved": "Iestatījumi saglabāti",
       "bookmarkDefaultSaved": "Noklusējuma grāmatzīmes izskats ir saglabāts",
       "bookmarkDefaultError": "Nevarēja saglabāt noklusējuma grāmatzīmes izskatu",
@@ -479,6 +486,9 @@
       "cancel": "Vai atmest atkritnes izmaiņas?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Vai atmest noklusējuma mapes izskata izmaiņas?"
+      },
       "cancel": "Vai atmest iestatījumu izmaiņas?",
       "reset": "Vai atiestatīt visus iestatījumus? Grāmatzīmes netiks dzēstas.",
       "deleteAllData": "Vai dzēst visus vietējos NewDeskTab datus no šīs ierīces? Grāmatzīmes, mapes, logrīki, iestatījumi, atkritnes vienumi, vietējie attēli un vietējie videoklipi tiks neatgriezeniski dzēsti. Mākoņa dati netiks mainīti. Ja sinhronizācija ir aktīva, šī ierīce vispirms pārslēgsies uz lokālo. Šo darbību nevar atsaukt.",
@@ -777,6 +787,16 @@
       "help": "Palīdzība",
       "information": "Informācija"
     },
+    "folder": {
+      "title": "Noklusējuma mape",
+      "description": "Izvēlieties izskatu, kas tiks izmantots, veidojot jaunas mapes.",
+      "configure": "Konfigurēt noklusējuma mapi",
+      "editorTitle": "Noklusējuma mapes izskats",
+      "presets": {
+        "title": "Stila bibliotēka",
+        "description": "Saglabājiet stilus un atkārtoti izmantojiet tos, iestatot noklusējuma mapi."
+      }
+    },
     "general": {
       "title": "Ģenerālis",
       "subtitle": "Iestatījumi",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sinhronizēts",
         "description": "Pieejams Google Chrome profilos, kas saistīti ar to pašu kontu.",
+        "edgeDescription": "Pieejams Microsoft Edge profilos, kas saistīti ar to pašu kontu.",
+        "unavailableDescription": "Šajā pārlūkprogrammā sinhronizācija nav pieejama.",
         "tooltip": "Sinhronizācijas informācija"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sinhronizē New DeskTab, izmantojot jūsu Google kontu. New DeskTab nedarbina savu sinhronizācijas serveri.",
+        "edge": "Microsoft Edge sinhronizē New DeskTab, izmantojot jūsu Microsoft kontu. New DeskTab nedarbina savu sinhronizācijas serveri. Pierakstieties un iespējojiet paplašinājumu sinhronizāciju savā Microsoft Edge profilā.",
         "brave": "Nav pieejams pārlūkprogrammā Brave: tas var saglabāt New DeskTab datus mapē chrome.storage.sync, taču pašlaik tie netiek izplatīti starp ierīcēm.",
-        "unsupported": "Sinhronizētā krātuve pašlaik ir pieejama tikai šeit: Google Chrome. Citas pārlūkprogrammas paliek atspējotas, līdz tiek pārbaudīts vairāku ierīču atbalsts."
+        "unsupported": "Šajā pārlūkprogrammā sinhronizācija nav pieejama."
       },
       "existingNotice": "Apstiprinot pāreju uz Sinhronizēti, tiek ielādēti visi jau esošie sinhronizētie dati.",
       "deleteData": "Dzēst sinhronizētos datus",

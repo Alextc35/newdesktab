@@ -329,7 +329,7 @@
         "Buka subfolder dan gunakan belakang atau serbuk roti untuk kembali. Dalam mod edit senarai, pilih baris dan gunakan Bergerak ke atas atau Bergerak ke bawah; Alt + ↑ / ↓ turut mengalihkan baris yang difokuskan.",
         "Kawalan edit, padam dan alih keluar muncul di sebelah kanan setiap baris senarai. Klik nama folder untuk menamakan semula atau kawalan penampilannya untuk menukar gayanya."
       ],
-      "note": "Folder tidak mempunyai had kiraan item tetap. Penanda halaman dan susunan subfolder disimpan bersama-sama. Memindahkan, menduplikasi, memadam atau memulihkan folder termasuk subpokok lengkapnya; semak pengesahan pemadaman.",
+      "note": "Folder tidak mempunyai had kiraan item tetap. Penanda halaman dan susunan subfolder disimpan bersama-sama. Memindahkan, menduplikasi, memadam atau memulihkan folder termasuk subpokok lengkapnya; semak pengesahan pemadaman. Folder lalai: tetapan → Penanda buku → Konfigurasikan folder lalai.",
       "tip": "Folder besar mempunyai carian dan halaman 54 item. Dalam mod edit senarai, pilih baris dan gunakan Bergerak ke atas atau Bergerak ke bawah atau tekan Alt + ↑ / ↓ pada baris yang difokuskan."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Bagaimanakah cara saya menggunakan semula gaya yang saya suka?",
       "searchTerms": "menjimatkan gaya; penggunaan semula penampilan; gaya lalai; perpustakaan pratetap; menerapkan gaya",
       "title": "Guna semula penampilan",
-      "summary": "Simpan pandangan dan gunakannya pada penanda halaman lain.",
+      "summary": "Simpan gaya penanda halaman dan folder untuk digunakan semula.",
       "steps": [
         "Buka Pustaka editor untuk memilih rupa daripada koleksi yang tersedia.",
         "Simpan penampilan tersuai sebagai pratetap untuk menggunakan semula warna, teks dan ikonnya tanpa menyalin nama atau alamat penanda halaman.",
-        "Dalam Tetapan → Penanda halaman konfigurasikan penampilan lalai untuk penanda halaman baharu. Bar pilihan boleh menggunakannya pada item yang serasi."
+        "Dalam tetapan → Penanda buku, gunakan “Konfigurasikan penanda halaman lalai” atau “Konfigurasikan folder lalai” untuk memilih penampilan item baharu. Setiap satu mempunyai pustaka gaya tersendiri."
       ],
-      "note": "Pratetap mengubah penampilan, bukan identiti, destinasi atau kedudukan penanda halaman.",
+      "note": "Pratetap hanya mengubah penampilan. Nama, alamat, kandungan folder dan kedudukan dalam grid kekal tidak berubah.",
       "tip": "Simpan rupa yang anda suka dalam perpustakaan penampilan. Gunakan semula pada kad lain tanpa menukar nama atau alamat mereka."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Bagaimanakah saya menggunakan ruang yang sama pada komputer lain?",
-      "searchTerms": "komputer lain; menyegerakkan peranti; penyegerakan; awan; penyegerakan setempat; hentikan penyegerakan; lumpuhkan penyegerakan; mod tempatan",
+      "searchTerms": "komputer lain; menyegerakkan peranti; penyegerakan; awan; penyegerakan setempat; hentikan penyegerakan; lumpuhkan penyegerakan; mod tempatan; Google Chrome; Microsoft Edge",
       "title": "Segerakkan merentas peranti",
       "summary": "Kongsi ruang anda menggunakan penyegerakan penyemak imbas.",
       "steps": [
-        "Log masuk dan dayakan penyegerakan sambungan dalam profil Google Chrome anda.",
+        "Log masuk dan dayakan penyegerakan sambungan dalam profil Google Chrome / Microsoft Edge anda.",
         "Dalam Tetapan → Penyegerakan pilih Disegerakkan dan terima pengesahan. Suis berkuat kuasa serta-merta: penanda halaman dan tetapan disegerakkan sedia ada dimuatkan, atau data setempat anda yang disimpan disegerakkan jika tiada.",
-        "Gunakan profil dan sambungan Google Chrome yang sama ID pada peranti lain. Semak status penyegerakan dan ruang yang tersedia dalam panel. Simpan sandaran penuh yang berasingan sebelum menyahpasang."
+        "Gunakan profil dan sambungan Google Chrome / Microsoft Edge yang sama ID pada peranti lain. Semak status penyegerakan dan ruang yang tersedia dalam panel. Simpan sandaran penuh yang berasingan sebelum menyahpasang. Chrome dan Edge menyegerak secara berasingan; gunakan pelayar dan akaun yang sama pada semua peranti."
       ],
       "note": "Fail tempatan, tong kitar semula dan petua harian adalah milik setiap peranti. Penyegerakan mempunyai had storan; gunakan URL alternatif untuk imej dan video tempatan. Memilih Setempat juga meminta pengesahan dan berkuat kuasa serta-merta, memastikan data yang disegerakkan disimpan.",
       "tip": "Penyegerakan berkongsi ruang anda merentas peranti, tetapi fail setempat memerlukan URL alternatif. Lihat Tetapan → Penyegerakan."

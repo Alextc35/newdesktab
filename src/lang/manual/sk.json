@@ -329,7 +329,7 @@
         "Otvorte podpriečinky a na návrat použite Späť alebo strúhanku. V režime úpravy zoznamu vyberte riadok a použite Posunúť sa hore alebo Presuňte sa nadol; Alt + ↑ / ↓ tiež presunie označený riadok.",
         "Napravo od každého riadka zoznamu sa zobrazia ovládacie prvky na úpravu, odstránenie a presun. Kliknutím na názov priečinka ho premenujete alebo kliknutím na jeho ovládací prvok vzhľadu zmeníte jeho štýl."
       ],
-      "note": "Priečinky nemajú pevný limit počtu položiek. Poradie záložiek a podpriečinkov sa ukladá spolu. Presun, duplikovanie, vymazanie alebo obnovenie priečinka zahŕňa jeho úplný podstrom; skontrolujte potvrdenia o odstránení.",
+      "note": "Priečinky nemajú pevný limit počtu položiek. Poradie záložiek a podpriečinkov sa ukladá spolu. Presun, duplikovanie, vymazanie alebo obnovenie priečinka zahŕňa jeho úplný podstrom; skontrolujte potvrdenia o odstránení. Predvolený priečinok: Nastavenia → Záložky → Konfigurovať predvolený priečinok.",
       "tip": "Veľké priečinky obsahujú vyhľadávanie a strany 54 položiek. V režime úpravy zoznamu vyberte riadok a použite Posunúť sa hore alebo Presuňte sa nadol, alebo stlačte Alt + ↑ / ↓ na zameranom riadku."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Ako môžem znova použiť štýl, ktorý sa mi páči?",
       "searchTerms": "uložiť štýl; opätovné použitie vzhľadu; predvolené štýly; prednastavená knižnica; aplikovať štýl",
       "title": "Znova použite vzhľady",
-      "summary": "Uložte si vzhľad a použite ho na iné záložky.",
+      "summary": "Ukladajte štýly záložiek a priečinkov a používajte ich znova.",
       "steps": [
         "Otvorte knižnicu editora a vyberte si vzhľad z dostupnej kolekcie.",
         "Uložte si vlastný vzhľad ako predvoľbu, aby ste mohli znova použiť jeho farby, text a ikonu bez kopírovania názvu alebo adresy záložky.",
-        "V časti Nastavenia → Záložky nakonfigurujte predvolený vzhľad nových záložiek. Panel výberu ho môže použiť na kompatibilné položky."
+        "V Nastavenia → Záložky použite „Konfigurovať predvolenú záložku“ alebo „Konfigurovať predvolený priečinok“ na výber vzhľadu nových položiek. Každá možnosť má vlastnú knižnicu štýlov."
       ],
-      "note": "Predvoľba mení vzhľad, nie identitu, cieľ alebo polohu záložky.",
+      "note": "Predvoľby menia iba vzhľad. Názvy, adresy, obsah priečinkov a pozície v mriežke zostávajú nezmenené.",
       "tip": "Uložte si vzhľad, ktorý sa vám páči, do knižnice vzhľadov. Opätovne ho použite na iných kartách bez toho, aby ste zmenili ich mená alebo adresy."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Ako môžem použiť rovnaký priestor na inom počítači?",
-      "searchTerms": "iný počítač; synchronizovať zariadenia; synchronizácia; oblak; lokálna synchronizácia; zastaviť synchronizáciu; zakázať synchronizáciu; lokálny režim",
+      "searchTerms": "iný počítač; synchronizovať zariadenia; synchronizácia; oblak; lokálna synchronizácia; zastaviť synchronizáciu; zakázať synchronizáciu; lokálny režim; Google Chrome; Microsoft Edge",
       "title": "Synchronizácia medzi zariadeniami",
       "summary": "Zdieľajte svoj priestor pomocou synchronizácie prehliadača.",
       "steps": [
-        "Prihláste sa a povoľte synchronizáciu rozšírení vo svojom profile Google Chrome.",
+        "Prihláste sa a povoľte synchronizáciu rozšírení vo svojom profile Google Chrome / Microsoft Edge.",
         "V Nastavenia → Synchronizácia vyberte Synchronizované a potvrďte potvrdenie. Prepnutie sa prejaví okamžite: načítajú sa existujúce synchronizované záložky a nastavenia alebo sa zosynchronizujú vaše uložené lokálne údaje, ak žiadne neexistujú.",
-        "Použite rovnaký profil Google Chrome a rozšírenie ID na druhom zariadení. Skontrolujte stav synchronizácie a dostupné miesto na paneli. Pred odinštalovaním si ponechajte samostatnú plnú zálohu."
+        "Použite rovnaký profil Google Chrome / Microsoft Edge a rozšírenie ID na druhom zariadení. Skontrolujte stav synchronizácie a dostupné miesto na paneli. Pred odinštalovaním si ponechajte samostatnú plnú zálohu. Chrome a Edge sa synchronizujú samostatne; na všetkých zariadeniach používajte rovnaký prehliadač a účet."
       ],
       "note": "Ku každému zariadeniu patria lokálne súbory, kôš a denné tipy. Synchronizácia má limity úložiska; použite alternatívne adresy URL pre miestne obrázky a videá. Voľba Miestne si tiež vyžiada potvrdenie a prejaví sa okamžite, pričom synchronizované údaje zostanú uložené.",
       "tip": "Synchronizácia zdieľa váš priestor medzi zariadeniami, ale lokálne súbory potrebujú alternatívnu adresu URL. See Nastavenia → Synchronizovať."

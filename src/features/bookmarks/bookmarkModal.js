@@ -1,13 +1,13 @@
 import { getState, requirePersistence } from '../../state/appStore.js';
 import { debug } from '../../shared/diagnostics/debug.js';
 import {
+  applyBookmarkPreset,
   createBookmarkDraft,
   normalizeBookmarkPreset
 } from '../../domain/bookmarks/bookmarkModel.js';
 import { t } from '../../platform/i18n/i18n.js';
 import { findFirstFreeSlot } from '../../shared/grid/gridPlacement.js';
 import { showAlert } from '../../shared/ui/alertModal.js';
-import { initCustomSelect, refreshCustomSelect } from '../../shared/ui/customSelect.js';
 import { flashError, flashSuccess } from '../../shared/ui/flash.js';
 import { getMaxVisibleCols, getMaxVisibleRows } from '../grid/gridLayout.js';
 import {
@@ -24,6 +24,7 @@ import {
 } from './bookmarkActions.js';
 import { createBookmarkEditorPanel } from './bookmarkEditorPanel.js';
 import { setEditorTitle } from '../../shared/ui/editorTitle.js';
+import { createPresetLibrary } from '../item-editor/presetLibrary.js';
 
 const modal = document.getElementById('edit-bookmark-modal');
 const modalTitle = modal.querySelector('h2');
@@ -46,8 +47,7 @@ let applyPreset = null;
 
 /** @type {{getPresets: () => BookmarkPreset[], replacePresets: (presets: BookmarkPreset[]) => void, onPresetsChange?: () => void}|null} */
 let presetLibrary = null;
-let presetLibraryAbortController = null;
-let presetLibrarySelectInstance = null;
+let presetLibraryControls = null;
 
 let submitting = false;
 let pendingCreationId = null;
@@ -181,7 +181,7 @@ function openBookmarkModal(nextMode, bookmark) {
   );
 
   setAddCompactMode(nextMode === 'add');
-  if (nextMode === 'preset') initPresetLibraryControls();
+  if (nextMode !== 'add') initPresetLibraryControls();
   updateSaveButtonState();
   form.activateDefaultTab();
 
@@ -198,83 +198,31 @@ function openBookmarkModal(nextMode, bookmark) {
 
 function initPresetLibraryControls() {
   const library = form?.root.querySelector('[data-bookmark-preset-library]');
-  const nameInput = library?.querySelector('[data-preset-name]');
-  const select = library?.querySelector('[data-preset-select]');
-  const saveButton = library?.querySelector('[data-preset-save]');
-  const applyButton = library?.querySelector('[data-preset-apply]');
-  const deleteButton = library?.querySelector('[data-preset-delete]');
-  if (!library || !nameInput || !select || !saveButton || !applyButton || !deleteButton) return;
+  if (!library) return;
 
+  const editable = mode === 'preset';
   library.hidden = false;
-  presetLibraryAbortController = new AbortController();
-  presetLibrarySelectInstance = initCustomSelect(select);
-  const { signal } = presetLibraryAbortController;
-
-  nameInput.addEventListener('input', () => nameInput.setCustomValidity(''), { signal });
-  saveButton.addEventListener('click', () => {
-    const name = nameInput.value.trim();
-    if (!name) {
-      nameInput.setCustomValidity(t('validation.preset.name'));
-      nameInput.reportValidity();
-      return;
+  presetLibraryControls = createPresetLibrary({
+    root: library,
+    editable,
+    getPresets: editable ? presetLibrary.getPresets
+      : () => getState().data.settings.bookmarkPresets ?? [],
+    ...(editable ? {
+      replacePresets: presetLibrary.replacePresets,
+      getStyle: () => normalizeBookmarkPreset(form.getState()),
+      onChange: () => presetLibrary.onPresetsChange?.()
+    } : {}),
+    onApply: style => {
+      form.setValue(editable ? normalizeBookmarkPreset(style)
+        : applyBookmarkPreset(form.getState(), style));
+      updateSaveButtonState();
     }
-
-    nameInput.setCustomValidity('');
-    const presets = structuredClone(presetLibrary.getPresets());
-    const preset = {
-      id: crypto.randomUUID(),
-      name,
-      style: normalizeBookmarkPreset(form.getState())
-    };
-    presets.push(preset);
-    presetLibrary.replacePresets(presets);
-    nameInput.value = '';
-    renderPresetLibraryOptions(select, applyButton, deleteButton, preset.id);
-    presetLibrary.onPresetsChange?.();
-  }, { signal });
-
-  applyButton.addEventListener('click', () => {
-    const selected = presetLibrary.getPresets().find(preset => preset.id === select.value);
-    if (!selected) return;
-    form.setValue(normalizeBookmarkPreset(selected.style));
-    updateSaveButtonState();
-  }, { signal });
-
-  deleteButton.addEventListener('click', () => {
-    const presets = presetLibrary.getPresets()
-      .filter(preset => preset.id !== select.value);
-    presetLibrary.replacePresets(presets);
-    renderPresetLibraryOptions(select, applyButton, deleteButton);
-    presetLibrary.onPresetsChange?.();
-  }, { signal });
-
-  renderPresetLibraryOptions(select, applyButton, deleteButton);
-}
-
-function renderPresetLibraryOptions(select, applyButton, deleteButton, selectedId) {
-  const presets = presetLibrary.getPresets();
-  select.replaceChildren();
-
-  if (!presets.length) {
-    select.add(new Option(t('settingsModal.bookmark.presets.empty'), ''));
-  } else {
-    for (const preset of presets) select.add(new Option(preset.name, preset.id));
-    select.value = selectedId && presets.some(preset => preset.id === selectedId)
-      ? selectedId
-      : presets[0].id;
-  }
-
-  select.disabled = presets.length === 0;
-  refreshCustomSelect(select);
-  applyButton.disabled = presets.length === 0;
-  deleteButton.disabled = presets.length === 0;
+  });
 }
 
 function destroyPresetLibraryControls() {
-  presetLibraryAbortController?.abort();
-  presetLibraryAbortController = null;
-  presetLibrarySelectInstance?.destroy();
-  presetLibrarySelectInstance = null;
+  presetLibraryControls?.destroy();
+  presetLibraryControls = null;
 }
 
 function getCurrentFormState() {

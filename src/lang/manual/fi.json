@@ -329,7 +329,7 @@
         "Avaa alikansiot ja palaa käyttämällä Takaisin tai navigointipolkua. Valitse luettelon muokkaustilassa rivi ja käytä Siirrä ylös tai Siirry alas; Alt + ↑ / ↓ siirtää myös kohdistettua riviä.",
         "Muokkaus-, poisto- ja poisto-ohjaimet näkyvät kunkin luettelorivin oikealla puolella. Napsauta kansion nimeä nimetäksesi sen uudelleen tai sen ulkoasua muuttaaksesi sen tyyliä."
       ],
-      "note": "Kansioilla ei ole kiinteää kohdemäärärajaa. Kirjanmerkki- ja alikansiojärjestys tallennetaan yhdessä. Kansion siirtäminen, monistaminen, poistaminen tai palauttaminen sisältää sen täydellisen alipuun; tarkista poistovahvistukset.",
+      "note": "Kansioilla ei ole kiinteää kohdemäärärajaa. Kirjanmerkki- ja alikansiojärjestys tallennetaan yhdessä. Kansion siirtäminen, monistaminen, poistaminen tai palauttaminen sisältää sen täydellisen alipuun; tarkista poistovahvistukset. Oletuskansio: Asetukset → Kirjanmerkit → Määritä oletuskansio.",
       "tip": "Suurissa kansioissa on haku ja 54 kohteen sivut. Valitse luettelon muokkaustilassa rivi ja käytä Siirrä ylös tai Siirry alas tai paina Alt + ↑ / ↓ kohdistetulla rivillä."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Kuinka voin käyttää uudelleen tyyliä, josta pidän?",
       "searchTerms": "tallenna tyyli; uudelleenkäyttö ulkonäkö; oletustyylit; esiasetettu kirjasto; soveltaa tyyliä",
       "title": "Käytä esiintymisiä uudelleen",
-      "summary": "Tallenna ulkoasu ja käytä sitä muihin kirjanmerkkeihin.",
+      "summary": "Tallenna kirjanmerkkien ja kansioiden tyylejä ja käytä niitä uudelleen.",
       "steps": [
         "Avaa editorin kirjasto ja valitse ulkoasu käytettävissä olevasta kokoelmasta.",
         "Tallenna mukautettu ulkoasu esiasetukseksi, jotta voit käyttää sen värejä, tekstiä ja kuvaketta uudelleen kopioimatta kirjanmerkin nimeä tai osoitetta.",
-        "Määritä uusien kirjanmerkkien oletusulkoasu kohdassa Asetukset → Kirjanmerkit. Valintapalkki voi käyttää sitä yhteensopiviin tuotteisiin."
+        "Valitse kohdassa Asetukset → Kirjanmerkit ”Määritä oletuskirjanmerkki” tai ”Määritä oletuskansio” määrittääksesi uusien kohteiden ulkoasun. Kummallakin on oma tyylikirjastonsa."
       ],
-      "note": "Esiasetus muuttaa ulkonäköä, ei kirjanmerkin identiteettiä, kohdetta tai sijaintia.",
+      "note": "Esiasetukset muuttavat vain ulkoasua. Nimet, osoitteet, kansioiden sisältö ja sijainnit ruudukossa pysyvät ennallaan.",
       "tip": "Tallenna haluamasi ulkoasu ulkoasukirjastoon. Käytä sitä uudelleen muissa korteissa muuttamatta niiden nimiä tai osoitteita."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Kuinka käytän samaa tilaa toisessa tietokoneessa?",
-      "searchTerms": "toinen tietokone; synkronoida laitteet; synkronointi; pilvi; paikallinen synkronointi; lopeta synkronointi; poista synkronointi käytöstä; paikallinen tila",
+      "searchTerms": "toinen tietokone; synkronoida laitteet; synkronointi; pilvi; paikallinen synkronointi; lopeta synkronointi; poista synkronointi käytöstä; paikallinen tila; Google Chrome; Microsoft Edge",
       "title": "Synkronoi laitteiden välillä",
       "summary": "Jaa tilasi selaimen synkronoinnin avulla.",
       "steps": [
-        "Kirjaudu sisään ja ota laajennussynkronointi käyttöön profiilissasi Google Chrome.",
+        "Kirjaudu sisään ja ota laajennussynkronointi käyttöön profiilissasi Google Chrome / Microsoft Edge.",
         "Valitse Asetukset → Synkronointi kohdassa Synkronoitu ja hyväksy vahvistus. Vaihto astuu voimaan välittömästi: olemassa olevat synkronoidut kirjanmerkit ja asetukset ladataan tai tallennetut paikalliset tiedot synkronoidaan, jos niitä ei ole.",
-        "Käytä samaa profiilia Google Chrome ja laajennusta ID toisessa laitteessa. Tarkista synkronoinnin tila ja käytettävissä oleva tila paneelissa. Pidä erillinen täydellinen varmuuskopio ennen asennuksen poistamista."
+        "Käytä samaa profiilia Google Chrome / Microsoft Edge ja laajennusta ID toisessa laitteessa. Tarkista synkronoinnin tila ja käytettävissä oleva tila paneelissa. Pidä erillinen täydellinen varmuuskopio ennen asennuksen poistamista. Chrome ja Edge synkronoivat erikseen; käytä samaa selainta ja tiliä kaikilla laitteilla."
       ],
       "note": "Paikalliset tiedostot, roskakori ja päivittäiset vinkit kuuluvat jokaiselle laitteelle. Synkronoinnissa on tallennusrajoituksia; Käytä vaihtoehtoisia URL-osoitteita paikallisille kuville ja videoille. Paikallinen-vaihtoehdon valitseminen pyytää myös vahvistusta ja astuu voimaan välittömästi pitäen synkronoidut tiedot tallennettuina.",
       "tip": "Synkronointi jakaa tilasi laitteiden kesken, mutta paikalliset tiedostot tarvitsevat vaihtoehtoisen URL-osoitteen. Katso Asetukset → Synkronointi."

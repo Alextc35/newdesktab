@@ -93,6 +93,10 @@ export function createBookmarkEditorPanel({
     }
   }
 
+  if (currentMode === 'edit' && panels.presets && tabButtons.presets) {
+    tabButtons.presets.parentElement.append(tabButtons.presets);
+  }
+
   const defaultSection = currentMode === 'preset' && enabledSections.includes('presets')
     ? 'presets'
     : enabledSections[0];
@@ -228,7 +232,8 @@ export function createBookmarkEditorPanel({
 function resolveSections(mode, sections) {
   const availableSections = mode === 'preset'
     ? ALL_SECTIONS.filter(section => section !== 'general')
-    : ALL_SECTIONS.filter(section => section !== 'presets');
+    : mode === 'create' ? ALL_SECTIONS.filter(section => section !== 'presets')
+      : ALL_SECTIONS;
   const requested = Array.isArray(sections)
     ? sections.map(section => ['text', 'icon'].includes(section) ? 'style' : section)
       .filter(section => availableSections.includes(section))

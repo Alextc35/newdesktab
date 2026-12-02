@@ -13,7 +13,7 @@
     "success": "{{count}} könyvjelző és {{folders}} mappa importálva.",
     "empty": "Nem található importálható könyvjelző.",
     "error": "Nem sikerült importálni a könyvjelzőket. Próbálja újra, vagy válasszon másik fájlt.",
-    "quotaError": "Ezek a könyvjelzők meghaladják a Chrome Sync tárhelyet. Váltson Helyi módra itt: Beállítások elemre → Szinkronizálás, majd próbálja újra.",
+    "quotaError": "Ezek a könyvjelzők meghaladják a Chrome / Edge Sync tárhelyet. Váltson Helyi módra itt: Beállítások elemre → Szinkronizálás, majd próbálja újra.",
     "unavailable": "A Chrome-ból való közvetlen importálás nem érhető el. Ehelyett importálhat egy HTML könyvjelzőfájlt.",
     "chromeButton": "Importálás innen: Google Chrome",
     "htmlButton": "HTML fájl importálása",
@@ -39,6 +39,11 @@
     "mainFull": "A Mainban nincs szabad hely ezeknek a könyvjelzőknek. Szabadítson fel egy rácscellát, és próbálja újra."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Alapértelmezett mappa · Microsoft Edge",
+      "folders": "Válassza ki az új mappák létrehozásakor használt megjelenést. Mentse el a stílusokat, és használja őket újra az alapértelmezett mappa beállításakor.",
+      "sync": "Microsoft Edge szinkronizálja New DeskTab az Ön Microsoft Fiókján keresztül. A New DeskTab nem futtat saját szinkronizálási szervert. Jelentkezzen be, és engedélyezze a bővítmények szinkronizálását Microsoft Edge profiljában."
+    },
     "v1_1_2": {
       "title": "Szinkronizálás módváltás nélkül",
       "sync": "A Chrome Sync szolgáltatáson keresztül beérkezett módosítások most frissítik a megnyitott New DeskTab lapot anélkül, hogy átváltana a Helyi és vissza a Szinkronizálásra.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Érezze úgy, mint te.",
-        "body": "A Beállítások → [[wallpapers|téma]] menüpontban válasszon színt, képet vagy videó hátteret, és forgassa el kedvenc háttérképeit. A Beállítások → [[sync|Szinkronizálás]] menüpontban szinkronizálja tárhelyét az eszközök között a Chrome-profiljába bejelentkezett fiókkal.",
+        "body": "A Beállítások → [[wallpapers|téma]] menüpontban válasszon színt, képet vagy videó hátteret, és forgassa el kedvenc háttérképeit. A Beállítások → [[sync|Szinkronizálás]] menüpontban szinkronizálja tárhelyét az eszközök között a Google Chrome / Microsoft Edge-profiljába bejelentkezett fiókkal.",
         "hint": "Adjon hozzá egy [[clock|óra]] elemet a + → Widgetekből. Személyre szabhatja a mappáit [[appearance|megjelenés]] is."
       },
       "ready": {
         "title": "Tudod a lényeget.",
         "body": "Nyomja meg a [[search|/]] gombot a könyvjelző megkereséséhez. A módosítások helyreállításához használja a [[history|visszavonás és újra]] nyilakat; a törölt könyvjelzők a következő helyre kerülnek: [[trash|lomtár]].",
-        "hint": "A változtatások automatikusan mentésre kerülnek. A Beállításokban exportáljon egy [[backup|biztonsági mentés]] értéket, vagy engedélyezze az opcionális Google Chrome [[sync|szinkronizálás]] értéket."
+        "hint": "A változtatások automatikusan mentésre kerülnek. A Beállításokban exportáljon egy [[backup|biztonsági mentés]] értéket, vagy engedélyezze az opcionális Google Chrome / Microsoft Edge [[sync|szinkronizálás]] értéket."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Az elemek áthelyezve a kiválasztott munkaterületre"
     },
     "settings": {
+      "folderDefaultSaved": "Az alapértelmezett mappa megjelenése mentve.",
+      "folderDefaultError": "Nem sikerült menteni az alapértelmezett mappa megjelenését.",
       "saved": "A beállítások mentve",
       "bookmarkDefaultSaved": "A könyvjelző alapértelmezett megjelenése mentve",
       "bookmarkDefaultError": "Nem sikerült menteni a könyvjelző alapértelmezett megjelenését",
@@ -479,6 +486,9 @@
       "cancel": "Elveti a lomtár módosításait?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Elveti az alapértelmezett mappa megjelenésének módosításait?"
+      },
       "cancel": "Elveti a beállítások módosításait?",
       "reset": "Visszaállítja az összes beállítást? A könyvjelzők nem törlődnek.",
       "deleteAllData": "Törli az összes helyi NewDeskTab adatot erről az eszközről? A könyvjelzők, mappák, widgetek, beállítások, lomtárelemek, helyi képek és helyi videók véglegesen törlődnek. A felhőadatok nem változnak. Ha a szinkronizálás aktív, ez az eszköz először Helyi módra vált. Ez a művelet nem vonható vissza.",
@@ -777,6 +787,16 @@
       "help": "Segítség",
       "information": "Információ"
     },
+    "folder": {
+      "title": "Alapértelmezett mappa",
+      "description": "Válassza ki az új mappák létrehozásakor használt megjelenést.",
+      "configure": "Az alapértelmezett mappa beállítása",
+      "editorTitle": "Az alapértelmezett mappa megjelenése",
+      "presets": {
+        "title": "Stíluskönyvtár",
+        "description": "Mentse el a stílusokat, és használja őket újra az alapértelmezett mappa beállításakor."
+      }
+    },
     "general": {
       "title": "tábornok",
       "subtitle": "Beállítások elemre",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Szinkronizálva",
         "description": "Elérhető az ugyanahhoz a fiókhoz kapcsolódó Google Chrome profilban.",
+        "edgeDescription": "Elérhető az ugyanahhoz a fiókhoz kapcsolódó Microsoft Edge profilban.",
+        "unavailableDescription": "A szinkronizálás nem érhető el ebben a böngészőben.",
         "tooltip": "Szinkronizálási információk"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome szinkronizálja New DeskTab az Ön Google Fiókján keresztül. A New DeskTab nem futtat saját szinkronizálási szervert.",
+        "edge": "Microsoft Edge szinkronizálja New DeskTab az Ön Microsoft Fiókján keresztül. A New DeskTab nem futtat saját szinkronizálási szervert. Jelentkezzen be, és engedélyezze a bővítmények szinkronizálását Microsoft Edge profiljában.",
         "brave": "Nem érhető el a Brave-ben: New DeskTab adatokat képes tárolni a chrome.storage.sync fájlban, de jelenleg nem terjeszti azokat az eszközök között.",
-        "unsupported": "A szinkronizált tárhely egyelőre csak itt érhető el: Google Chrome. A többi böngésző le van tiltva mindaddig, amíg az eszközökön keresztüli támogatást nem ellenőrizzük."
+        "unsupported": "A szinkronizálás nem érhető el ebben a böngészőben."
       },
       "existingNotice": "A Szinkronizált állapotra váltás elfogadása betölti a már meglévő szinkronizált adatokat.",
       "deleteData": "Szinkronizált adatok törlése",

@@ -74,7 +74,7 @@ function getLocalImageCategories(values) {
     const category = slot.startsWith('trash:') || slot === 'recycleBin'
       ? 'trash'
       : slot === 'theme' || slot.startsWith('theme:') ? 'theme'
-        : slot.startsWith('folder:') ? 'folder'
+        : slot === 'folderDefault' || slot.startsWith('folder:') || slot.startsWith('folder-preset:') ? 'folder'
           : slot === 'bookmarkDefault' || slot.startsWith('bookmark:') || slot.startsWith('preset:') ? 'bookmark'
             : 'other';
     const previous = categories.get(reference);

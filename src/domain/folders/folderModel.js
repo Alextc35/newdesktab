@@ -42,6 +42,12 @@ export function normalizeFolderStyle(value = {}) {
   };
 }
 
+/** Appearance-only defaults for new folders; legacy folder normalization stays unchanged. */
+export function normalizeFolderPreset(value = {}) {
+  const source = value && typeof value === 'object' ? value : {};
+  return normalizeFolderStyle({ ...DEFAULT_FOLDER_STYLE, ...source });
+}
+
 /** Validates editable folder identity and appearance fields. */
 export function validateFolderDraft(value = {}) {
   const name = typeof value.name === 'string' ? value.name.trim() : '';

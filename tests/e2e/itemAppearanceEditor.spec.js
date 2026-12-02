@@ -860,7 +860,7 @@ for (const type of Object.keys(editors)) {
     const save = page.locator(editors[type].save);
     await expect(save).toBeVisible();
     await expect(save).toBeDisabled();
-    await expect(modal.getByRole('tab')).toHaveCount(2);
+    await expect(modal.getByRole('tab')).toHaveCount(type === 'recycleBin' ? 2 : 3);
     const summary = modal.locator('.editor-image-section summary');
     await modal.locator('.modal-card').screenshot({ path: testInfo.outputPath(`${type}-initial.png`) });
     await expect(summary).toBeInViewport({ ratio: 1 });

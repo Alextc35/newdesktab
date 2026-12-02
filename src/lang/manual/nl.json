@@ -329,7 +329,7 @@
         "Open submappen en gebruik Terug of de broodkruimel om terug te keren. Selecteer in de lijstbewerkingsmodus een rij en gebruik Ga omhoog of Ga naar beneden; Alt + ↑ / ↓ verplaatst ook de rij met focus.",
         "Bedieningselementen voor bewerken, verwijderen en verplaatsen verschijnen rechts van elke lijstrij. Klik op de mapnaam om deze te hernoemen of op het uiterlijkbesturingselement om de stijl te wijzigen."
       ],
-      "note": "Mappen hebben geen vaste limiet voor het aantal items. De volgorde van bladwijzers en submappen wordt samen opgeslagen. Het verplaatsen, dupliceren, verwijderen of herstellen van een map omvat de volledige subboom; verwijderbevestigingen bekijken.",
+      "note": "Mappen hebben geen vaste limiet voor het aantal items. De volgorde van bladwijzers en submappen wordt samen opgeslagen. Het verplaatsen, dupliceren, verwijderen of herstellen van een map omvat de volledige subboom; verwijderbevestigingen bekijken. Standaardmap: Instellingen → Bladwijzers → Configureer de standaardmap.",
       "tip": "Grote mappen hebben zoek- en pagina's met 54 items. Selecteer in de lijstbewerkingsmodus een rij en gebruik Ga omhoog of Ga naar beneden, of druk op Alt + ↑ / ↓ op de betreffende rij."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Hoe hergebruik ik een stijl die ik leuk vind?",
       "searchTerms": "stijl opslaan; hergebruik uiterlijk; standaardstijlen; vooraf ingestelde bibliotheek; stijl toepassen",
       "title": "Hergebruik verschijningen",
-      "summary": "Bewaar een look en pas deze toe op andere bladwijzers.",
+      "summary": "Sla stijlen voor bladwijzers en mappen op en gebruik ze opnieuw.",
       "steps": [
         "Open de bibliotheek van de editor om een uiterlijk uit de beschikbare collectie te kiezen.",
         "Sla een aangepast uiterlijk op als voorinstelling om de kleuren, tekst en het pictogram ervan opnieuw te gebruiken zonder de naam of het adres van de bladwijzer te kopiëren.",
-        "Configureer in Instellingen → Bladwijzers de standaardweergave voor nieuwe bladwijzers. De selectiebalk kan dit toepassen op compatibele items."
+        "Gebruik in Instellingen → Bladwijzers ‘Configureer de standaardbladwijzer’ of ‘Configureer de standaardmap’ om de weergave van nieuwe items te kiezen. Elk heeft een eigen stijlbibliotheek."
       ],
-      "note": "Een voorinstelling verandert het uiterlijk, niet de identiteit, bestemming of positie van de bladwijzer.",
+      "note": "Voorinstellingen veranderen alleen de weergave. Namen, adressen, mapinhoud en posities op het raster blijven ongewijzigd.",
       "tip": "Bewaar een look die je leuk vindt in de uiterlijkbibliotheek. Hergebruik het op andere kaarten zonder de naam of het adres te wijzigen."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Hoe gebruik ik dezelfde ruimte op een andere computer?",
-      "searchTerms": "een andere computer; apparaten synchroniseren; synchronisatie; wolk; lokale synchronisatie; synchronisatie stoppen; synchronisatie uitschakelen; lokale modus",
+      "searchTerms": "een andere computer; apparaten synchroniseren; synchronisatie; wolk; lokale synchronisatie; synchronisatie stoppen; synchronisatie uitschakelen; lokale modus; Google Chrome; Microsoft Edge",
       "title": "Synchroniseer tussen apparaten",
       "summary": "Deel uw ruimte met behulp van browsersynchronisatie.",
       "steps": [
-        "Meld u aan en schakel extensiesynchronisatie in uw Google Chrome profiel in.",
+        "Meld u aan en schakel extensiesynchronisatie in uw Google Chrome / Microsoft Edge profiel in.",
         "In Instellingen → Synchronisatie kies Gesynchroniseerd en accepteer de bevestiging. De overstap wordt onmiddellijk van kracht: bestaande gesynchroniseerde bladwijzers en instellingen worden geladen, of uw opgeslagen lokale gegevens worden gesynchroniseerd als deze niet bestaan.",
-        "Gebruik hetzelfde Google Chrome profiel en dezelfde extensie ID op het andere apparaat. Controleer de synchronisatiestatus en beschikbare ruimte in het paneel. Bewaar een aparte volledige back-up voordat u de installatie ongedaan maakt."
+        "Gebruik hetzelfde Google Chrome / Microsoft Edge profiel en dezelfde extensie ID op het andere apparaat. Controleer de synchronisatiestatus en beschikbare ruimte in het paneel. Bewaar een aparte volledige back-up voordat u de installatie ongedaan maakt. Chrome en Edge synchroniseren afzonderlijk; gebruik op alle apparaten dezelfde browser en hetzelfde account."
       ],
       "note": "Bij elk apparaat horen lokale bestanden, de prullenbak en dagelijkse tips. Synchronisatie heeft opslaglimieten; gebruik alternatieve URL's voor lokale afbeeldingen en video's. Als u voor Lokaal kiest, wordt ook om bevestiging gevraagd en wordt deze onmiddellijk van kracht, waarbij de gesynchroniseerde gegevens bewaard blijven.",
       "tip": "Synchronisatie deelt uw ruimte op verschillende apparaten, maar lokale bestanden hebben een alternatieve URL nodig. Zie Instellingen → Synchronisatie."

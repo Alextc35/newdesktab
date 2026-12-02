@@ -13,7 +13,7 @@
     "success": "{{count}} marcadores e {{folders}} pastas importadas.",
     "empty": "Nenhum marcador foi encontrado para importar.",
     "error": "Não foi possível importar seus favoritos. Tente novamente ou escolha outro arquivo.",
-    "quotaError": "Esses marcadores excedem o armazenamento de Chrome Sync. Mude para o modo Local em Configurações → Sincronização e tente novamente.",
+    "quotaError": "Esses marcadores excedem o armazenamento de Chrome / Edge Sync. Mude para o modo Local em Configurações → Sincronização e tente novamente.",
     "unavailable": "A importação diretamente do Chrome não está disponível. Você pode importar um arquivo de favoritos HTML.",
     "chromeButton": "Importar de Google Chrome",
     "htmlButton": "Importar arquivo HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main não tem espaço livre para esses marcadores. Libere uma célula da grade e tente novamente."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Pasta padrão · Microsoft Edge",
+      "folders": "Escolha a aparência usada ao criar novas pastas. Salve estilos e reutilize-os ao configurar a pasta padrão.",
+      "sync": "O Microsoft Edge sincroniza o New DeskTab pela sua conta Microsoft. O New DeskTab não utiliza um servidor próprio de sincronização. Entre na conta e ative a sincronização de extensões no seu perfil do Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sincronização sem trocar de modo",
       "sync": "As alterações recebidas pelo Chrome Sync agora atualizam as abas abertas do New DeskTab sem precisar mudar para Local e voltar para Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Deixe tudo com a sua cara.",
-        "body": "Em Configurações → [[wallpapers|Tema]], escolha uma cor, imagem ou vídeo de fundo e alterne seus papéis de parede favoritos. Em Configurações → [[sync|Sincronização]], sincronize seu espaço entre dispositivos com a conta do seu perfil do Chrome.",
+        "body": "Em Configurações → [[wallpapers|Tema]], escolha uma cor, imagem ou vídeo de fundo e alterne seus papéis de parede favoritos. Em Configurações → [[sync|Sincronização]], sincronize seu espaço entre dispositivos com a conta do seu perfil do Google Chrome / Microsoft Edge.",
         "hint": "Adicione um [[clock|relógio]] em + → Widgets. Você também pode personalizar a [[appearance|aparência]] das pastas."
       },
       "ready": {
         "title": "Você já sabe o essencial.",
         "body": "Pressione [[search|/]] para encontrar um favorito. Use as setas de [[history|desfazer e refazer]] para recuperar alterações; os favoritos excluídos vão para a [[trash|lixeira]].",
-        "hint": "As alterações são salvas automaticamente. Nas Configurações, exporte um [[backup|backup]] ou ative a [[sync|sincronização]] opcional do Google Chrome."
+        "hint": "As alterações são salvas automaticamente. Nas Configurações, exporte um [[backup|backup]] ou ative a [[sync|sincronização]] opcional do Google Chrome / Microsoft Edge."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Itens movidos para o espaço escolhido"
     },
     "settings": {
+      "folderDefaultSaved": "Aparência da pasta padrão salva.",
+      "folderDefaultError": "Não foi possível salvar a aparência da pasta padrão.",
       "saved": "Configurações salvas",
       "bookmarkDefaultSaved": "Aparência do favorito padrão salva",
       "bookmarkDefaultError": "Não foi possível salvar a aparência do favorito padrão",
@@ -479,6 +486,9 @@
       "cancel": "Descartar as alterações da lixeira?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Descartar as alterações na aparência da pasta padrão?"
+      },
       "cancel": "Descartar as alterações nas configurações?",
       "reset": "Restaurar todas as configurações? Os favoritos não serão excluídos.",
       "deleteAllData": "Excluir todos os dados locais do NewDeskTab deste dispositivo? Favoritos, pastas, widgets, configurações, itens da lixeira, imagens e vídeos locais serão excluídos permanentemente. Os dados na nuvem não serão alterados. Se a sincronização estiver ativa, este dispositivo mudará primeiro para o modo Local. Esta ação não pode ser desfeita.",
@@ -777,6 +787,16 @@
       "help": "Ajuda",
       "information": "Informações"
     },
+    "folder": {
+      "title": "Pasta padrão",
+      "description": "Escolha a aparência usada ao criar novas pastas.",
+      "configure": "Configurar pasta padrão",
+      "editorTitle": "Aparência da pasta padrão",
+      "presets": {
+        "title": "Biblioteca de estilos",
+        "description": "Salve estilos e reutilize-os ao configurar a pasta padrão."
+      }
+    },
     "general": {
       "title": "Geral",
       "subtitle": "Configurações",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sincronizado",
         "description": "Disponível em perfis do Google Chrome conectados à mesma conta.",
+        "edgeDescription": "Disponível em perfis do Microsoft Edge conectados à mesma conta.",
+        "unavailableDescription": "A sincronização não está disponível neste navegador.",
         "tooltip": "Informações sobre a sincronização"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "O Google Chrome sincroniza o New DeskTab pela sua conta Google. O New DeskTab não utiliza um servidor próprio de sincronização.",
+        "edge": "O Microsoft Edge sincroniza o New DeskTab pela sua conta Microsoft. O New DeskTab não utiliza um servidor próprio de sincronização. Entre na conta e ative a sincronização de extensões no seu perfil do Microsoft Edge.",
         "brave": "Indisponível no Brave: ele pode armazenar dados do New DeskTab em chrome.storage.sync, mas atualmente não os propaga entre dispositivos.",
-        "unsupported": "Por enquanto, o armazenamento sincronizado está disponível apenas no Google Chrome. Os outros navegadores continuarão bloqueados até que a sincronização entre dispositivos seja verificada."
+        "unsupported": "A sincronização não está disponível neste navegador."
       },
       "existingNotice": "Ao aceitar a mudança para Sincronizado, os dados sincronizados que já existirem serão carregados.",
       "deleteData": "Excluir dados sincronizados",

@@ -24,11 +24,25 @@ function getBrowserNoticeKey(browser) {
     return 'settingsModal.sync.browserSupport.chrome';
   }
 
+  if (browser === SYNC_BROWSERS.EDGE) {
+    return 'settingsModal.sync.browserSupport.edge';
+  }
+
   if (browser === SYNC_BROWSERS.BRAVE) {
     return 'settingsModal.sync.browserSupport.brave';
   }
 
   return 'settingsModal.sync.browserSupport.unsupported';
+}
+
+function getBrowserDescriptionKey(browser) {
+  if (browser === SYNC_BROWSERS.CHROME) {
+    return 'settingsModal.sync.synced.description';
+  }
+  if (browser === SYNC_BROWSERS.EDGE) {
+    return 'settingsModal.sync.synced.edgeDescription';
+  }
+  return 'settingsModal.sync.synced.unavailableDescription';
 }
 
 function formatExactBytes(bytes) {
@@ -99,6 +113,7 @@ export function initSyncSection({ onRequestSaveStateUpdate, onApplyStorageMode }
   const usageFormatToggle = document.getElementById('storage-usage-format-toggle');
   const compatibilityNotice = document.getElementById('storage-sync-compatibility-notice');
   const browserNotice = document.getElementById('storage-sync-browser-notice');
+  const syncedDescription = document.getElementById('storage-sync-description');
   const unsupportedReason = document.getElementById('storage-sync-unavailable-reason');
   const existingNotice = document.getElementById('storage-sync-existing-notice');
   const persistenceStatus = document.getElementById('storage-persistence-status');
@@ -538,7 +553,8 @@ export function initSyncSection({ onRequestSaveStateUpdate, onApplyStorageMode }
     if (syncHelp) syncHelp.hidden = !hasCloudData;
     if (!hasCloudData) resetSyncTooltip();
     if (unsupportedReason) {
-      unsupportedReason.hidden = hasCloudData || browserSupport.canSync;
+      unsupportedReason.hidden = hasCloudData || browserSupport.canSync
+        || browserSupport.browser === SYNC_BROWSERS.UNSUPPORTED;
       if (!unsupportedReason.hidden) {
         unsupportedReason.textContent = t(getBrowserNoticeKey(browserSupport.browser));
       }
@@ -630,8 +646,14 @@ export function initSyncSection({ onRequestSaveStateUpdate, onApplyStorageMode }
   function syncUI() {
     const selectedMode = getDraftStorageMode();
     const browserNoticeKey = getBrowserNoticeKey(browserSupport.browser);
+    const descriptionKey = getBrowserDescriptionKey(browserSupport.browser);
     const compatibility = getSyncCompatibility();
     const isVersionBlocked = compatibility?.reason === 'newer-sync-data';
+
+    if (syncedDescription) {
+      syncedDescription.dataset.i18n = descriptionKey;
+      syncedDescription.textContent = t(descriptionKey);
+    }
 
     if (browserNotice) {
       browserNotice.dataset.i18n = browserNoticeKey;

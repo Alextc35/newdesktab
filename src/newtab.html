@@ -443,6 +443,10 @@
             data-tab="folder-editor-panel-general" role="tab"
             aria-controls="folder-editor-panel-general"
             data-i18n="folder.editor.sections.general">General</button>
+          <button class="edit-bookmark-modal-tab-btn" type="button" hidden
+            data-tab="folder-editor-panel-presets" role="tab"
+            aria-controls="folder-editor-panel-presets"
+            data-i18n="settingsModal.bookmark.presets.tab">Library</button>
           <button class="edit-bookmark-modal-tab-btn" type="button"
             data-tab="folder-editor-panel-style" role="tab"
             aria-controls="folder-editor-panel-style"
@@ -572,6 +576,40 @@
                 <label for="folder-editor-symbol-color" data-i18n="folder.editor.iconColor">Symbol color:</label>
                 <input id="folder-editor-symbol-color" type="color" value="#f8fafc">
               </div>
+            </div>
+            <div id="folder-editor-panel-presets" hidden
+              class="modal-field edit-bookmark-modal-tab-content preset-library-panel is-hidden custom-scrollbar"
+              role="tabpanel">
+              <section class="preset-library" data-folder-preset-library
+                aria-labelledby="folder-preset-library-title">
+                <div class="preset-library-heading">
+                  <h3 id="folder-preset-library-title"
+                    data-i18n="settingsModal.folder.presets.title">Saved folder styles</h3>
+                  <p data-i18n="settingsModal.folder.presets.description">
+                    Save folder styles and reuse them when configuring the default folder.
+                  </p>
+                </div>
+                <div class="preset-library-card">
+                  <label class="preset-library-label" for="folder-preset-name"
+                    data-i18n="settingsModal.bookmark.presets.name">Style name</label>
+                  <div class="preset-create-row">
+                    <input id="folder-preset-name" data-preset-name type="text" maxlength="40">
+                    <button data-preset-save class="btn btn-primary" type="button"
+                      data-i18n="settingsModal.bookmark.presets.save">Save style</button>
+                  </div>
+                </div>
+                <div class="preset-library-card">
+                  <label class="preset-library-label" for="folder-preset-select"
+                    data-i18n="settingsModal.bookmark.presets.saved">Saved styles</label>
+                  <div class="preset-manage-row">
+                    <select id="folder-preset-select" data-preset-select data-custom-select></select>
+                    <button data-preset-apply class="btn btn-secondary" type="button"
+                      data-i18n="settingsModal.bookmark.presets.apply">Use</button>
+                    <button data-preset-delete class="btn btn-danger" type="button"
+                      data-i18n="settingsModal.bookmark.presets.delete">Delete</button>
+                  </div>
+                </div>
+              </section>
             </div>
           </div>
           <div class="edit-bookmark-modal-preview-panel">
@@ -1020,7 +1058,7 @@
                       <span id="storage-persistence-indicator" class="storage-persistence-indicator" hidden
                         data-status="idle" aria-hidden="true"></span>
                     </span>
-                    <small data-i18n="settingsModal.sync.synced.description">Disponible en perfiles de Google Chrome conectados a la misma cuenta.</small>
+                    <small id="storage-sync-description" data-i18n="settingsModal.sync.synced.description">Disponible en perfiles de Google Chrome conectados a la misma cuenta.</small>
                     <small id="storage-sync-unavailable-reason" class="storage-sync-unavailable-reason" hidden></small>
                   </span>
                 </label>
@@ -1332,7 +1370,7 @@
           <div id="settings-modal-tab-bookmark"
             class="settings-modal-tab-content is-hidden custom-scrollbar">
             <h2 data-i18n="settingsModal.bookmark.title">Favoritos</h2>
-            <section class="default-bookmark-settings"
+            <section class="default-bookmark-settings default-item-settings"
               aria-labelledby="default-bookmark-settings-title">
               <h3 id="default-bookmark-settings-title" class="settings-action-heading">
                 <svg class="settings-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5h10v15l-5-3.1L7 19.5Z"/></svg>
@@ -1343,6 +1381,16 @@
               </p>
               <button id="settings-bookmark-configure" class="btn btn-secondary" type="button"
                 data-i18n="settingsModal.bookmark.configure">Configurar favorito por defecto</button>
+            </section>
+            <section class="default-folder-settings default-item-settings"
+              aria-labelledby="default-folder-settings-title">
+              <h3 id="default-folder-settings-title" class="settings-action-heading">
+                <svg class="settings-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h7l2-3h9v16H3Z"/></svg>
+                <span data-i18n="settingsModal.folder.title">Default folder</span>
+              </h3>
+              <p data-i18n="settingsModal.folder.description">Configure the appearance of newly created folders.</p>
+              <button id="settings-folder-configure" class="btn btn-secondary" type="button"
+                data-i18n="settingsModal.folder.configure">Configure default folder</button>
             </section>
             <section class="bookmark-behavior-settings bookmark-drag-settings"
               aria-labelledby="bookmark-drag-settings-title">

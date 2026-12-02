@@ -13,7 +13,7 @@
     "success": "{{count}} signets et {{folders}} dossiers importés.",
     "empty": "Aucun favori à importer n'a été trouvé.",
     "error": "Impossible d'importer vos favoris. Réessayez ou choisissez un autre fichier.",
-    "quotaError": "Ces favoris dépassent Chrome Sync espace de stockage. Passez en mode Locale dans Paramètres → Synchroniser, puis réessayez.",
+    "quotaError": "Ces favoris dépassent Chrome / Edge Sync espace de stockage. Passez en mode Locale dans Paramètres → Synchroniser, puis réessayez.",
     "unavailable": "L'importation directement depuis Chrome n'est pas disponible. Vous pouvez plutôt importer un fichier de signets HTML.",
     "chromeButton": "Importer depuis Google Chrome",
     "htmlButton": "Importer un fichier HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main n'a pas d'espace libre pour ces signets. Libérez une cellule de la grille et réessayez."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Dossier par défaut · Microsoft Edge",
+      "folders": "Choisissez l'apparence utilisée lors de la création de nouveaux dossiers. Enregistrez des styles et réutilisez-les lors de la configuration du dossier par défaut.",
+      "sync": "Microsoft Edge synchronise New DeskTab via votre compte Microsoft. New DeskTab n'exécute pas son propre serveur de synchronisation. Connectez-vous et activez la synchronisation des extensions dans votre profil Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Synchronisez sans changer de mode",
       "sync": "Les modifications reçues via Chrome Sync actualisent désormais les onglets New DeskTab ouverts sans devoir passer en mode Local puis revenir à Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Donnez-lui l'impression d'être à votre image.",
-        "body": "Dans Paramètres → [[wallpapers|Thème]], choisissez une couleur, une image ou un arrière-plan vidéo et faites pivoter vos fonds d'écran préférés. Dans Paramètres → [[sync|Synchronisation]], synchronisez votre espace sur tous les appareils à l'aide du compte connecté à votre profil Chrome.",
+        "body": "Dans Paramètres → [[wallpapers|Thème]], choisissez une couleur, une image ou un arrière-plan vidéo et faites pivoter vos fonds d'écran préférés. Dans Paramètres → [[sync|Synchronisation]], synchronisez votre espace sur tous les appareils à l'aide du compte connecté à votre profil Google Chrome / Microsoft Edge.",
         "hint": "Ajoutez un [[clock|horloge]] depuis + → Widgets. Vous pouvez également personnaliser le [[appearance|apparence]] de vos dossiers."
       },
       "ready": {
         "title": "Vous connaissez l'essentiel.",
         "body": "Appuyez sur [[search|/]] pour rechercher un signet. Utilisez les flèches [[history|annuler et refaire]] pour récupérer les modifications ; les signets supprimés vont dans [[trash|corbeille]].",
-        "hint": "Les modifications sont enregistrées automatiquement. Dans Paramètres, exportez un [[backup|sauvegarde]] ou activez Google Chrome [[sync|synchronisation]] facultatif."
+        "hint": "Les modifications sont enregistrées automatiquement. Dans Paramètres, exportez un [[backup|sauvegarde]] ou activez Google Chrome / Microsoft Edge [[sync|synchronisation]] facultatif."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Éléments déplacés vers l'espace de travail sélectionné"
     },
     "settings": {
+      "folderDefaultSaved": "Apparence du dossier par défaut enregistrée.",
+      "folderDefaultError": "Impossible d'enregistrer l'apparence du dossier par défaut.",
       "saved": "Paramètres enregistrés",
       "bookmarkDefaultSaved": "Apparence du signet par défaut enregistrée",
       "bookmarkDefaultError": "Impossible d'enregistrer l'apparence par défaut des favoris",
@@ -479,6 +486,9 @@
       "cancel": "Supprimer les modifications apportées à la corbeille ?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Abandonner les modifications de l'apparence du dossier par défaut ?"
+      },
       "cancel": "Annuler les modifications des paramètres ?",
       "reset": "Réinitialiser tous les paramètres ? Les signets ne seront pas supprimés.",
       "deleteAllData": "Supprimer toutes les données locales NewDeskTab de cet appareil ? Les signets, dossiers, widgets, paramètres, éléments de la corbeille, images locales et vidéos locales seront définitivement supprimés. Les données cloud ne seront pas modifiées. Si la synchronisation est active, cet appareil passera d'abord en local. Cette action ne peut pas être annulée.",
@@ -777,6 +787,16 @@
       "help": "Aide",
       "information": "Informations"
     },
+    "folder": {
+      "title": "Dossier par défaut",
+      "description": "Choisissez l'apparence utilisée lors de la création de nouveaux dossiers.",
+      "configure": "Configurer le dossier par défaut",
+      "editorTitle": "Apparence du dossier par défaut",
+      "presets": {
+        "title": "Bibliothèque de styles",
+        "description": "Enregistrez des styles et réutilisez-les lors de la configuration du dossier par défaut."
+      }
+    },
     "general": {
       "title": "Général",
       "subtitle": "Paramètres",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synchronisé",
         "description": "Disponible dans les profils Google Chrome connectés au même compte.",
+        "edgeDescription": "Disponible dans les profils Microsoft Edge connectés au même compte.",
+        "unavailableDescription": "La synchronisation n’est pas disponible dans ce navigateur.",
         "tooltip": "Informations de synchronisation"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synchronise New DeskTab via votre compte Google. New DeskTab n'exécute pas son propre serveur de synchronisation.",
+        "edge": "Microsoft Edge synchronise New DeskTab via votre compte Microsoft. New DeskTab n'exécute pas son propre serveur de synchronisation. Connectez-vous et activez la synchronisation des extensions dans votre profil Microsoft Edge.",
         "brave": "Indisponible dans Brave : il peut stocker les données New DeskTab dans chrome.storage.sync, mais ne les propage actuellement pas entre les appareils.",
-        "unsupported": "Le stockage synchronisé n'est disponible que dans Google Chrome pour le moment. Les autres navigateurs restent désactivés jusqu'à ce que la prise en charge multi-appareils soit vérifiée."
+        "unsupported": "La synchronisation n’est pas disponible dans ce navigateur."
       },
       "existingNotice": "Accepter le passage à Synchronisé charge toutes les données synchronisées qui existent déjà.",
       "deleteData": "Supprimer les données synchronisées",

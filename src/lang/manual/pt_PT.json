@@ -329,7 +329,7 @@
         "Abra subpastas e use Voltar ou a localização atual para retornar. No modo de edição de lista, selecione uma linha e use Subir ou Mover para baixo; Alt + ↑ / ↓ também move a linha em foco.",
         "Os controles de edição, exclusão e remoção aparecem à direita de cada linha da lista. Clique no nome da pasta para renomeá-la ou no controle de aparência para alterar seu estilo."
       ],
-      "note": "As pastas não têm limite fixo de contagem de itens. A ordem dos marcadores e das subpastas são salvas juntas. Mover, duplicar, excluir ou restaurar uma pasta inclui sua subárvore completa; revisar as confirmações de exclusão.",
+      "note": "As pastas não têm limite fixo de contagem de itens. A ordem dos marcadores e das subpastas são salvas juntas. Mover, duplicar, excluir ou restaurar uma pasta inclui sua subárvore completa; revisar as confirmações de exclusão. Pasta predefinida: Configurações → Favoritos → Configurar pasta predefinida.",
       "tip": "Pastas grandes possuem pesquisas e páginas de 54 itens. No modo de edição de lista, selecione uma linha e use Subir ou Mover para baixo, ou pressione Alt + ↑ / ↓ na linha em foco."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Como posso reutilizar um estilo que gosto?",
       "searchTerms": "salvar estilo; reutilizar aparência; estilos padrão; biblioteca predefinida; aplicar estilo",
       "title": "Reutilizar aparências",
-      "summary": "Salve uma olhada e aplique-a a outros favoritos.",
+      "summary": "Guarde estilos de marcadores e pastas e reutilize-os.",
       "steps": [
         "Abra a Biblioteca do editor para escolher um visual da coleção disponível.",
         "Salve uma aparência personalizada como predefinição para reutilizar suas cores, texto e ícone sem copiar o nome ou endereço do marcador.",
-        "Em Configurações → Favoritos configure a aparência padrão para novos favoritos. A barra de seleção pode aplicá-lo a itens compatíveis."
+        "Em Configurações → Favoritos, utilize «Configurar favorito padrão» ou «Configurar pasta predefinida» para escolher o aspeto dos novos itens. Cada um tem a sua própria biblioteca de estilos."
       ],
-      "note": "Uma predefinição altera a aparência, não a identidade, o destino ou a posição do marcador.",
+      "note": "Os estilos predefinidos alteram apenas o aspeto. Os nomes, endereços, conteúdos das pastas e posições na grelha mantêm-se.",
       "tip": "Salve uma aparência que você goste na biblioteca de aparências. Reutilize-o em outros cartões sem alterar seus nomes ou endereços."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Como faço para usar o mesmo espaço em outro computador?",
-      "searchTerms": "outro computador; sincronizar dispositivos; sincronização; nuvem; sincronização local; parar a sincronização; desativar a sincronização; modo local",
+      "searchTerms": "outro computador; sincronizar dispositivos; sincronização; nuvem; sincronização local; parar a sincronização; desativar a sincronização; modo local; Google Chrome; Microsoft Edge",
       "title": "Sincronize entre dispositivos",
       "summary": "Compartilhe seu espaço usando a sincronização do navegador.",
       "steps": [
-        "Faça login e ative a sincronização de extensões em seu perfil Google Chrome.",
+        "Faça login e ative a sincronização de extensões em seu perfil Google Chrome / Microsoft Edge.",
         "Em Configurações → Sincronização escolha Sincronizado e aceite a confirmação. A mudança entra em vigor imediatamente: os marcadores e configurações sincronizados existentes são carregados ou os dados locais salvos são sincronizados se não existirem.",
-        "Use o mesmo perfil Google Chrome e extensão ID no outro dispositivo. Verifique o status da sincronização e o espaço disponível no painel. Mantenha um backup completo separado antes de desinstalar."
+        "Use o mesmo perfil Google Chrome / Microsoft Edge e extensão ID no outro dispositivo. Verifique o status da sincronização e o espaço disponível no painel. Mantenha um backup completo separado antes de desinstalar. Chrome e Edge sincronizam separadamente; utilize o mesmo navegador e a mesma conta em todos os dispositivos."
       ],
       "note": "Arquivos locais, lixeira e dicas diárias pertencem a cada dispositivo. A sincronização tem limites de armazenamento; use URLs alternativos para imagens e vídeos locais. A escolha de Locais também pede confirmação e tem efeito imediato, mantendo armazenados os dados sincronizados.",
       "tip": "A sincronização compartilha seu espaço entre dispositivos, mas os arquivos locais precisam de um URL alternativo. Consulte Configurações → Sincronização."

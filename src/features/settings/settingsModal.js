@@ -25,6 +25,7 @@ import {
 import { initGeneralSection } from './generalSection.js';
 import { initThemeSection } from './themeSection.js';
 import { initBookmarkSection } from './bookmarkSection.js';
+import { initFolderSection } from './folderSection.js';
 import { initLanguageSection } from './languageSection.js';
 import { initSyncSection } from './syncSection.js';
 import { initShortcutSection } from './shortcutSection.js';
@@ -105,6 +106,7 @@ export function initSettingsModal() {
   const bookmarkSection = initBookmarkSection({
     onRequestSaveStateUpdate: updateSaveButtonState
   });
+  initFolderSection({ onRequestSaveStateUpdate: updateSaveButtonState });
 
   const languageSection = initLanguageSection({
     onRequestSaveStateUpdate: updateSaveButtonState

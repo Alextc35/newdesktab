@@ -316,8 +316,8 @@
 }
 
 .folder-previews .bookmark-favicon.bookmark-favicon-fallback {
-  background: var(--folder-preview-background, transparent);
-  color: var(--folder-preview-text, var(--ui-text));
+  background-color: var(--ui-selected);
+  color: var(--ui-text);
 }
 
 .folder-previews:not(:empty) {

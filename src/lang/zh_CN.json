@@ -13,7 +13,7 @@
     "success": "导入了 {{count}} 个书签和 {{folders}} 个文件夹。",
     "empty": "未找到可导入的书签。",
     "error": "无法导入您的书签。再试一次或选择另一个文件。",
-    "quotaError": "这些书签超出了 Chrome Sync 存储空间。在 设置 → 同步 中切换到 本地 模式，然后重试。",
+    "quotaError": "这些书签超出了 Chrome / Edge Sync 存储空间。在 设置 → 同步 中切换到 本地 模式，然后重试。",
     "unavailable": "无法直接从 Chrome 导入。您可以导入 HTML 书签文件。",
     "chromeButton": "从 Google Chrome 导入",
     "htmlButton": "导入 HTML 文件",
@@ -39,6 +39,11 @@
     "mainFull": "Main 没有可用空间来容纳这些书签。释放一个网格单元并重试。"
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "默认文件夹 · Microsoft Edge",
+      "folders": "选择创建新文件夹时使用的外观。 保存样式并在设置默认文件夹时重复使用。",
+      "sync": "Microsoft Edge 通过您的 Microsoft 帐户同步 New DeskTab。 New DeskTab 不运行自己的同步服务器。 登录并在您的 Microsoft Edge 个人资料中启用扩展同步。"
+    },
     "v1_1_2": {
       "title": "无需切换模式即可同步",
       "sync": "通过 Chrome Sync 收到的更改现在会刷新打开的 New DeskTab 选项卡，而无需切换到本地并返回同步。",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "让它感觉像你。",
-        "body": "在设置 → [[wallpapers|主题]] 中，选择颜色、图像或视频背景并旋转您喜爱的壁纸。在“设置” → [[sync|同步]] 中，使用登录 Chrome 个人资料的帐户在设备之间同步您的空间。",
+        "body": "在设置 → [[wallpapers|主题]] 中，选择颜色、图像或视频背景并旋转您喜爱的壁纸。在“设置” → [[sync|同步]] 中，使用登录 Google Chrome / Microsoft Edge 个人资料的帐户在设备之间同步您的空间。",
         "hint": "从 + → 小部件添加 [[clock|时钟]]。您也可以自定义文件夹的 [[appearance|外观]] 。"
       },
       "ready": {
         "title": "你知道要点。",
         "body": "按 [[search|/]] 查找书签。使用 [[history|撤消和重做]] 箭头恢复更改；删除的书签转到 [[trash|回收站]]。",
-        "hint": "更改自动保存。在“设置”中，导出 [[backup|备份]] 或启用可选的 Google Chrome [[sync|同步]]。"
+        "hint": "更改自动保存。在“设置”中，导出 [[backup|备份]] 或启用可选的 Google Chrome / Microsoft Edge [[sync|同步]]。"
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "项目移至选定的工作区"
     },
     "settings": {
+      "folderDefaultSaved": "已保存默认文件夹外观。",
+      "folderDefaultError": "无法保存默认文件夹外观。",
       "saved": "设置已保存",
       "bookmarkDefaultSaved": "已保存默认书签外观",
       "bookmarkDefaultError": "无法保存默认书签外观",
@@ -479,6 +486,9 @@
       "cancel": "放弃回收站更改？"
     },
     "settings": {
+      "folder": {
+        "cancel": "放弃对默认文件夹外观的更改？"
+      },
       "cancel": "放弃设置更改？",
       "reset": "重置所有设置？书签不会被删除。",
       "deleteAllData": "从此设备中删除所有本地 NewDeskTab 数据吗？书签、文件夹、小部件、设置、回收站项目、本地图像和本地视频将被永久删除。云数据不会改变。如果同步处于活动状态，该设备将首先切换到本地。此操作无法撤消。",
@@ -777,6 +787,16 @@
       "help": "帮助",
       "information": "信息"
     },
+    "folder": {
+      "title": "默认文件夹",
+      "description": "选择创建新文件夹时使用的外观。",
+      "configure": "配置默认文件夹",
+      "editorTitle": "默认文件夹外观",
+      "presets": {
+        "title": "风格库",
+        "description": "保存样式并在设置默认文件夹时重复使用。"
+      }
+    },
     "general": {
       "title": "一般",
       "subtitle": "设置",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "已同步",
         "description": "在连接到同一帐户的 Google Chrome 配置文件中可用。",
+        "edgeDescription": "在连接到同一帐户的 Microsoft Edge 配置文件中可用。",
+        "unavailableDescription": "此浏览器不支持同步。",
         "tooltip": "同步信息"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome 通过您的 Google 帐户同步 New DeskTab。 New DeskTab 不运行自己的同步服务器。",
+        "edge": "Microsoft Edge 通过您的 Microsoft 帐户同步 New DeskTab。 New DeskTab 不运行自己的同步服务器。 登录并在您的 Microsoft Edge 个人资料中启用扩展同步。",
         "brave": "在 Brave 中不可用：它可以在 chrome.storage.sync 中存储 New DeskTab 数据，但目前不会在设备之间传播它。",
-        "unsupported": "同步存储目前仅在 Google Chrome 中可用。在验证跨设备支持之前，其他浏览器将保持禁用状态。"
+        "unsupported": "此浏览器不支持同步。"
       },
       "existingNotice": "接受切换到“已同步”会加载任何已存在的同步数据。",
       "deleteData": "删除同步数据",

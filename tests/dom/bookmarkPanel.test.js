@@ -37,6 +37,27 @@ describe('BookmarkEditorPanel', () => {
     panel.destroy();
   });
 
+  test('edit mode places the Library after General and Style with matching keyboard order', () => {
+    const panel = createBookmarkEditorPanel({
+      host: document.getElementById('bookmark-modal-form-host'),
+      mode: 'edit',
+      value: { id: 'existing', name: 'Existing', url: 'https://example.test' }
+    });
+    expect(panel.sections).toEqual(['general', 'style', 'presets']);
+    expect([...panel.root.querySelectorAll('[role="tab"]')].map(button => button.dataset.tabButton))
+      .toEqual(['general', 'style', 'presets']);
+    const general = panel.root.querySelector('[data-tab-button="general"]');
+    const library = panel.root.querySelector('[data-tab-button="presets"]');
+    expect(general.getAttribute('aria-selected')).toBe('true');
+    general.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    expect(library.getAttribute('aria-selected')).toBe('true');
+    expect(panel.root.querySelector('[data-tab-panel="presets"]').classList.contains('is-hidden')).toBe(false);
+    library.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(general.getAttribute('aria-selected')).toBe('true');
+    expect(panel.isDirty()).toBe(false);
+    panel.destroy();
+  });
+
   test('caption position updates the preview without changing large icons', () => {
     const panel = createBookmarkEditorPanel({
       host: document.getElementById('bookmark-modal-form-host'), mode: 'edit',

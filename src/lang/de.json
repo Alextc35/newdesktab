@@ -13,7 +13,7 @@
     "success": "{{count}} Lesezeichen und {{folders}} Ordner importiert.",
     "empty": "Es wurden keine Lesezeichen zum Importieren gefunden.",
     "error": "Ihre Lesezeichen konnten nicht importiert werden. Versuchen Sie es erneut oder wählen Sie eine andere Datei.",
-    "quotaError": "Diese Lesezeichen überschreiten den Speicherplatz von Chrome Sync. Wechseln Sie in Einstellungen → Synchronisieren in den Lokal-Modus und versuchen Sie es dann erneut.",
+    "quotaError": "Diese Lesezeichen überschreiten den Speicherplatz von Chrome / Edge Sync. Wechseln Sie in Einstellungen → Synchronisieren in den Lokal-Modus und versuchen Sie es dann erneut.",
     "unavailable": "Der direkte Import aus Chrome ist nicht verfügbar. Sie können stattdessen eine HTML-Lesezeichendatei importieren.",
     "chromeButton": "Import aus Google Chrome",
     "htmlButton": "HTML-Datei importieren",
@@ -39,6 +39,11 @@
     "mainFull": "Main verfügt über keinen freien Speicherplatz für diese Lesezeichen. Geben Sie eine Gitterzelle frei und versuchen Sie es erneut."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Standardordner · Microsoft Edge",
+      "folders": "Wählen Sie das Erscheinungsbild für neu erstellte Ordner. Speichern Sie Stile und verwenden Sie sie beim Einrichten des Standardordners wieder.",
+      "sync": "Microsoft Edge synchronisiert New DeskTab über Ihr Microsoft-Konto. New DeskTab führt keinen eigenen Synchronisierungsserver aus. Melden Sie sich an und aktivieren Sie die Erweiterungssynchronisierung in Ihrem Microsoft Edge-Profil."
+    },
     "v1_1_2": {
       "title": "Synchronisierung ohne Moduswechsel",
       "sync": "Über Chrome Sync empfangene Änderungen aktualisieren jetzt geöffnete New DeskTab-Tabs, ohne dass du zu „Lokal“ und zurück zu „Synchronisiert“ wechseln musst.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Lass es sich wie du fühlen.",
-        "body": "Wählen Sie unter Einstellungen → [[wallpapers|Thema]] eine Farbe, ein Bild oder einen Videohintergrund aus und drehen Sie Ihre Lieblingshintergründe. Synchronisieren Sie Ihren Bereich unter Einstellungen → [[sync|Synchronisierung]] geräteübergreifend mit dem Konto, das Sie in Ihrem Chrome-Profil angemeldet haben.",
+        "body": "Wählen Sie unter Einstellungen → [[wallpapers|Thema]] eine Farbe, ein Bild oder einen Videohintergrund aus und drehen Sie Ihre Lieblingshintergründe. Synchronisieren Sie Ihren Bereich unter Einstellungen → [[sync|Synchronisierung]] geräteübergreifend mit dem Konto, das Sie in Ihrem Google Chrome / Microsoft Edge-Profil angemeldet haben.",
         "hint": "Fügen Sie einen [[clock|Uhr]] aus + → Widgets hinzu. Sie können auch den [[appearance|Aussehen]] Ihrer Ordner anpassen."
       },
       "ready": {
         "title": "Sie kennen das Wesentliche.",
         "body": "Drücken Sie [[search|/]], um ein Lesezeichen zu finden. Verwenden Sie die [[history|rückgängig machen und wiederholen]]-Pfeile, um Änderungen wiederherzustellen. Gelöschte Lesezeichen gehen zu [[trash|Papierkorb]].",
-        "hint": "Änderungen werden automatisch gespeichert. Exportieren Sie in den Einstellungen einen [[backup|Sicherung]] oder aktivieren Sie optional Google Chrome [[sync|Synchronisation]]."
+        "hint": "Änderungen werden automatisch gespeichert. Exportieren Sie in den Einstellungen einen [[backup|Sicherung]] oder aktivieren Sie optional Google Chrome / Microsoft Edge [[sync|Synchronisation]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elemente wurden in den ausgewählten Arbeitsbereich verschoben"
     },
     "settings": {
+      "folderDefaultSaved": "Erscheinungsbild des Standardordners gespeichert.",
+      "folderDefaultError": "Das Erscheinungsbild des Standardordners konnte nicht gespeichert werden.",
       "saved": "Einstellungen gespeichert",
       "bookmarkDefaultSaved": "Standard-Lesezeichendarstellung gespeichert",
       "bookmarkDefaultError": "Das Standard-Lesezeichen-Erscheinungsbild konnte nicht gespeichert werden",
@@ -479,6 +486,9 @@
       "cancel": "Änderungen im Papierkorb verwerfen?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Änderungen am Erscheinungsbild des Standardordners verwerfen?"
+      },
       "cancel": "Einstellungsänderungen verwerfen?",
       "reset": "Alle Einstellungen zurücksetzen? Lesezeichen werden nicht gelöscht.",
       "deleteAllData": "Alle lokalen NewDeskTab-Daten von diesem Gerät löschen? Lesezeichen, Ordner, Widgets, Einstellungen, Papierkorbelemente, lokale Bilder und lokale Videos werden dauerhaft gelöscht. Cloud-Daten werden nicht verändert. Wenn die Synchronisierung aktiv ist, wechselt dieses Gerät zuerst zu „Lokal“. Diese Aktion kann nicht rückgängig gemacht werden.",
@@ -777,6 +787,16 @@
       "help": "Hilfe",
       "information": "Informationen"
     },
+    "folder": {
+      "title": "Standardordner",
+      "description": "Wählen Sie das Erscheinungsbild für neu erstellte Ordner.",
+      "configure": "Standardordner konfigurieren",
+      "editorTitle": "Erscheinungsbild des Standardordners",
+      "presets": {
+        "title": "Stilbibliothek",
+        "description": "Speichern Sie Stile und verwenden Sie sie beim Einrichten des Standardordners wieder."
+      }
+    },
     "general": {
       "title": "Allgemein",
       "subtitle": "Einstellungen",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synchronisiert",
         "description": "Verfügbar in Google Chrome Profilen, die mit demselben Konto verbunden sind.",
+        "edgeDescription": "Verfügbar in Microsoft Edge Profilen, die mit demselben Konto verbunden sind.",
+        "unavailableDescription": "Die Synchronisierung ist in diesem Browser nicht verfügbar.",
         "tooltip": "Synchronisierungsinformationen"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synchronisiert New DeskTab über Ihr Google-Konto. New DeskTab führt keinen eigenen Synchronisierungsserver aus.",
+        "edge": "Microsoft Edge synchronisiert New DeskTab über Ihr Microsoft-Konto. New DeskTab führt keinen eigenen Synchronisierungsserver aus. Melden Sie sich an und aktivieren Sie die Erweiterungssynchronisierung in Ihrem Microsoft Edge-Profil.",
         "brave": "In Brave nicht verfügbar: Es kann New DeskTab-Daten in chrome.storage.sync speichern, gibt sie derzeit jedoch nicht zwischen Geräten weiter.",
-        "unsupported": "Synchronisierter Speicher ist derzeit nur in Google Chrome verfügbar. Andere Browser bleiben deaktiviert, bis die geräteübergreifende Unterstützung überprüft wurde."
+        "unsupported": "Die Synchronisierung ist in diesem Browser nicht verfügbar."
       },
       "existingNotice": "Wenn Sie den Wechsel zu „Synchronisiert“ akzeptieren, werden alle bereits vorhandenen synchronisierten Daten geladen.",
       "deleteData": "Synchronisierte Daten löschen",

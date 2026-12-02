@@ -329,7 +329,7 @@
         "Otvorite podmape i upotrijebite natrag ili put za povratak. U načinu uređivanja popisa odaberite redak i upotrijebite Pomakni se gore ili Pomakni se dolje; Alt + ↑ / ↓ također pomiče fokusirani red.",
         "Kontrole za uređivanje, brisanje i premještanje pojavljuju se desno od svakog reda popisa. Pritisnite naziv mape da biste je preimenovali ili njenu kontrolu izgleda da biste promijenili stil."
       ],
-      "note": "Mape nemaju fiksno ograničenje broja stavki. Redoslijed oznaka i podmapa sprema se zajedno. Premještanje, dupliciranje, brisanje ili vraćanje mape uključuje njezino potpuno podstablo; pregled potvrda brisanja.",
+      "note": "Mape nemaju fiksno ograničenje broja stavki. Redoslijed oznaka i podmapa sprema se zajedno. Premještanje, dupliciranje, brisanje ili vraćanje mape uključuje njezino potpuno podstablo; pregled potvrda brisanja. Zadana mapa: postavke → Knjižne oznake → Konfigurirajte zadanu mapu.",
       "tip": "Velike mape imaju pretraživanje i stranice od 54 stavki. U načinu uređivanja popisa odaberite redak i upotrijebite Pomakni se gore ili Pomakni se dolje ili pritisnite Alt + ↑ / ↓ u retku koji je u fokusu."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Kako ponovno upotrijebiti stil koji mi se sviđa?",
       "searchTerms": "sačuvati stil; izgled za ponovnu upotrebu; zadani stilovi; knjižnica unaprijed postavljenih postavki; primijeniti stil",
       "title": "Ponovno upotrijebite izglede",
-      "summary": "Spremite izgled i primijenite ga na druge oznake.",
+      "summary": "Spremite stilove oznaka i mapa i ponovno ih upotrijebite.",
       "steps": [
         "Otvorite biblioteku urednika da odaberete izgled iz dostupne zbirke.",
         "Spremite prilagođeni izgled kao unaprijed zadani za ponovno korištenje njegovih boja, teksta i ikone bez kopiranja naziva ili adrese knjižne oznake.",
-        "U Postavke → Oznake konfigurirajte zadani izgled za nove oznake. Traka odabira može ga primijeniti na kompatibilne stavke."
+        "U postavke → Knjižne oznake upotrijebite „Konfigurirajte zadanu oznaku” ili „Konfigurirajte zadanu mapu” za odabir izgleda novih stavki. Svaka mogućnost ima vlastitu knjižnicu stilova."
       ],
-      "note": "Unaprijed postavka mijenja izgled, a ne identitet oznake, odredište ili položaj.",
+      "note": "Predlošci mijenjaju samo izgled. Nazivi, adrese, sadržaj mapa i položaji u mreži ostaju nepromijenjeni.",
       "tip": "Spremite izgled koji vam se sviđa u knjižnici izgleda. Ponovno ga upotrijebite na drugim karticama bez mijenjanja njihovih imena ili adresa."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Kako mogu koristiti isti prostor na drugom računalu?",
-      "searchTerms": "drugo računalo; sinkronizirati uređaje; sinkronizacija; oblak; lokalna sinkronizacija; zaustaviti sinkronizaciju; onemogući sinkronizaciju; lokalni način rada",
+      "searchTerms": "drugo računalo; sinkronizirati uređaje; sinkronizacija; oblak; lokalna sinkronizacija; zaustaviti sinkronizaciju; onemogući sinkronizaciju; lokalni način rada; Google Chrome; Microsoft Edge",
       "title": "Sinkronizirajte sve uređaje",
       "summary": "Podijelite svoj prostor pomoću sinkronizacije preglednika.",
       "steps": [
-        "Prijavite se i omogućite sinkronizaciju proširenja u svom Google Chrome profilu.",
+        "Prijavite se i omogućite sinkronizaciju proširenja u svom Google Chrome / Microsoft Edge profilu.",
         "U Postavke → Sinkronizacija odaberite Sinkronizirano i prihvatite potvrdu. Promjena stupa na snagu odmah: učitavaju se postojeće sinkronizirane oznake i postavke ili se sinkroniziraju vaši spremljeni lokalni podaci ako ne postoje.",
-        "Koristite isti Google Chrome profil i proširenje ID na drugom uređaju. Provjerite status sinkronizacije i raspoloživi prostor na ploči. Sačuvajte zasebnu punu sigurnosnu kopiju prije deinstalacije."
+        "Koristite isti Google Chrome / Microsoft Edge profil i proširenje ID na drugom uređaju. Provjerite status sinkronizacije i raspoloživi prostor na ploči. Sačuvajte zasebnu punu sigurnosnu kopiju prije deinstalacije. Chrome i Edge sinkroniziraju se odvojeno; na svim uređajima koristite isti preglednik i račun."
       ],
       "note": "Lokalne datoteke, koš za smeće i dnevni savjeti pripadaju svakom uređaju. Sinkronizacija ima ograničenja pohrane; koristite alternativne URL-ove za lokalne slike i videozapise. Odabir Lokalno također traži potvrdu i odmah stupa na snagu, zadržavajući pohranjene sinkronizirane podatke.",
       "tip": "Sinkronizacija dijeli vaš prostor na više uređaja, ali lokalne datoteke trebaju alternativni URL. Pogledajte Postavke → Sinkronizacija."

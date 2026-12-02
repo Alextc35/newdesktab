@@ -13,7 +13,7 @@
     "success": "{{count}} marcaje și {{folders}} foldere importate.",
     "empty": "Nu au fost găsite marcaje de importat.",
     "error": "Nu s-au putut importa marcajele dvs. Încercați din nou sau alegeți alt fișier.",
-    "quotaError": "Aceste marcaje depășesc Chrome Sync spațiu de stocare. Comutați la modul Local în Setări → Sincronizare, apoi încercați din nou.",
+    "quotaError": "Aceste marcaje depășesc Chrome / Edge Sync spațiu de stocare. Comutați la modul Local în Setări → Sincronizare, apoi încercați din nou.",
     "unavailable": "Importarea direct din Chrome nu este disponibilă. În schimb, puteți importa un fișier de marcaj HTML.",
     "chromeButton": "Importați din Google Chrome",
     "htmlButton": "Importați fișierul HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main nu are spațiu liber pentru aceste marcaje. Eliberați o celulă de grilă și încercați din nou."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Folder implicit · Microsoft Edge",
+      "folders": "Alegeți aspectul folosit la crearea folderelor noi. Salvați stilurile și reutilizați-le atunci când configurați folderul implicit.",
+      "sync": "Microsoft Edge sincronizează New DeskTab prin Contul dvs. Microsoft. New DeskTab nu rulează propriul server de sincronizare. Conectați-vă și activați sincronizarea extensiilor în profilul dvs. Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sincronizare fără schimbarea modurilor",
       "sync": "Changes received through Chrome Sync now refresh open New DeskTab tabs without switching to Local and back to Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Fă-l să se simtă ca tine.",
-        "body": "În Setări → [[wallpapers|Temă]], alegeți o culoare, o imagine sau un fundal video și rotiți imaginile de fundal preferate. În Setări → [[sync|Sincronizare]], sincronizați-vă spațiul pe dispozitive folosind contul conectat la profilul dvs. Chrome.",
+        "body": "În Setări → [[wallpapers|Temă]], alegeți o culoare, o imagine sau un fundal video și rotiți imaginile de fundal preferate. În Setări → [[sync|Sincronizare]], sincronizați-vă spațiul pe dispozitive folosind contul conectat la profilul dvs. Google Chrome / Microsoft Edge.",
         "hint": "Adăugați un [[clock|ceas]] din + → Widgeturi. Puteți personaliza și [[appearance|aspectul]] dosarele dvs."
       },
       "ready": {
         "title": "Știi esențialul.",
         "body": "Apăsați [[search|/]] pentru a găsi un marcaj. Utilizați săgețile [[history|anulați și refaceți]] pentru a recupera modificările; marcajele șterse ajung la [[trash|coșul de reciclare]].",
-        "hint": "Modificările se salvează automat. În Setări, exportați un [[backup|backup]] sau activați opțional Google Chrome [[sync|sincronizare]]."
+        "hint": "Modificările se salvează automat. În Setări, exportați un [[backup|backup]] sau activați opțional Google Chrome / Microsoft Edge [[sync|sincronizare]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elementele mutate în spațiul de lucru selectat"
     },
     "settings": {
+      "folderDefaultSaved": "Aspectul folderului implicit a fost salvat.",
+      "folderDefaultError": "Nu s-a putut salva aspectul folderului implicit.",
       "saved": "Setările au fost salvate",
       "bookmarkDefaultSaved": "Aspectul de marcaj implicit a fost salvat",
       "bookmarkDefaultError": "Nu s-a putut salva aspectul implicit al marcajului",
@@ -479,6 +486,9 @@
       "cancel": "Renunțați la modificările coșului de reciclare?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Renunțați la modificările aspectului folderului implicit?"
+      },
       "cancel": "Renunțați la modificările setărilor?",
       "reset": "Resetați toate setările? Marcajele nu vor fi șterse.",
       "deleteAllData": "Ștergeți toate datele locale NewDeskTab de pe acest dispozitiv? Marcajele, folderele, widget-urile, setările, articolele din coșul de reciclare, imaginile locale și videoclipurile locale vor fi șterse definitiv. Datele din cloud nu vor fi modificate. Dacă Sincronizarea este activă, acest dispozitiv va comuta mai întâi la Local. Această acțiune nu poate fi anulată.",
@@ -777,6 +787,16 @@
       "help": "Ajutor",
       "information": "Informații"
     },
+    "folder": {
+      "title": "Folder implicit",
+      "description": "Alegeți aspectul folosit la crearea folderelor noi.",
+      "configure": "Configurați folderul implicit",
+      "editorTitle": "Aspectul folderului implicit",
+      "presets": {
+        "title": "Biblioteca de stiluri",
+        "description": "Salvați stilurile și reutilizați-le atunci când configurați folderul implicit."
+      }
+    },
     "general": {
       "title": "general",
       "subtitle": "Setări",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sincronizat",
         "description": "Disponibil în Google Chrome profiluri conectate la același cont.",
+        "edgeDescription": "Disponibil în Microsoft Edge profiluri conectate la același cont.",
+        "unavailableDescription": "Sincronizarea nu este disponibilă în acest browser.",
         "tooltip": "Informații de sincronizare"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sincronizează New DeskTab prin Contul dvs. Google. New DeskTab nu rulează propriul server de sincronizare.",
+        "edge": "Microsoft Edge sincronizează New DeskTab prin Contul dvs. Microsoft. New DeskTab nu rulează propriul server de sincronizare. Conectați-vă și activați sincronizarea extensiilor în profilul dvs. Microsoft Edge.",
         "brave": "Indisponibil în Brave: poate stoca date New DeskTab în chrome.storage.sync, dar în prezent nu le propagă între dispozitive.",
-        "unsupported": "Stocarea sincronizată este disponibilă pentru moment numai în Google Chrome. Alte browsere rămân dezactivate până când este verificată compatibilitatea între dispozitive."
+        "unsupported": "Sincronizarea nu este disponibilă în acest browser."
       },
       "existingNotice": "Acceptarea trecerii la Sincronizat încarcă toate datele sincronizate care există deja.",
       "deleteData": "Ștergeți datele sincronizate",

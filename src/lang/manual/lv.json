@@ -329,7 +329,7 @@
         "Atveriet apakšmapes un izmantojiet Atpakaļ vai hierarhisku, lai atgrieztos. Saraksta rediģēšanas režīmā atlasiet rindu un izmantojiet Pārvietojieties uz augšu vai Pārvietojieties uz leju; Alt + ↑ / ↓ arī pārvieto fokusēto rindu.",
         "Rediģēšanas, dzēšanas un pārvietošanas vadīklas ir redzamas katras saraksta rindas labajā pusē. Noklikšķiniet uz mapes nosaukuma, lai to pārdēvētu, vai tās izskata vadīklas, lai mainītu tās stilu."
       ],
-      "note": "Mapēm nav fiksēta vienumu skaita ierobežojuma. Grāmatzīmju un apakšmapes secība tiek saglabāta kopā. Mapes pārvietošana, dublēšana, dzēšana vai atjaunošana ietver visu tās apakškoku; pārskatiet dzēšanas apstiprinājumus.",
+      "note": "Mapēm nav fiksēta vienumu skaita ierobežojuma. Grāmatzīmju un apakšmapes secība tiek saglabāta kopā. Mapes pārvietošana, dublēšana, dzēšana vai atjaunošana ietver visu tās apakškoku; pārskatiet dzēšanas apstiprinājumus. Noklusējuma mape: Iestatījumi → Grāmatzīmes → Konfigurēt noklusējuma mapi.",
       "tip": "Lielajās mapēs ir meklēšana un 54 vienumu lapas. Saraksta rediģēšanas režīmā atlasiet rindu un izmantojiet Pārvietojieties uz augšu vai Pārvietojieties uz leju, vai nospiediet Alt + ↑ / ↓ fokusētajā rindā."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Kā atkārtoti izmantot stilu, kas man patīk?",
       "searchTerms": "saglabāt stilu; atkārtotas izmantošanas izskats; noklusējuma stili; iepriekš iestatīta bibliotēka; piemērot stilu",
       "title": "Atkārtoti izmantojiet izskatu",
-      "summary": "Saglabājiet izskatu un lietojiet to citām grāmatzīmēm.",
+      "summary": "Saglabājiet grāmatzīmju un mapju stilus un izmantojiet tos atkārtoti.",
       "steps": [
         "Atveriet redaktora bibliotēku, lai izvēlētos izskatu no pieejamās kolekcijas.",
         "Saglabājiet pielāgotu izskatu kā sākotnējo iestatījumu, lai atkārtoti izmantotu tā krāsas, tekstu un ikonu, nekopējot grāmatzīmes nosaukumu vai adresi.",
-        "Sadaļā Iestatījumi → Grāmatzīmes konfigurējiet jauno grāmatzīmju noklusējuma izskatu. Atlases joslā to var lietot saderīgiem vienumiem."
+        "Sadaļā Iestatījumi → Grāmatzīmes izmantojiet „Konfigurējiet noklusējuma grāmatzīmi” vai „Konfigurēt noklusējuma mapi”, lai izvēlētos jauno vienumu izskatu. Katram ir atsevišķa stilu bibliotēka."
       ],
-      "note": "Sākotnējais iestatījums maina izskatu, nevis grāmatzīmes identitāti, galamērķi vai pozīciju.",
+      "note": "Sākotnējie iestatījumi maina tikai izskatu. Nosaukumi, adreses, mapju saturs un pozīcijas režģī nemainās.",
       "tip": "Saglabājiet izskatu bibliotēkā, kas jums patīk. Izmantojiet to citās kartēs, nemainot to nosaukumus vai adreses."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Kā izmantot to pašu vietu citā datorā?",
-      "searchTerms": "cits dators; sinhronizēt ierīces; sinhronizācija; mākonis; vietējā sinhronizācija; pārtraukt sinhronizāciju; atspējot sinhronizāciju; vietējais režīms",
+      "searchTerms": "cits dators; sinhronizēt ierīces; sinhronizācija; mākonis; vietējā sinhronizācija; pārtraukt sinhronizāciju; atspējot sinhronizāciju; vietējais režīms; Google Chrome; Microsoft Edge",
       "title": "Sinhronizējiet dažādās ierīcēs",
       "summary": "Kopīgojiet savu vietu, izmantojot pārlūkprogrammas sinhronizāciju.",
       "steps": [
-        "Pierakstieties un iespējojiet paplašinājumu sinhronizāciju savā Google Chrome profilā.",
+        "Pierakstieties un iespējojiet paplašinājumu sinhronizāciju savā Google Chrome / Microsoft Edge profilā.",
         "Sadaļā Iestatījumi → Sinhronizācija izvēlieties Sinhronizēts un apstipriniet apstiprinājumu. Slēdzis stājas spēkā nekavējoties: tiek ielādētas esošās sinhronizētās grāmatzīmes un iestatījumi vai tiek sinhronizēti jūsu saglabātie lokālie dati, ja tādu nav.",
-        "Izmantojiet to pašu Google Chrome profilu un paplašinājumu ID citā ierīcē. Pārbaudiet sinhronizācijas statusu un pieejamo vietu panelī. Pirms atinstalēšanas izveidojiet atsevišķu pilnu dublējumu."
+        "Izmantojiet to pašu Google Chrome / Microsoft Edge profilu un paplašinājumu ID citā ierīcē. Pārbaudiet sinhronizācijas statusu un pieejamo vietu panelī. Pirms atinstalēšanas izveidojiet atsevišķu pilnu dublējumu. Chrome un Edge sinhronizējas atsevišķi; visās ierīcēs izmantojiet vienu un to pašu pārlūkprogrammu un kontu."
       ],
       "note": "Vietējie faili, atkritne un ikdienas padomi pieder katrai ierīcei. Sinhronizācijai ir uzglabāšanas ierobežojumi; izmantojiet alternatīvus vietrāžus URL vietējiem attēliem un videoklipiem. Izvēloties lokālo, tiek prasīts arī apstiprinājums un tas stājas spēkā nekavējoties, saglabājot sinhronizētos datus.",
       "tip": "Sinhronizācija koplieto jūsu vietu dažādās ierīcēs, taču vietējiem failiem ir nepieciešams alternatīvs URL. Skatiet Iestatījumi → Sinhronizācija."

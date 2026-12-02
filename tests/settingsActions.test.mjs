@@ -36,6 +36,16 @@ const { DEFAULT_RECYCLE_BIN } = await import('../src/domain/recycle-bin/recycleB
 const { DEFAULT_SETTINGS } = await import('../src/domain/settings/settingsDefaults.js');
 const { updateSettings } = await import('../src/features/settings/settingsActions.js');
 const { getState, hydrateStore, setState } = await import('../src/state/appStore.js');
+const {
+  buildNewSettings,
+  hasChanges,
+  initDraft,
+  replaceDraftFolderPresets,
+  replaceDraftSettings,
+  resetState,
+  setDraftInterfaceTheme
+} = await import('../src/features/settings/settingsDraft.js');
+const { normalizeFolderPreset } = await import('../src/domain/folders/folderModel.js');
 
 await hydrateStore();
 
@@ -76,4 +86,67 @@ test('showing the recycle bin relocates it away from occupied grid cells', async
     [getState().data.recycleBin.gx, getState().data.recycleBin.gy],
     [0, 0]
   );
+});
+
+test('saving an unrelated settings draft preserves folder appearance received while Settings is open', async () => {
+  await updateSettings(structuredClone(DEFAULT_SETTINGS));
+  initDraft(getState().data.settings, 'local');
+  setDraftInterfaceTheme('light');
+  const folderDefault = normalizeFolderPreset({ backgroundColor: '#123456', showName: false });
+  const folderPresets = [{ id: 'remote', name: 'Remote', style: folderDefault }];
+  await updateSettings({ folderDefault, folderPresets });
+
+  await updateSettings(buildNewSettings());
+
+  assert.equal(getState().data.settings.interfaceTheme, 'light');
+  assert.deepEqual(getState().data.settings.folderDefault, folderDefault);
+  assert.deepEqual(getState().data.settings.folderPresets, folderPresets);
+  resetState();
+});
+
+test('settings folder preset edits merge with received additions, style changes and deletions', async () => {
+  const initial = [
+    { id: 'removed', name: 'Removed', style: normalizeFolderPreset() },
+    { id: 'renamed', name: 'Original', style: normalizeFolderPreset() }
+  ];
+  await updateSettings({ ...structuredClone(DEFAULT_SETTINGS), folderPresets: initial });
+  initDraft(getState().data.settings, 'local');
+  const draftAddition = { id: 'local', name: 'Local', style: normalizeFolderPreset() };
+  replaceDraftFolderPresets([{ ...initial[1], name: 'Renamed' }, draftAddition]);
+  const receivedStyle = normalizeFolderPreset({ backgroundColor: '#123456' });
+  const remoteAddition = { id: 'remote', name: 'Remote', style: normalizeFolderPreset() };
+  await updateSettings({ folderPresets: [initial[0],
+    { ...initial[1], style: receivedStyle }, remoteAddition] });
+
+  await updateSettings(buildNewSettings());
+
+  assert.deepEqual(getState().data.settings.folderPresets, [
+    { ...initial[1], name: 'Renamed', style: receivedStyle }, remoteAddition, draftAddition
+  ]);
+  resetState();
+});
+
+test('explicit settings reset replaces newly received folder styles even when the initial draft had defaults', async () => {
+  await updateSettings(structuredClone(DEFAULT_SETTINGS));
+  initDraft(getState().data.settings, 'local');
+  const folderDefault = normalizeFolderPreset({ backgroundColor: '#123456', showName: false });
+  const folderPresets = [{ id: 'remote', name: 'Remote', style: folderDefault }];
+  await updateSettings({ folderDefault, folderPresets });
+
+  replaceDraftSettings(DEFAULT_SETTINGS);
+
+  assert.equal(hasChanges(), true, 'an explicit reset must be saved even if the opening snapshot had defaults');
+  await updateSettings(buildNewSettings());
+  assert.deepEqual(getState().data.settings.folderDefault, DEFAULT_SETTINGS.folderDefault);
+  assert.deepEqual(getState().data.settings.folderPresets, []);
+
+  // A fresh settings session resumes merging instead of keeping reset intent.
+  initDraft(getState().data.settings, 'local');
+  assert.equal(hasChanges(), false);
+  setDraftInterfaceTheme('light');
+  await updateSettings({ folderDefault, folderPresets });
+  await updateSettings(buildNewSettings());
+  assert.deepEqual(getState().data.settings.folderDefault, folderDefault);
+  assert.deepEqual(getState().data.settings.folderPresets, folderPresets);
+  resetState();
 });

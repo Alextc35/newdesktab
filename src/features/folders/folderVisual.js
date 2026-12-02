@@ -1,13 +1,12 @@
 import { resolveBackgroundImage } from '../../platform/images/localImages.js';
 import { DEFAULT_BOOKMARK_STYLE } from '../../domain/bookmarks/bookmarkDefaults.js';
 import { createFavicon } from '../bookmarks/bookmarkFavicon.js';
-import { readableSurfaceTextColor } from '../../shared/ui/surfaceContrast.js';
 import { createFolderSvg } from '../../shared/ui/svgIcons.js';
 import { applyFolderAppearance } from './folderAppearance.js';
 import { createCatalogIcon } from '../../shared/ui/catalogIcon.js';
 
 /** Creates the shared folder glyph used by cards, previews and headers. */
-export function createFolderVisual(folder, bookmarks = [], { compact = false } = {}) {
+export function createFolderVisual(folder, bookmarks = [], { compact = false, faviconUrl = null } = {}) {
   const visual = document.createElement('span');
   visual.className = 'folder-visual';
   visual.classList.toggle('is-compact', compact);
@@ -45,15 +44,13 @@ export function createFolderVisual(folder, bookmarks = [], { compact = false } =
     const hasOverflow = bookmarks.length > 4;
     const previewLimit = hasOverflow ? 3 : 4;
     for (const bookmark of bookmarks.slice(0, previewLimit)) {
-      const image = createFavicon(bookmark);
+      const image = createFavicon(bookmark, { placeholderUrl: faviconUrl });
       image.alt = '';
+      if (bookmark.invertColorIcon) image.style.filter = 'invert(1)';
       const transparent = bookmark.noBackground ?? DEFAULT_BOOKMARK_STYLE.noBackground;
       const background = transparent ? 'transparent'
         : bookmark.backgroundColor || DEFAULT_BOOKMARK_STYLE.backgroundColor;
       image.style.setProperty('--folder-preview-background', background);
-      if (!transparent) {
-        image.style.setProperty('--folder-preview-text', readableSurfaceTextColor(bookmark.textColor, background));
-      }
       previews.append(image);
     }
 

@@ -329,7 +329,7 @@
         "Öppna undermappar och använd Tillbaka eller brödsmulan för att gå tillbaka. I listredigeringsläge, välj en rad och använd Flytta uppåt eller Flytta ner; Alt + ↑ / ↓ flyttar också den fokuserade raden.",
         "Redigera, ta bort och flytta ut kontroller visas till höger om varje listrad. Klicka på mappnamnet för att byta namn på den eller på dess utseendekontroll för att ändra dess stil."
       ],
-      "note": "Mappar har ingen fast gräns för antalet objekt. Bokmärkes- och undermappsordning sparas tillsammans. Flytta, duplicera, ta bort eller återställa en mapp inkluderar dess fullständiga underträd; granska raderingsbekräftelser.",
+      "note": "Mappar har ingen fast gräns för antalet objekt. Bokmärkes- och undermappsordning sparas tillsammans. Flytta, duplicera, ta bort eller återställa en mapp inkluderar dess fullständiga underträd; granska raderingsbekräftelser. Standardmapp: Inställningar → Bokmärken → Konfigurera standardmapp.",
       "tip": "Stora mappar har sökning och sidor med 54 objekt. I listredigeringsläge, välj en rad och använd Flytta uppåt eller Flytta ner, eller tryck på Alt + ↑ / ↓ på den fokuserade raden."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Hur återanvänder jag en stil jag gillar?",
       "searchTerms": "spara stil; återanvända utseende; standardstilar; förinställt bibliotek; tillämpa stil",
       "title": "Återanvänd utseenden",
-      "summary": "Spara en titt och använd den på andra bokmärken.",
+      "summary": "Spara stilar för bokmärken och mappar och återanvänd dem.",
       "steps": [
         "Öppna redaktörens bibliotek för att välja en look från den tillgängliga samlingen.",
         "Spara ett anpassat utseende som en förinställning för att återanvända dess färger, text och ikon utan att kopiera bokmärkets namn eller adress.",
-        "I Inställningar → Bokmärken konfigurerar du standardutseendet för nya bokmärken. Markeringsfältet kan tillämpa det på kompatibla objekt."
+        "Under Inställningar → Bokmärken använder du ”Konfigurera standardbokmärke” eller ”Konfigurera standardmapp” för att välja hur nya objekt ska se ut. Varje typ har ett eget stilbibliotek."
       ],
-      "note": "En förinställning ändrar utseende, inte bokmärkets identitet, destination eller position.",
+      "note": "Förinställningar ändrar bara utseendet. Namn, adresser, mappinnehåll och positioner i rutnätet förblir oförändrade.",
       "tip": "Spara en look du gillar i utseendebiblioteket. Återanvänd det på andra kort utan att ändra deras namn eller adresser."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Hur använder jag samma utrymme på en annan dator?",
-      "searchTerms": "en annan dator; synkronisera enheter; synkronisering; moln; lokal synkronisering; stoppa synkroniseringen; inaktivera synkronisering; lokalt läge",
+      "searchTerms": "en annan dator; synkronisera enheter; synkronisering; moln; lokal synkronisering; stoppa synkroniseringen; inaktivera synkronisering; lokalt läge; Google Chrome; Microsoft Edge",
       "title": "Synkronisera mellan enheter",
       "summary": "Dela ditt utrymme med webbläsarsynkronisering.",
       "steps": [
-        "Logga in och aktivera tilläggssynkronisering i din Google Chrome profil.",
+        "Logga in och aktivera tilläggssynkronisering i din Google Chrome / Microsoft Edge profil.",
         "I Inställningar → Synkronisering väljer du Synkroniserat och accepterar bekräftelsen. Växlingen träder i kraft omedelbart: befintliga synkroniserade bokmärken och inställningar laddas eller din sparade lokala data synkroniseras om ingen finns.",
-        "Använd samma Google Chrome profil och tillägg ID på den andra enheten. Kontrollera synkroniseringsstatus och tillgängligt utrymme i panelen. Håll en separat fullständig säkerhetskopia innan du avinstallerar."
+        "Använd samma Google Chrome / Microsoft Edge profil och tillägg ID på den andra enheten. Kontrollera synkroniseringsstatus och tillgängligt utrymme i panelen. Håll en separat fullständig säkerhetskopia innan du avinstallerar. Chrome och Edge synkroniserar separat; använd samma webbläsare och konto på alla enheter."
       ],
       "note": "Lokala filer, papperskorgen och dagliga tips hör till varje enhet. Synkronisering har lagringsgränser; använd alternativa webbadresser för lokala bilder och videor. Att välja Lokal ber också om bekräftelse och träder i kraft omedelbart, och synkroniserad data lagras.",
       "tip": "Synkronisering delar ditt utrymme mellan enheter, men lokala filer behöver en alternativ URL. Se Inställningar → Synkronisering."

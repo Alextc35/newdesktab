@@ -264,7 +264,7 @@
       "question": "¿Cómo agrupo mis favoritos en carpetas?", "searchTerms": "crear carpeta; agrupar favoritos; organizar marcadores; sacar de carpeta; renombrar carpeta; subcarpetas; carpetas grandes; páginas; subir; bajar; ordenar filas",
       "title": "Organizar en carpetas", "summary": "Reúne favoritos y subcarpetas en un mismo lugar.",
       "steps": ["Elige + → Carpeta y dale un nombre. En edición, arrastra favoritos sobre ella. Las colecciones pequeñas usan una cuadrícula de 3 × 6; las grandes o con subcarpetas usan listas con búsqueda y páginas de 54 elementos.", "Abre subcarpetas y usa Volver o la ruta para regresar. En la edición de la lista, selecciona una fila y usa Subir o Bajar; Alt + ↑ / ↓ también mueve la fila enfocada.", "Los controles de editar, borrar y sacar de la carpeta aparecen a la derecha de cada fila. Pulsa el nombre de la carpeta para renombrarla o su control de apariencia para cambiar el estilo."],
-      "note": "Las carpetas no tienen un límite fijo de elementos. El orden de favoritos y subcarpetas se guarda junto. Mover, duplicar, eliminar o restaurar una carpeta incluye todo su árbol; revisa las confirmaciones de borrado.",
+      "note": "Las carpetas no tienen un límite fijo de elementos. El orden de favoritos y subcarpetas se guarda junto. Mover, duplicar, eliminar o restaurar una carpeta incluye todo su árbol; revisa las confirmaciones de borrado. Carpeta por defecto: Ajustes → Favoritos → Configurar carpeta por defecto.",
       "tip": "Las carpetas grandes tienen búsqueda y páginas de 54 elementos. En la edición de la lista, selecciona una fila y usa Subir o Bajar, o pulsa Alt + ↑ / ↓ sobre la fila enfocada."
     },
     "workspaces": {
@@ -297,9 +297,9 @@
     },
     "presets": {
       "question": "¿Cómo reutilizo un estilo que me gusta?", "searchTerms": "guardar estilo; reutilizar apariencia; estilos predeterminados; biblioteca presets; aplicar estilo",
-      "title": "Reutilizar estilos", "summary": "Guarda un aspecto y aplícalo a otros favoritos.",
-      "steps": ["Abre la Biblioteca del editor para elegir un estilo de la colección disponible.", "Guarda un aspecto personalizado como estilo para reutilizar sus colores, texto e icono sin copiar el nombre ni la dirección del favorito.", "En Ajustes → Favoritos configura el aspecto predeterminado de los nuevos favoritos. La barra de selección permite aplicarlo a los elementos compatibles."],
-      "note": "Un estilo modifica la apariencia, no la identidad, el destino ni la posición del favorito.",
+      "title": "Reutilizar estilos", "summary": "Guarda estilos de favoritos y carpetas y reutilízalos.",
+      "steps": ["Abre la Biblioteca del editor para elegir un estilo de la colección disponible.", "Guarda un aspecto personalizado como estilo para reutilizar sus colores, texto e icono sin copiar el nombre ni la dirección del favorito.", "En Ajustes → Favoritos, usa «Configurar favorito por defecto» o «Configurar carpeta por defecto» para elegir el aspecto de los elementos nuevos. Cada uno tiene su propia biblioteca de estilos."],
+      "note": "Los estilos solo cambian la apariencia. Se conservan los nombres, las direcciones, el contenido de las carpetas y las posiciones en la cuadrícula.",
       "tip": "Guarda el aspecto que te guste en la biblioteca de estilos. Podrás reutilizarlo en otras tarjetas sin cambiar sus nombres o direcciones."
     },
     "wallpapers": {
@@ -338,9 +338,9 @@
       "tip": "Importa favoritos de Chrome o un archivo HTML desde Ajustes → Favoritos y elige antes los elementos. Usa una copia completa de Ajustes → General antes de desinstalar o reemplazar tu espacio."
     },
     "sync": {
-      "question": "¿Cómo uso el mismo espacio en otro ordenador?", "searchTerms": "otro ordenador; sincronizar dispositivos; sincronización; nube; local sync; otro equipo; dejar de sincronizar; desactivar sync; modo local",
+      "question": "¿Cómo uso el mismo espacio en otro ordenador?", "searchTerms": "otro ordenador; sincronizar dispositivos; sincronización; nube; local sync; otro equipo; dejar de sincronizar; desactivar sync; modo local; Google Chrome; Microsoft Edge",
       "title": "Sincronizar entre dispositivos", "summary": "Comparte tu espacio usando la sincronización del navegador.",
-      "steps": ["Inicia sesión y habilita la sincronización de extensiones en tu perfil de Google Chrome.", "En Ajustes → Sincronización elige Sincronizado y acepta la confirmación. El cambio se aplica inmediatamente: si ya hay datos sincronizados, se cargan sus favoritos y ajustes; si no, se sincronizan tus datos locales guardados.", "Usa el mismo perfil de Google Chrome y el mismo ID de extensión en el otro dispositivo. Consulta el estado y el espacio disponible en el panel. Conserva una copia completa aparte antes de desinstalar."],
+      "steps": ["Inicia sesión y habilita la sincronización de extensiones en tu perfil de Google Chrome / Microsoft Edge.", "En Ajustes → Sincronización elige Sincronizado y acepta la confirmación. El cambio se aplica inmediatamente: si ya hay datos sincronizados, se cargan sus favoritos y ajustes; si no, se sincronizan tus datos locales guardados.", "Usa el mismo perfil de Google Chrome / Microsoft Edge y el mismo ID de extensión en el otro dispositivo. Consulta el estado y el espacio disponible en el panel. Conserva una copia completa aparte antes de desinstalar. Chrome y Edge se sincronizan por separado; usa el mismo navegador y la misma cuenta en todos tus dispositivos."],
       "note": "Los archivos locales, la papelera y los consejos diarios pertenecen a cada dispositivo. La sincronización tiene límites de espacio; usa URLs alternativas para las imágenes y vídeos locales. Al elegir Local también se pide confirmación y el cambio se aplica al instante, conservando los datos sincronizados guardados.",
       "tip": "La sincronización comparte tu espacio entre dispositivos, pero los archivos locales necesitan una URL alternativa. Consulta Ajustes → Sincronización."
     },

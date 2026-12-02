@@ -1,5 +1,6 @@
 import '../../types/types.js';
 import { DEFAULT_BOOKMARK_STYLE } from '../bookmarks/bookmarkDefaults.js';
+import { DEFAULT_FOLDER_STYLE } from '../folders/folderDefaults.js';
 import {
   BOOKMARK_DRAG_MODES,
   BOOKMARK_RESIZE_MODES,
@@ -42,6 +43,8 @@ export const DEFAULT_SETTINGS = {
   },
 
   bookmarkPresets: [],
+  folderDefault: { ...DEFAULT_FOLDER_STYLE },
+  folderPresets: [],
   bookmarkGroups: [],
   mainWorkspace: {
     name: null,

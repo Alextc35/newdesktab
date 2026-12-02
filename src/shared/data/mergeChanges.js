@@ -4,7 +4,8 @@ const RECORD_COLLECTIONS = new Set([
   'widgets',
   'trash',
   'bookmarkGroups',
-  'bookmarkPresets'
+  'bookmarkPresets',
+  'folderPresets'
 ]);
 
 /** Merges only this page's changes into the latest persisted snapshot.

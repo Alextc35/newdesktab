@@ -139,17 +139,24 @@
       }
 
       const browserProfile = new URLSearchParams(location.search).get('browser');
-      const brands = browserProfile === 'brave'
+      const brands = ['brave', 'unsupported'].includes(browserProfile)
         ? [{ brand: 'Chromium', version: '140' }]
         : [
             { brand: 'Chromium', version: '140' },
-            { brand: 'Google Chrome', version: '140' }
+            { brand: browserProfile === 'edge' ? 'Microsoft Edge' : 'Google Chrome', version: '140' }
           ];
 
       Object.defineProperty(navigator, 'userAgentData', {
         configurable: true,
         value: { brands }
       });
+
+      if (browserProfile === 'unsupported') {
+        Object.defineProperty(navigator, 'userAgent', {
+          configurable: true,
+          value: 'Mozilla/5.0 Chromium/140.0.0.0 Safari/537.36'
+        });
+      }
 
       if (browserProfile === 'brave') {
         Object.defineProperty(navigator, 'brave', {

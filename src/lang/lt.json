@@ -13,7 +13,7 @@
     "success": "Importuota {{count}} žymės ir {{folders}} aplankai.",
     "empty": "Importuotinų žymių nerasta.",
     "error": "Nepavyko importuoti jūsų žymių. Bandykite dar kartą arba pasirinkite kitą failą.",
-    "quotaError": "Šios žymės viršija Chrome Sync saugyklą. Perjunkite į Vietinis režimą Nustatymai → Sinchronizuoti, tada bandykite dar kartą.",
+    "quotaError": "Šios žymės viršija Chrome / Edge Sync saugyklą. Perjunkite į Vietinis režimą Nustatymai → Sinchronizuoti, tada bandykite dar kartą.",
     "unavailable": "Importuoti tiesiogiai iš „Chrome“ negalima. Vietoj to galite importuoti HTML žymės failą.",
     "chromeButton": "Importuoti iš Google Chrome",
     "htmlButton": "Importuoti HTML failą",
@@ -39,6 +39,11 @@
     "mainFull": "Pagrindinėje šioms žymėms nėra laisvos vietos. Atlaisvinkite vieną tinklelio langelį ir bandykite dar kartą."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Numatytasis aplankas · Microsoft Edge",
+      "folders": "Pasirinkite išvaizdą, kuri bus naudojama kuriant naujus aplankus. Išsaugokite stilius ir pakartotinai naudokite juos nustatydami numatytąjį aplanką.",
+      "sync": "Microsoft Edge sinchronizuoja New DeskTab per „Microsoft“ paskyrą. New DeskTab neveikia savo sinchronizavimo serverio. Prisijunkite ir įgalinkite plėtinių sinchronizavimą savo Microsoft Edge profilyje."
+    },
     "v1_1_2": {
       "title": "Sinchronizuokite neperjungdami režimų",
       "sync": "Pakeitimai, gauti naudojant Chrome Sync, dabar atnaujina atidarytus New DeskTab skirtukus neperjungiant į Vietinis ir atgal į sinchronizavimą.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Leisk jaustis kaip tu.",
-        "body": "Skiltyje „Nustatymai“ → [[wallpapers|tema]] pasirinkite spalvą, vaizdo arba vaizdo įrašo foną ir pasukite mėgstamus fono paveikslėlius. Skiltyje „Nustatymai“ → [[sync|Sinchronizavimas]] sinchronizuokite savo vietą įrenginiuose naudodami paskyrą, prisijungusią prie „Chrome“ profilio.",
+        "body": "Skiltyje „Nustatymai“ → [[wallpapers|tema]] pasirinkite spalvą, vaizdo arba vaizdo įrašo foną ir pasukite mėgstamus fono paveikslėlius. Skiltyje „Nustatymai“ → [[sync|Sinchronizavimas]] sinchronizuokite savo vietą įrenginiuose naudodami paskyrą, prisijungusią prie „Google Chrome / Microsoft Edge“ profilio.",
         "hint": "Pridėkite [[clock|laikrodis]] iš + → Valdikliai. Taip pat galite tinkinti savo aplankus [[appearance|išvaizda]]."
       },
       "ready": {
         "title": "Žinote esminius dalykus.",
         "body": "Paspauskite [[search|/]], kad rastumėte žymę. Norėdami atkurti pakeitimus, naudokite [[history|atšaukti ir perdaryti]] rodykles; ištrintos žymės patenka į [[trash|šiukšlių dėžė]].",
-        "hint": "Pakeitimai išsaugomi automatiškai. Nustatymuose eksportuokite [[backup|atsarginė kopija]] arba įgalinkite pasirenkamą Google Chrome [[sync|sinchronizavimas]]."
+        "hint": "Pakeitimai išsaugomi automatiškai. Nustatymuose eksportuokite [[backup|atsarginė kopija]] arba įgalinkite pasirenkamą Google Chrome / Microsoft Edge [[sync|sinchronizavimas]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elementai perkelti į pasirinktą darbo sritį"
     },
     "settings": {
+      "folderDefaultSaved": "Numatytojo aplanko išvaizda išsaugota.",
+      "folderDefaultError": "Nepavyko išsaugoti numatytojo aplanko išvaizdos.",
       "saved": "Nustatymai išsaugoti",
       "bookmarkDefaultSaved": "Numatytoji žymės išvaizda išsaugota",
       "bookmarkDefaultError": "Nepavyko išsaugoti numatytosios žymės išvaizdos",
@@ -479,6 +486,9 @@
       "cancel": "Išmesti šiukšlinės pakeitimus?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Atmesti numatytojo aplanko išvaizdos pakeitimus?"
+      },
       "cancel": "Atmesti nustatymų pakeitimus?",
       "reset": "Iš naujo nustatyti visus nustatymus? Žymės nebus ištrintos.",
       "deleteAllData": "Ištrinti visus vietinius NewDeskTab duomenis iš šio įrenginio? Žymės, aplankai, valdikliai, nustatymai, šiukšliadėžės elementai, vietiniai vaizdai ir vietiniai vaizdo įrašai bus ištrinti visam laikui. Debesų duomenys nebus pakeisti. Jei sinchronizavimas aktyvus, šis įrenginys pirmiausia persijungs į vietinį. Šio veiksmo anuliuoti negalima.",
@@ -777,6 +787,16 @@
       "help": "Pagalba",
       "information": "Informacija"
     },
+    "folder": {
+      "title": "Numatytasis aplankas",
+      "description": "Pasirinkite išvaizdą, kuri bus naudojama kuriant naujus aplankus.",
+      "configure": "Konfigūruoti numatytąjį aplanką",
+      "editorTitle": "Numatytojo aplanko išvaizda",
+      "presets": {
+        "title": "Stiliaus biblioteka",
+        "description": "Išsaugokite stilius ir pakartotinai naudokite juos nustatydami numatytąjį aplanką."
+      }
+    },
     "general": {
       "title": "Generolas",
       "subtitle": "Nustatymai",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sinchronizuota",
         "description": "Pasiekiama Google Chrome profiliuose, susietuose su ta pačia paskyra.",
+        "edgeDescription": "Pasiekiama Microsoft Edge profiliuose, susietuose su ta pačia paskyra.",
+        "unavailableDescription": "Šioje naršyklėje sinchronizavimas nepasiekiamas.",
         "tooltip": "Sinchronizavimo informacija"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sinchronizuoja New DeskTab per „Google“ paskyrą. New DeskTab neveikia savo sinchronizavimo serverio.",
+        "edge": "Microsoft Edge sinchronizuoja New DeskTab per „Microsoft“ paskyrą. New DeskTab neveikia savo sinchronizavimo serverio. Prisijunkite ir įgalinkite plėtinių sinchronizavimą savo Microsoft Edge profilyje.",
         "brave": "Nepasiekiamas „Brave“: jis gali saugoti New DeskTab duomenų chrome.storage.sync, bet šiuo metu jų neplatina tarp įrenginių.",
-        "unsupported": "Sinchronizuota saugykla kol kas pasiekiama tik Google Chrome. Kitos naršyklės lieka išjungtos, kol nebus patvirtintas kelių įrenginių palaikymas."
+        "unsupported": "Šioje naršyklėje sinchronizavimas nepasiekiamas."
       },
       "existingNotice": "Priėmus perjungimą į sinchronizuotą, įkeliami visi jau esantys sinchronizuoti duomenys.",
       "deleteData": "Ištrinkite sinchronizuotus duomenis",

@@ -29,7 +29,7 @@ sourceStrings.add('Organize your bookmarks.');
 const separator = '\n\uE000\n';
 const tokenNames = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN', 'ELEVEN', 'TWELVE'];
 const tokenMarker = index => `__NDT_PLACEHOLDER_${tokenNames[index] ?? index}__`;
-const protectionPattern = /\[\[([a-z-]+)\|([^\]]+)\]\]|\{\{\w+\}\}|https?:\/\/[^\s]+|New DeskTab|NewDeskTab|Google Chrome|Twitch|Just Chatting/gu;
+const protectionPattern = /\[\[([a-z-]+)\|([^\]]+)\]\]|\{\{\w+\}\}|https?:\/\/[^\s]+|New DeskTab|NewDeskTab|Google Chrome|Microsoft Edge|Twitch|Just Chatting/gu;
 const numericVariable = /^\{\{(?:count|\w+Count|current|total|capacity|step|days|used|free|percent|width|height)\}\}$/u;
 const digitBases = [0x30, 0x660, 0x6f0, 0x966, 0x9e6, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xff10];
 const normalizeDigits = text => text.replace(/\p{Nd}/gu, digit => {

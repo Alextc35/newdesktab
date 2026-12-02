@@ -13,7 +13,7 @@
     "success": "S'han importat {{count}} adreces d'interès i {{folders}} carpetes.",
     "empty": "No s'han trobat adreces d'interès per importar.",
     "error": "No s'han pogut importar les adreces d'interès. Torna-ho a provar o tria un altre fitxer.",
-    "quotaError": "Aquestes adreces d'interès superen Chrome Sync d'emmagatzematge. Canvia al mode Local a Configuració → Sincronització i torna-ho a provar.",
+    "quotaError": "Aquestes adreces d'interès superen Chrome / Edge Sync d'emmagatzematge. Canvia al mode Local a Configuració → Sincronització i torna-ho a provar.",
     "unavailable": "La importació directament des de Chrome no està disponible. En el seu lloc, podeu importar un fitxer d'adreces d'interès HTML.",
     "chromeButton": "Importa des de Google Chrome",
     "htmlButton": "Importa un fitxer HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main no té espai lliure per a aquestes adreces d'interès. Allibera una cel·la de quadrícula i torna-ho a provar."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Carpeta per defecte · Microsoft Edge",
+      "folders": "Tria l'aspecte que tindran les carpetes noves. Desa estils i reutilitza'ls quan configuris la carpeta per defecte.",
+      "sync": "Microsoft Edge sincronitza New DeskTab mitjançant el vostre compte de Microsoft. New DeskTab no executa el seu propi servidor de sincronització. Inicieu la sessió i activeu la sincronització d'extensions al vostre perfil Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sincronització sense canviar de mode",
       "sync": "Els canvis rebuts a través de Chrome Sync ara actualitzen les pestanyes obertes New DeskTab sense canviar a Local i tornar a Sincronitzar.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Fes-ho sentir com tu.",
-        "body": "A Configuració → [[wallpapers|Tema]], trieu un color, una imatge o un fons de vídeo i gireu els vostres fons de pantalla preferits. A Configuració → [[sync|Sincronització]], sincronitzeu el vostre espai entre dispositius amb el compte amb què heu iniciat la sessió al vostre perfil de Chrome.",
+        "body": "A Configuració → [[wallpapers|Tema]], trieu un color, una imatge o un fons de vídeo i gireu els vostres fons de pantalla preferits. A Configuració → [[sync|Sincronització]], sincronitzeu el vostre espai entre dispositius amb el compte amb què heu iniciat la sessió al vostre perfil de Google Chrome / Microsoft Edge.",
         "hint": "Afegeix un [[clock|rellotge]] des de + → Ginys. També pots personalitzar el [[appearance|aparença]] de les teves carpetes."
       },
       "ready": {
         "title": "Saps l'essencial.",
         "body": "Premeu [[search|/]] per trobar un marcador. Utilitzeu les fletxes [[history|desfer i refer]] per recuperar els canvis; les adreces d'interès suprimides van a [[trash|paperera de reciclatge]].",
-        "hint": "Els canvis es guarden automàticament. A Configuració, exporteu un [[backup|còpia de seguretat]] o activeu Google Chrome [[sync|sincronització]] opcional."
+        "hint": "Els canvis es guarden automàticament. A Configuració, exporteu un [[backup|còpia de seguretat]] o activeu Google Chrome / Microsoft Edge [[sync|sincronització]] opcional."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Els elements s'han mogut a l'espai de treball seleccionat"
     },
     "settings": {
+      "folderDefaultSaved": "S'ha desat l'aspecte de la carpeta per defecte.",
+      "folderDefaultError": "No s'ha pogut desar l'aspecte de la carpeta per defecte.",
       "saved": "S'ha desat la configuració",
       "bookmarkDefaultSaved": "S'ha desat l'aspecte d'adreces d'interès predeterminat",
       "bookmarkDefaultError": "No s'ha pogut desar l'aspecte predeterminat del marcador",
@@ -479,6 +486,9 @@
       "cancel": "Vols descartar els canvis de la paperera de reciclatge?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Vols descartar els canvis a l'aspecte de la carpeta per defecte?"
+      },
       "cancel": "Vols descartar els canvis de configuració?",
       "reset": "Vols restablir tota la configuració? Les adreces d'interès no se suprimiran.",
       "deleteAllData": "Vols suprimir totes les dades locals NewDeskTab d'aquest dispositiu? Les adreces d'interès, les carpetes, els ginys, la configuració, els elements de la paperera de reciclatge, les imatges locals i els vídeos locals se suprimiran permanentment. Les dades del núvol no es canviaran. Si la sincronització està activa, aquest dispositiu canviarà primer a Local. Aquesta acció no es pot desfer.",
@@ -777,6 +787,16 @@
       "help": "Ajuda",
       "information": "Informació"
     },
+    "folder": {
+      "title": "Carpeta per defecte",
+      "description": "Tria l'aspecte que tindran les carpetes noves.",
+      "configure": "Configura la carpeta per defecte",
+      "editorTitle": "Aspecte de la carpeta per defecte",
+      "presets": {
+        "title": "Biblioteca d'estils",
+        "description": "Desa estils i reutilitza'ls quan configuris la carpeta per defecte."
+      }
+    },
     "general": {
       "title": "General",
       "subtitle": "Configuració",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sincronitzat",
         "description": "Disponible en Google Chrome perfils connectats al mateix compte.",
+        "edgeDescription": "Disponible en Microsoft Edge perfils connectats al mateix compte.",
+        "unavailableDescription": "La sincronització no està disponible en aquest navegador.",
         "tooltip": "Informació de sincronització"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sincronitza New DeskTab mitjançant el vostre compte de Google. New DeskTab no executa el seu propi servidor de sincronització.",
+        "edge": "Microsoft Edge sincronitza New DeskTab mitjançant el vostre compte de Microsoft. New DeskTab no executa el seu propi servidor de sincronització. Inicieu la sessió i activeu la sincronització d'extensions al vostre perfil Microsoft Edge.",
         "brave": "No disponible a Brave: pot emmagatzemar dades New DeskTab a chrome.storage.sync, però actualment no les propaga entre dispositius.",
-        "unsupported": "L'emmagatzematge sincronitzat només està disponible a Google Chrome de moment. Altres navegadors romanen desactivats fins que es verifiqui la compatibilitat entre dispositius."
+        "unsupported": "La sincronització no està disponible en aquest navegador."
       },
       "existingNotice": "Si accepteu el canvi a Sincronitzat, es carregarà totes les dades sincronitzades que ja existeixen.",
       "deleteData": "Suprimeix les dades sincronitzades",

@@ -46,8 +46,9 @@ export async function reportDebugState() {
   if (revision !== debug.revision) return;
   const { data, ui } = getState();
   const support = getSyncBrowserSupport();
-  const styles = [data.settings.theme, data.settings.bookmarkDefault, ...data.bookmarks,
-    ...data.folders, ...data.settings.bookmarkPresets.map(preset => preset.style)];
+  const styles = [data.settings.theme, data.settings.bookmarkDefault, data.settings.folderDefault,
+    ...data.bookmarks, ...data.folders, ...data.settings.bookmarkPresets.map(preset => preset.style),
+    ...(data.settings.folderPresets ?? []).map(preset => preset.style)];
   const localImages = new Set(styles.map(style => style?.backgroundImageLocal).filter(isLocalImageReference));
   const summary = {
     debugEnabled: debug.enabled,

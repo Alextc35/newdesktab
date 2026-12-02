@@ -67,7 +67,7 @@ export function createBookmarkFolder(name, { columns, rows } = {}, appearance = 
   const folder = {
     id: crypto.randomUUID(),
     name: normalizedName,
-    ...normalizeFolderStyle({ ...DEFAULT_FOLDER_STYLE, ...appearance }),
+    ...normalizeFolderStyle({ ...DEFAULT_FOLDER_STYLE, ...data.settings.folderDefault, ...appearance }),
     ...position,
     w: 1,
     h: 1,

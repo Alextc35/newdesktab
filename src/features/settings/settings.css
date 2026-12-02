@@ -648,7 +648,7 @@
   font-size: .65rem;
 }
 
-.default-bookmark-settings,
+.default-item-settings,
 .bookmark-drag-settings,
 .bookmark-resize-settings {
   display: grid;
@@ -659,12 +659,12 @@
   background: var(--ui-card);
 }
 
-:is(.default-bookmark-settings, .bookmark-drag-settings, .bookmark-resize-settings) :is(h3, p) {
+:is(.default-item-settings, .bookmark-drag-settings, .bookmark-resize-settings) :is(h3, p) {
   margin: 0;
 }
 
 :is(
-  .default-bookmark-settings,
+  .default-item-settings,
   .bookmark-drag-settings,
   .bookmark-resize-settings,
   .settings-collapsible-body
@@ -675,11 +675,11 @@
   margin: 0;
 }
 
-.default-bookmark-settings .btn {
+.default-item-settings .btn {
   justify-self: start;
 }
 
-:is(.default-bookmark-settings, .bookmark-drag-settings, .bookmark-resize-settings) {
+:is(.default-item-settings, .bookmark-drag-settings, .bookmark-resize-settings) {
   margin-bottom: 12px;
 }
 
@@ -810,6 +810,14 @@
 
 .preset-create-row {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.preset-library-apply-only .preset-manage-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.preset-library [hidden] {
+  display: none;
 }
 
 .preset-library :is(input, .custom-select-trigger) {

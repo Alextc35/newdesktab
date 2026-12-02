@@ -13,7 +13,7 @@
     "success": "{{count}} bokmerker og {{folders}} mapper importert.",
     "empty": "Ingen bokmerker ble funnet å importere.",
     "error": "Kunne ikke importere bokmerkene dine. Prøv på nytt eller velg en annen fil.",
-    "quotaError": "Disse bokmerkene overskrider Chrome Sync lagringsplass. Bytt til Lokalt-modus i Innstillinger → Synkroniser, og prøv på nytt.",
+    "quotaError": "Disse bokmerkene overskrider Chrome / Edge Sync lagringsplass. Bytt til Lokalt-modus i Innstillinger → Synkroniser, og prøv på nytt.",
     "unavailable": "Import direkte fra Chrome er ikke tilgjengelig. Du kan importere en HTML-bokmerkefil i stedet.",
     "chromeButton": "Importer fra Google Chrome",
     "htmlButton": "Importer HTML-fil",
@@ -39,6 +39,11 @@
     "mainFull": "Main har ikke ledig plass for disse bokmerkene. Frigjør én rutenettcelle og prøv igjen."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Standardmappe · Microsoft Edge",
+      "folders": "Velg utseendet som brukes når du oppretter nye mapper. Lagre stiler og gjenbruk dem når du setter opp standardmappen.",
+      "sync": "Microsoft Edge synkroniserer New DeskTab gjennom Microsoft-kontoen din. New DeskTab kjører ikke sin egen synkroniseringsserver. Logg på og aktiver utvidelsessynkronisering i Microsoft Edge-profilen din."
+    },
     "v1_1_2": {
       "title": "Synkroniser uten å bytte modus",
       "sync": "Endringer mottatt gjennom Chrome Sync oppdater nå åpne New DeskTab-faner uten å bytte til Lokal og tilbake til synkronisering.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Få det til å føles som deg.",
-        "body": "I Innstillinger → [[wallpapers|Tema]], velg en farge, bilde eller videobakgrunn og roter favorittbakgrunnene dine. I Innstillinger → [[sync|Synkronisering]], synkroniser plassen din på tvers av enheter ved å bruke kontoen som er logget på Chrome-profilen din.",
+        "body": "I Innstillinger → [[wallpapers|Tema]], velg en farge, bilde eller videobakgrunn og roter favorittbakgrunnene dine. I Innstillinger → [[sync|Synkronisering]], synkroniser plassen din på tvers av enheter ved å bruke kontoen som er logget på Google Chrome / Microsoft Edge-profilen din.",
         "hint": "Legg til en [[clock|klokke]] fra + → Widgets. Du kan også tilpasse mappenes [[appearance|utseende]]."
       },
       "ready": {
         "title": "Du vet det vesentlige.",
         "body": "Trykk på [[search|/]] for å finne et bokmerke. Bruk [[history|angre og gjøre om]] pilene for å gjenopprette endringer; slettede bokmerker går til [[trash|papirkurven]].",
-        "hint": "Endringer lagres automatisk. I Innstillinger, eksporter en [[backup|backup]] eller aktiver valgfri Google Chrome [[sync|synkronisering]]."
+        "hint": "Endringer lagres automatisk. I Innstillinger, eksporter en [[backup|backup]] eller aktiver valgfri Google Chrome / Microsoft Edge [[sync|synkronisering]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elementer flyttet til det valgte arbeidsområdet"
     },
     "settings": {
+      "folderDefaultSaved": "Standardmappens utseende er lagret.",
+      "folderDefaultError": "Kunne ikke lagre standardmappens utseende.",
       "saved": "Innstillinger lagret",
       "bookmarkDefaultSaved": "Standard bokmerkeutseende lagret",
       "bookmarkDefaultError": "Kunne ikke lagre standard bokmerkeutseende",
@@ -479,6 +486,9 @@
       "cancel": "Vil du forkaste endringer i papirkurven?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Vil du forkaste endringer i standardmappens utseende?"
+      },
       "cancel": "Vil du forkaste endringene i innstillingene?",
       "reset": "Vil du tilbakestille alle innstillinger? Bokmerker vil ikke bli slettet.",
       "deleteAllData": "Vil du slette alle lokale NewDeskTab data fra denne enheten? Bokmerker, mapper, widgets, innstillinger, papirkurv, lokale bilder og lokale videoer vil bli slettet permanent. Skydata vil ikke bli endret. Hvis synkronisering er aktiv, vil denne enheten bytte til lokal først. Denne handlingen kan ikke angres.",
@@ -777,6 +787,16 @@
       "help": "Hjelp",
       "information": "Informasjon"
     },
+    "folder": {
+      "title": "Standardmappe",
+      "description": "Velg utseendet som brukes når du oppretter nye mapper.",
+      "configure": "Konfigurer standardmappe",
+      "editorTitle": "Standardmappens utseende",
+      "presets": {
+        "title": "Stilbibliotek",
+        "description": "Lagre stiler og gjenbruk dem når du setter opp standardmappen."
+      }
+    },
     "general": {
       "title": "Generelt",
       "subtitle": "Innstillinger",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synkronisert",
         "description": "Tilgjengelig i Google Chrome profiler koblet til samme konto.",
+        "edgeDescription": "Tilgjengelig i Microsoft Edge profiler koblet til samme konto.",
+        "unavailableDescription": "Synkronisering er ikke tilgjengelig i denne nettleseren.",
         "tooltip": "Synkroniseringsinformasjon"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synkroniserer New DeskTab gjennom Google-kontoen din. New DeskTab kjører ikke sin egen synkroniseringsserver.",
+        "edge": "Microsoft Edge synkroniserer New DeskTab gjennom Microsoft-kontoen din. New DeskTab kjører ikke sin egen synkroniseringsserver. Logg på og aktiver utvidelsessynkronisering i Microsoft Edge-profilen din.",
         "brave": "Utilgjengelig i Brave: den kan lagre New DeskTab data i chrome.storage.sync, men formidler det for øyeblikket ikke mellom enheter.",
-        "unsupported": "Synkronisert lagring er bare tilgjengelig i Google Chrome foreløpig. Andre nettlesere forblir deaktivert inntil støtte for flere enheter er bekreftet."
+        "unsupported": "Synkronisering er ikke tilgjengelig i denne nettleseren."
       },
       "existingNotice": "Hvis du godtar byttet til Synkronisert, lastes alle synkroniserte data som allerede eksisterer.",
       "deleteData": "Slett synkroniserte data",

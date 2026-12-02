@@ -329,7 +329,7 @@
         "Buka subfolder dan gunakan Kembali atau remah roti untuk kembali. Dalam mode edit daftar, pilih satu baris dan gunakan Naik atau Pindah ke bawah; Alt + ↑ / ↓ juga memindahkan baris fokus.",
         "Kontrol edit, hapus, dan pindahkan muncul di sebelah kanan setiap baris daftar. Klik nama folder untuk mengganti namanya atau kontrol tampilannya untuk mengubah gayanya."
       ],
-      "note": "Folder tidak memiliki batas jumlah item yang tetap. Urutan bookmark dan subfolder disimpan bersama. Memindahkan, menggandakan, menghapus, atau memulihkan folder mencakup subpohon lengkapnya; meninjau konfirmasi penghapusan.",
+      "note": "Folder tidak memiliki batas jumlah item yang tetap. Urutan bookmark dan subfolder disimpan bersama. Memindahkan, menggandakan, menghapus, atau memulihkan folder mencakup subpohon lengkapnya; meninjau konfirmasi penghapusan. Map default: Pengaturan → Bookmark → Konfigurasikan map default.",
       "tip": "Folder besar memiliki pencarian dan halaman 54 item. Dalam mode edit daftar, pilih satu baris dan gunakan Naik atau Pindah ke bawah, atau tekan Alt + ↑ / ↓ pada baris fokus."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Bagaimana cara menggunakan kembali gaya yang saya suka?",
       "searchTerms": "simpan gaya; menggunakan kembali penampilan; gaya bawaan; perpustakaan yang telah ditetapkan sebelumnya; menerapkan gaya",
       "title": "Gunakan kembali penampilan",
-      "summary": "Simpan tampilan dan terapkan ke bookmark lain.",
+      "summary": "Simpan gaya bookmark dan map untuk digunakan kembali.",
       "steps": [
         "Buka Perpustakaan editor untuk memilih tampilan dari koleksi yang tersedia.",
         "Simpan tampilan khusus sebagai preset untuk menggunakan kembali warna, teks, dan ikonnya tanpa menyalin nama atau alamat bookmark.",
-        "Di Pengaturan → Bookmark, konfigurasikan tampilan default untuk bookmark baru. Bilah pilihan dapat menerapkannya ke item yang kompatibel."
+        "Di Pengaturan → Bookmark, gunakan “Konfigurasikan bookmark default” atau “Konfigurasikan map default” untuk memilih tampilan item baru. Masing-masing memiliki perpustakaan gaya tersendiri."
       ],
-      "note": "Prasetel mengubah tampilan, bukan identitas, tujuan, atau posisi penanda.",
+      "note": "Preset hanya mengubah tampilan. Nama, alamat, isi map, dan posisi pada kisi tetap sama.",
       "tip": "Simpan tampilan yang Anda suka di perpustakaan penampilan. Gunakan kembali di kartu lain tanpa mengubah nama atau alamatnya."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Bagaimana cara menggunakan ruang yang sama di komputer lain?",
-      "searchTerms": "komputer lain; menyinkronkan perangkat; sinkronisasi; awan; sinkronisasi lokal; hentikan sinkronisasi; nonaktifkan sinkronisasi; modus lokal",
+      "searchTerms": "komputer lain; menyinkronkan perangkat; sinkronisasi; awan; sinkronisasi lokal; hentikan sinkronisasi; nonaktifkan sinkronisasi; modus lokal; Google Chrome; Microsoft Edge",
       "title": "Sinkronisasi antar perangkat",
       "summary": "Bagikan ruang Anda menggunakan sinkronisasi browser.",
       "steps": [
-        "Masuk dan aktifkan sinkronisasi ekstensi di profil Google Chrome Anda.",
+        "Masuk dan aktifkan sinkronisasi ekstensi di profil Google Chrome / Microsoft Edge Anda.",
         "Di Pengaturan → Sinkronisasi pilih Disinkronkan dan terima konfirmasi. Peralihan ini akan segera berlaku: penanda dan pengaturan tersinkronisasi yang ada akan dimuat, atau data lokal yang Anda simpan akan disinkronkan jika tidak ada.",
-        "Gunakan profil Google Chrome yang sama dan ekstensi ID di perangkat lain. Periksa status sinkronisasi dan ruang yang tersedia di panel. Simpan cadangan lengkap terpisah sebelum menghapus instalasi."
+        "Gunakan profil Google Chrome / Microsoft Edge yang sama dan ekstensi ID di perangkat lain. Periksa status sinkronisasi dan ruang yang tersedia di panel. Simpan cadangan lengkap terpisah sebelum menghapus instalasi. Chrome dan Edge menyinkronkan secara terpisah; gunakan browser dan akun yang sama di semua perangkat."
       ],
       "note": "File lokal, recycle bin, dan tips harian adalah milik masing-masing perangkat. Sinkronisasi memiliki batasan penyimpanan; gunakan URL alternatif untuk gambar dan video lokal. Memilih Lokal juga meminta konfirmasi dan segera berlaku, menjaga data tetap tersinkronisasi.",
       "tip": "Sinkronisasi membagi ruang Anda di seluruh perangkat, namun file lokal memerlukan URL alternatif. Lihat Pengaturan → Sinkronisasi."

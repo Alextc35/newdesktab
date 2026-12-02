@@ -13,7 +13,7 @@
     "success": "{{count}}개의 북마크와 {{folders}}개의 폴더를 가져왔습니다.",
     "empty": "가져올 북마크를 찾을 수 없습니다.",
     "error": "북마크를 가져올 수 없습니다. 다시 시도하거나 다른 파일을 선택하세요.",
-    "quotaError": "이 북마크는 Chrome Sync 저장용량을 초과합니다. 설정 → 동기화에서 지역 모드로 전환한 후 다시 시도하세요.",
+    "quotaError": "이 북마크는 Chrome / Edge Sync 저장용량을 초과합니다. 설정 → 동기화에서 지역 모드로 전환한 후 다시 시도하세요.",
     "unavailable": "Chrome에서 직접 가져올 수 없습니다. 대신 HTML 책갈피 파일을 가져올 수 있습니다.",
     "chromeButton": "Google Chrome에서 가져오기",
     "htmlButton": "HTML 파일 가져오기",
@@ -39,6 +39,11 @@
     "mainFull": "Main에는 이러한 책갈피를 위한 여유 공간이 없습니다. 그리드 셀 하나를 비우고 다시 시도하세요."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "기본 폴더 · Microsoft Edge",
+      "folders": "새 폴더를 만들 때 사용할 모양을 선택하세요. 스타일을 저장하고 기본 폴더를 설정할 때 다시 사용하세요.",
+      "sync": "Microsoft Edge는 Microsoft 계정을 통해 New DeskTab을 동기화합니다. New DeskTab는 자체 동기화 서버를 실행하지 않습니다. 로그인하고 Microsoft Edge 프로필에서 확장 프로그램 동기화를 활성화하세요."
+    },
     "v1_1_2": {
       "title": "모드 전환 없이 동기화",
       "sync": "Chrome Sync를 통해 수신된 변경 사항은 이제 로컬로 전환했다가 다시 동기화로 전환하지 않고도 열려 있는 New DeskTab 탭을 새로 고칩니다.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "당신처럼 느껴지도록 만드세요.",
-        "body": "설정 → [[wallpapers|테마]]에서 색상, 이미지 또는 비디오 배경을 선택하고 좋아하는 배경화면을 회전하세요. 설정 → [[sync|동기화]]에서 Chrome 프로필에 로그인된 계정을 사용하여 여러 기기에서 공간을 동기화하세요.",
+        "body": "설정 → [[wallpapers|테마]]에서 색상, 이미지 또는 비디오 배경을 선택하고 좋아하는 배경화면을 회전하세요. 설정 → [[sync|동기화]]에서 Google Chrome / Microsoft Edge 프로필에 로그인된 계정을 사용하여 여러 기기에서 공간을 동기화하세요.",
         "hint": "+ → 위젯에서 [[clock|시계]]를 추가하세요. 폴더의 [[appearance|외관]]도 사용자 정의할 수 있습니다."
       },
       "ready": {
         "title": "당신은 필수 사항을 알고 있습니다.",
         "body": "북마크를 찾으려면 [[search|/]]를 누르세요. 변경 사항을 복구하려면 [[history|실행 취소 및 다시 실행]] 화살표를 사용하세요. 삭제된 북마크는 [[trash|휴지통]]로 이동합니다.",
-        "hint": "변경 사항은 자동으로 저장됩니다. 설정에서 [[backup|백업]]를 내보내거나 선택 사항인 Google Chrome [[sync|동기화]]을 활성화하세요."
+        "hint": "변경 사항은 자동으로 저장됩니다. 설정에서 [[backup|백업]]를 내보내거나 선택 사항인 Google Chrome / Microsoft Edge [[sync|동기화]]을 활성화하세요."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "선택한 작업공간으로 항목이 이동되었습니다."
     },
     "settings": {
+      "folderDefaultSaved": "기본 폴더 모양이 저장되었습니다.",
+      "folderDefaultError": "기본 폴더 모양을 저장하지 못했습니다.",
       "saved": "설정이 저장되었습니다.",
       "bookmarkDefaultSaved": "기본 북마크 모양이 저장되었습니다.",
       "bookmarkDefaultError": "기본 북마크 모양을 저장할 수 없습니다.",
@@ -479,6 +486,9 @@
       "cancel": "휴지통 변경사항을 삭제하시겠습니까?"
     },
     "settings": {
+      "folder": {
+        "cancel": "기본 폴더 모양의 변경 사항을 취소하시겠습니까?"
+      },
       "cancel": "설정 변경사항을 삭제하시겠습니까?",
       "reset": "모든 설정을 재설정하시겠습니까? 북마크는 삭제되지 않습니다.",
       "deleteAllData": "이 기기에서 모든 로컬 NewDeskTab 데이터를 삭제하시겠습니까? 북마크, 폴더, 위젯, 설정, 휴지통 항목, 로컬 이미지 및 로컬 비디오가 영구적으로 삭제됩니다. 클라우드 데이터는 변경되지 않습니다. 동기화가 활성화된 경우 이 장치는 먼저 로컬로 전환됩니다. 이 작업은 취소할 수 없습니다.",
@@ -777,6 +787,16 @@
       "help": "도움말",
       "information": "정보"
     },
+    "folder": {
+      "title": "기본 폴더",
+      "description": "새 폴더를 만들 때 사용할 모양을 선택하세요.",
+      "configure": "기본 폴더 구성",
+      "editorTitle": "기본 폴더 모양",
+      "presets": {
+        "title": "스타일 라이브러리",
+        "description": "스타일을 저장하고 기본 폴더를 설정할 때 다시 사용하세요."
+      }
+    },
     "general": {
       "title": "일반",
       "subtitle": "설정",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "동기화됨",
         "description": "동일한 계정에 연결된 Google Chrome 프로필에서 사용할 수 있습니다.",
+        "edgeDescription": "동일한 계정에 연결된 Microsoft Edge 프로필에서 사용할 수 있습니다.",
+        "unavailableDescription": "이 브라우저에서는 동기화를 사용할 수 없습니다.",
         "tooltip": "동기화 정보"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome는 Google 계정을 통해 New DeskTab을 동기화합니다. New DeskTab는 자체 동기화 서버를 실행하지 않습니다.",
+        "edge": "Microsoft Edge는 Microsoft 계정을 통해 New DeskTab을 동기화합니다. New DeskTab는 자체 동기화 서버를 실행하지 않습니다. 로그인하고 Microsoft Edge 프로필에서 확장 프로그램 동기화를 활성화하세요.",
         "brave": "Brave에서는 사용할 수 없습니다. chrome.storage.sync에 New DeskTab 데이터를 저장할 수 있지만 현재는 장치 간에 전파되지 않습니다.",
-        "unsupported": "동기화된 저장소는 현재 Google Chrome에서만 사용할 수 있습니다. 다른 브라우저는 교차 장치 지원이 확인될 때까지 비활성화된 상태로 유지됩니다."
+        "unsupported": "이 브라우저에서는 동기화를 사용할 수 없습니다."
       },
       "existingNotice": "동기화됨으로의 전환을 수락하면 이미 존재하는 모든 동기화된 데이터가 로드됩니다.",
       "deleteData": "동기화된 데이터 삭제",

@@ -329,7 +329,7 @@
         "Avage alamkaustad ja kasutage naasmiseks Tagasi või teeriba. Valige loendi muutmisrežiimis rida ja kasutage Liigu üles või Liigu alla; Alt + ↑ / ↓ liigutab samuti fokuseeritud rida.",
         "Redigeerimise, kustutamise ja teisaldamise juhtnupud kuvatakse iga loendirea paremal pool. Klõpsake kausta nime selle ümbernimetamiseks või välimuse juhtelementi, et muuta selle stiili."
       ],
-      "note": "Kaustadel ei ole fikseeritud üksuste arvu limiiti. Järjehoidjate ja alamkaustade järjestus salvestatakse koos. Kausta teisaldamine, paljundamine, kustutamine või taastamine hõlmab selle täielikku alampuud; vaata üle kustutamise kinnitused.",
+      "note": "Kaustadel ei ole fikseeritud üksuste arvu limiiti. Järjehoidjate ja alamkaustade järjestus salvestatakse koos. Kausta teisaldamine, paljundamine, kustutamine või taastamine hõlmab selle täielikku alampuud; vaata üle kustutamise kinnitused. Vaikekaust: Seaded → Järjehoidjad → Vaikekausta seadistamine.",
       "tip": "Suurtes kaustades on otsing ja 54 üksuse leheküljed. Valige loendi muutmisrežiimis rida ja kasutage klahvi Liigu üles või Liigu alla või vajutage fookustatud real klahvi Alt + ↑ / ↓."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Kuidas taaskasutada stiili, mis mulle meeldib?",
       "searchTerms": "salvesta stiil; taaskasutamise välimus; vaikimisi stiilid; eelseadistatud raamatukogu; stiili rakendama",
       "title": "Esinemiste taaskasutamine",
-      "summary": "Salvestage välimus ja rakendage see teistele järjehoidjatele.",
+      "summary": "Salvestage järjehoidjate ja kaustade stiile ning kasutage neid uuesti.",
       "steps": [
         "Saadaolevast kogust välimuse valimiseks avage redaktori teek.",
         "Salvestage kohandatud välimus eelseadistusena, et uuesti kasutada selle värve, teksti ja ikooni ilma järjehoidja nime või aadressi kopeerimata.",
-        "Seadistused → Järjehoidjad määrake uute järjehoidjate vaikeilme. Valikuriba saab seda ühilduvatele üksustele rakendada."
+        "Valige jaotises Seaded → Järjehoidjad „Vaikejärjehoidja seadistamine“ või „Vaikekausta seadistamine“, et määrata uute üksuste välimus. Mõlemal on oma stiilikogu."
       ],
-      "note": "Eelseade muudab välimust, mitte järjehoidja identiteeti, sihtkohta või asukohta.",
+      "note": "Eelseadistused muudavad ainult välimust. Nimed, aadressid, kaustade sisu ja asukohad ruudustikus jäävad muutumatuks.",
       "tip": "Salvestage välimuse teeki meelepärane välimus. Kasutage seda teistel kaartidel ilma nende nimesid või aadresse muutmata."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Kuidas kasutada sama ruumi teises arvutis?",
-      "searchTerms": "teine arvuti; seadmete sünkroonimine; sünkroniseerimine; pilv; kohalik sünkroonimine; peatada sünkroonimine; sünkroonimise keelamine; kohalik režiim",
+      "searchTerms": "teine arvuti; seadmete sünkroonimine; sünkroniseerimine; pilv; kohalik sünkroonimine; peatada sünkroonimine; sünkroonimise keelamine; kohalik režiim; Google Chrome; Microsoft Edge",
       "title": "Sünkroonige seadmete vahel",
       "summary": "Jagage oma ruumi brauseri sünkroonimise abil.",
       "steps": [
-        "Logige sisse ja lubage laienduse sünkroonimine oma profiilis Google Chrome.",
+        "Logige sisse ja lubage laienduse sünkroonimine oma profiilis Google Chrome / Microsoft Edge.",
         "Valige menüüs Seaded → Sünkroonimine Sünkroonitud ja nõustuge kinnitusega. Lülitus jõustub kohe: olemasolevad sünkroonitud järjehoidjad ja sätted laaditakse või teie salvestatud kohalikud andmed sünkroonitakse, kui neid pole.",
-        "Kasutage teises seadmes sama profiili Google Chrome ja laiendust ID. Kontrollige sünkroonimise olekut ja paneelil saadaolevat ruumi. Enne desinstallimist tehke eraldi täielik varukoopia."
+        "Kasutage teises seadmes sama profiili Google Chrome / Microsoft Edge ja laiendust ID. Kontrollige sünkroonimise olekut ja paneelil saadaolevat ruumi. Enne desinstallimist tehke eraldi täielik varukoopia. Chrome ja Edge sünkroonivad eraldi; kasutage kõigis seadmetes sama brauserit ja kontot."
       ],
       "note": "Kohalikud failid, prügikast ja igapäevased nõuanded kuuluvad iga seadme juurde. Sünkroonimisel on salvestuspiirangud; kasutage kohalike piltide ja videote jaoks alternatiivseid URL-e. Valides Kohalik, küsitakse ka kinnitust ja see jõustub kohe, säilitades sünkroonitud andmed.",
       "tip": "Sünkroonimine jagab teie ruumi seadmete vahel, kuid kohalikele failidele on vaja alternatiivset URL-i. Vt Seaded → Sünkroonimine."

@@ -13,7 +13,7 @@
     "success": "Importovalo sa {{count}} záložiek a {{folders}} priečinkov.",
     "empty": "Nenašli sa žiadne záložky na import.",
     "error": "Nepodarilo sa importovať vaše záložky. Skúste to znova alebo vyberte iný súbor.",
-    "quotaError": "Tieto záložky presahujú Chrome Sync ukladací priestor. Prepnite na režim Miestne v Nastavenia → Synchronizovať a skúste to znova.",
+    "quotaError": "Tieto záložky presahujú Chrome / Edge Sync ukladací priestor. Prepnite na režim Miestne v Nastavenia → Synchronizovať a skúste to znova.",
     "unavailable": "Importovanie priamo z prehliadača Chrome nie je k dispozícii. Namiesto toho môžete importovať súbor so záložkami HTML.",
     "chromeButton": "Importovať z Google Chrome",
     "htmlButton": "Importujte súbor HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main nemá žiadne voľné miesto pre tieto záložky. Uvoľnite jednu bunku mriežky a skúste to znova."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Predvolený priečinok · Microsoft Edge",
+      "folders": "Vyberte vzhľad, ktorý sa použije pri vytváraní nových priečinkov. Uložte štýly a znova ich použite pri nastavovaní predvoleného priečinka.",
+      "sync": "Microsoft Edge synchronizuje New DeskTab prostredníctvom vášho účtu Microsoft. New DeskTab nemá spustený vlastný synchronizačný server. Prihláste sa a povoľte synchronizáciu rozšírení vo svojom profile Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Synchronizácia bez prepínania režimov",
       "sync": "Changes received through Chrome Sync now refresh open New DeskTab tabs without switching to Local and back to Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Nech sa cíti ako vy.",
-        "body": "V Nastaveniach → [[wallpapers|Téma]] vyberte farbu, pozadie obrázka alebo videa a otočte svoje obľúbené tapety. V časti Nastavenia → [[sync|Synchronizácia]] synchronizujte svoj priestor medzi zariadeniami pomocou účtu prihláseného do vášho profilu Chrome.",
+        "body": "V Nastaveniach → [[wallpapers|Téma]] vyberte farbu, pozadie obrázka alebo videa a otočte svoje obľúbené tapety. V časti Nastavenia → [[sync|Synchronizácia]] synchronizujte svoj priestor medzi zariadeniami pomocou účtu prihláseného do vášho profilu Google Chrome / Microsoft Edge.",
         "hint": "Pridajte [[clock|hodiny]] z + → Widgety. Môžete si tiež prispôsobiť [[appearance|vzhľad]] svojich priečinkov."
       },
       "ready": {
         "title": "To podstatné viete.",
         "body": "Stlačením tlačidla [[search|/]] nájdete záložku. Na obnovenie zmien použite šípky [[history|vrátiť späť a znova]]; odstránené záložky prejdú na [[trash|odpadkový kôš]].",
-        "hint": "Zmeny sa ukladajú automaticky. V Nastaveniach exportujte [[backup|zálohovanie]] alebo povoľte voliteľné Google Chrome [[sync|synchronizácia]]."
+        "hint": "Zmeny sa ukladajú automaticky. V Nastaveniach exportujte [[backup|zálohovanie]] alebo povoľte voliteľné Google Chrome / Microsoft Edge [[sync|synchronizácia]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Položky boli presunuté do vybratého pracovného priestoru"
     },
     "settings": {
+      "folderDefaultSaved": "Vzhľad predvoleného priečinka bol uložený.",
+      "folderDefaultError": "Vzhľad predvoleného priečinka sa nepodarilo uložiť.",
       "saved": "Nastavenia boli uložené",
       "bookmarkDefaultSaved": "Predvolený vzhľad záložky bol uložený",
       "bookmarkDefaultError": "Nepodarilo sa uložiť predvolený vzhľad záložky",
@@ -479,6 +486,9 @@
       "cancel": "Zahodiť zmeny v koši?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Zahodiť zmeny vzhľadu predvoleného priečinka?"
+      },
       "cancel": "Chcete zahodiť zmeny nastavení?",
       "reset": "Obnoviť všetky nastavenia? Záložky sa neodstránia.",
       "deleteAllData": "Odstrániť všetky miestne údaje NewDeskTab z tohto zariadenia? Záložky, priečinky, miniaplikácie, nastavenia, položky koša, miestne obrázky a miestne videá budú natrvalo odstránené. Údaje z cloudu sa nezmenia. Ak je aktívna synchronizácia, toto zariadenie sa najskôr prepne na lokálnu. Túto akciu nie je možné vrátiť späť.",
@@ -777,6 +787,16 @@
       "help": "Pomoc",
       "information": "Informácie"
     },
+    "folder": {
+      "title": "Predvolený priečinok",
+      "description": "Vyberte vzhľad, ktorý sa použije pri vytváraní nových priečinkov.",
+      "configure": "Konfigurovať predvolený priečinok",
+      "editorTitle": "Vzhľad predvoleného priečinka",
+      "presets": {
+        "title": "Knižnica štýlov",
+        "description": "Uložte štýly a znova ich použite pri nastavovaní predvoleného priečinka."
+      }
+    },
     "general": {
       "title": "generál",
       "subtitle": "Nastavenia",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synchronizované",
         "description": "Dostupné v Google Chrome profiloch pripojených k rovnakému účtu.",
+        "edgeDescription": "Dostupné v Microsoft Edge profiloch pripojených k rovnakému účtu.",
+        "unavailableDescription": "Synchronizácia nie je v tomto prehliadači dostupná.",
         "tooltip": "Informácie o synchronizácii"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synchronizuje New DeskTab prostredníctvom vášho účtu Google. New DeskTab nemá spustený vlastný synchronizačný server.",
+        "edge": "Microsoft Edge synchronizuje New DeskTab prostredníctvom vášho účtu Microsoft. New DeskTab nemá spustený vlastný synchronizačný server. Prihláste sa a povoľte synchronizáciu rozšírení vo svojom profile Microsoft Edge.",
         "brave": "Nedostupné v Brave: môže ukladať údaje New DeskTab v chrome.storage.sync, ale momentálne ich nerozširuje medzi zariadeniami.",
-        "unsupported": "Synchronizované úložisko je zatiaľ k dispozícii iba v Google Chrome. Ostatné prehliadače zostanú zakázané, kým nebude overená podpora naprieč zariadeniami."
+        "unsupported": "Synchronizácia nie je v tomto prehliadači dostupná."
       },
       "existingNotice": "Ak prijmete prepnutie na synchronizované, načítajú sa všetky synchronizované údaje, ktoré už existujú.",
       "deleteData": "Odstrániť synchronizované údaje",

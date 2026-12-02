@@ -13,7 +13,7 @@
     "success": "{{count}} bladwijzers en {{folders}} mappen geïmporteerd.",
     "empty": "Er zijn geen bladwijzers gevonden om te importeren.",
     "error": "Kan uw bladwijzers niet importeren. Probeer het opnieuw of kies een ander bestand.",
-    "quotaError": "Deze bladwijzers overschrijden de opslagruimte van Chrome Sync. Schakel over naar de modus Lokaal in Instellingen → Synchroniseren en probeer het opnieuw.",
+    "quotaError": "Deze bladwijzers overschrijden de opslagruimte van Chrome / Edge Sync. Schakel over naar de modus Lokaal in Instellingen → Synchroniseren en probeer het opnieuw.",
     "unavailable": "Rechtstreeks importeren vanuit Chrome is niet beschikbaar. U kunt in plaats daarvan een HTML-bladwijzerbestand importeren.",
     "chromeButton": "Importeren uit Google Chrome",
     "htmlButton": "HTML-bestand importeren",
@@ -39,6 +39,11 @@
     "mainFull": "Main heeft geen vrije ruimte voor deze bladwijzers. Maak één rastercel vrij en probeer het opnieuw."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Standaardmap · Microsoft Edge",
+      "folders": "Kies de weergave die wordt gebruikt bij het maken van nieuwe mappen. Sla stijlen op en hergebruik ze bij het instellen van de standaardmap.",
+      "sync": "Microsoft Edge synchroniseert New DeskTab via uw Microsoft-account. New DeskTab heeft geen eigen synchronisatieserver. Meld u aan en schakel extensiesynchronisatie in uw Microsoft Edge profiel in."
+    },
     "v1_1_2": {
       "title": "Synchroniseer zonder van modus te wisselen",
       "sync": "Wijzigingen ontvangen via Chrome Sync vernieuwen nu geopende New DeskTab tabbladen zonder over te schakelen naar Lokaal en terug naar Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Laat het voelen zoals jij.",
-        "body": "Kies in Instellingen → [[wallpapers|Thema]] een kleur, afbeelding of video-achtergrond en draai uw favoriete achtergronden. Synchroniseer in Instellingen → [[sync|Synchronisatie]] uw ruimte op verschillende apparaten met behulp van het account dat is ingelogd op uw Chrome-profiel.",
+        "body": "Kies in Instellingen → [[wallpapers|Thema]] een kleur, afbeelding of video-achtergrond en draai uw favoriete achtergronden. Synchroniseer in Instellingen → [[sync|Synchronisatie]] uw ruimte op verschillende apparaten met behulp van het account dat is ingelogd op uw Google Chrome / Microsoft Edge-profiel.",
         "hint": "Voeg een [[clock|klok]] toe uit + → Widgets. U kunt de [[appearance|uiterlijk]] van uw mappen ook aanpassen."
       },
       "ready": {
         "title": "Je kent de essentie.",
         "body": "Druk op [[search|/]] om een bladwijzer te zoeken. Gebruik de pijlen [[history|ongedaan maken en opnieuw uitvoeren]] om wijzigingen te herstellen; verwijderde bladwijzers gaan naar de [[trash|prullenbak]].",
-        "hint": "Wijzigingen worden automatisch opgeslagen. Exporteer in Instellingen een [[backup|back-up]] of schakel optioneel Google Chrome [[sync|synchronisatie]] in."
+        "hint": "Wijzigingen worden automatisch opgeslagen. Exporteer in Instellingen een [[backup|back-up]] of schakel optioneel Google Chrome / Microsoft Edge [[sync|synchronisatie]] in."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Items verplaatst naar de geselecteerde werkruimte"
     },
     "settings": {
+      "folderDefaultSaved": "Weergave van de standaardmap opgeslagen.",
+      "folderDefaultError": "De weergave van de standaardmap kon niet worden opgeslagen.",
       "saved": "Instellingen opgeslagen",
       "bookmarkDefaultSaved": "Standaard bladwijzerweergave opgeslagen",
       "bookmarkDefaultError": "Kan de standaardweergave van de bladwijzer niet opslaan",
@@ -479,6 +486,9 @@
       "cancel": "Wijzigingen in de prullenbak weggooien?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Wijzigingen in de weergave van de standaardmap verwerpen?"
+      },
       "cancel": "Wijzigingen in instellingen negeren?",
       "reset": "Alle instellingen resetten? Bladwijzers worden niet verwijderd.",
       "deleteAllData": "Alle lokale NewDeskTab gegevens van dit apparaat verwijderen? Bladwijzers, mappen, widgets, instellingen, prullenbakitems, lokale afbeeldingen en lokale video's worden permanent verwijderd. Cloudgegevens worden niet gewijzigd. Als Synchroniseren actief is, schakelt dit apparaat eerst over naar Lokaal. Deze actie kan niet ongedaan worden gemaakt.",
@@ -777,6 +787,16 @@
       "help": "Hulp",
       "information": "Informatie"
     },
+    "folder": {
+      "title": "Standaardmap",
+      "description": "Kies de weergave die wordt gebruikt bij het maken van nieuwe mappen.",
+      "configure": "Configureer de standaardmap",
+      "editorTitle": "Weergave van de standaardmap",
+      "presets": {
+        "title": "Stijl bibliotheek",
+        "description": "Sla stijlen op en hergebruik ze bij het instellen van de standaardmap."
+      }
+    },
     "general": {
       "title": "Algemeen",
       "subtitle": "Instellingen",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Gesynchroniseerd",
         "description": "Beschikbaar in Google Chrome profielen die aan hetzelfde account zijn gekoppeld.",
+        "edgeDescription": "Beschikbaar in Microsoft Edge profielen die aan hetzelfde account zijn gekoppeld.",
+        "unavailableDescription": "Synchronisatie is niet beschikbaar in deze browser.",
         "tooltip": "Synchronisatie-informatie"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synchroniseert New DeskTab via uw Google-account. New DeskTab heeft geen eigen synchronisatieserver.",
+        "edge": "Microsoft Edge synchroniseert New DeskTab via uw Microsoft-account. New DeskTab heeft geen eigen synchronisatieserver. Meld u aan en schakel extensiesynchronisatie in uw Microsoft Edge profiel in.",
         "brave": "Niet beschikbaar in Brave: het kan New DeskTab gegevens opslaan in chrome.storage.sync, maar verspreidt deze momenteel niet tussen apparaten.",
-        "unsupported": "Gesynchroniseerde opslag is voorlopig alleen beschikbaar in Google Chrome. Andere browsers blijven uitgeschakeld totdat ondersteuning voor meerdere apparaten is geverifieerd."
+        "unsupported": "Synchronisatie is niet beschikbaar in deze browser."
       },
       "existingNotice": "Als u de overstap naar Gesynchroniseerd accepteert, worden alle gesynchroniseerde gegevens geladen die al bestaan.",
       "deleteData": "Gesynchroniseerde gegevens verwijderen",

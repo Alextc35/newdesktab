@@ -329,7 +329,7 @@
         "Alt klasörleri açın ve geri dönmek için Geri veya içerik kırıntısını kullanın. Liste düzenleme modunda bir satır seçin ve Yukarı taşı veya Aşağı taşı kullanın; Alt + ↑ / ↓ aynı zamanda odaklanılan satırı da taşır.",
         "Düzenleme, silme ve taşıma denetimleri her liste satırının sağında görünür. Yeniden adlandırmak için klasör adına veya stilini değiştirmek için görünüm kontrolüne tıklayın."
       ],
-      "note": "Klasörlerin sabit öğe sayısı sınırı yoktur. Yer imi ve alt klasör sırası birlikte kaydedilir. Bir klasörü taşımak, çoğaltmak, silmek veya geri yüklemek, onun alt ağacının tamamını içerir; silme onaylarını inceleyin.",
+      "note": "Klasörlerin sabit öğe sayısı sınırı yoktur. Yer imi ve alt klasör sırası birlikte kaydedilir. Bir klasörü taşımak, çoğaltmak, silmek veya geri yüklemek, onun alt ağacının tamamını içerir; silme onaylarını inceleyin. Varsayılan klasör: Ayarlar → Yer imleri → Varsayılan klasörü yapılandır.",
       "tip": "Büyük klasörlerde arama ve 54 öğe içeren sayfalar bulunur. Liste düzenleme modunda bir satır seçin ve Yukarı taşı veya Aşağı taşı kullanın veya odaklanılan satırda Alt + ↑ / ↓ tuşuna basın."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Beğendiğim bir stili nasıl yeniden kullanırım?",
       "searchTerms": "stili kaydet; görünümü yeniden kullanın; varsayılan stiller; önceden ayarlanmış kütüphane; stili uygula",
       "title": "Görünümleri yeniden kullanma",
-      "summary": "Bir görünümü kaydedin ve diğer yer imlerine uygulayın.",
+      "summary": "Yer imi ve klasör stillerini kaydedin ve yeniden kullanın.",
       "steps": [
         "Mevcut koleksiyondan bir görünüm seçmek için editörün Kitaplığını açın.",
         "Yer iminin adını veya adresini kopyalamadan renklerini, metnini ve simgesini yeniden kullanmak için özel bir görünümü ön ayar olarak kaydedin.",
-        "Ayarlar → Yer İmleri'nde yeni yer imleri için varsayılan görünümü yapılandırın. Seçim çubuğu bunu uyumlu öğelere uygulayabilir."
+        "Ayarlar → Yer imleri altında yeni öğelerin görünümünü seçmek için “Varsayılan yer işaretini yapılandır” veya “Varsayılan klasörü yapılandır” seçeneğini kullanın. Her birinin ayrı stil kitaplığı vardır."
       ],
-      "note": "Bir ön ayar, yer iminin kimliğini, hedefini veya konumunu değil, görünümünü değiştirir.",
+      "note": "Ön ayarlar yalnızca görünümü değiştirir. Adlar, adresler, klasör içerikleri ve ızgaradaki konumlar değişmeden kalır.",
       "tip": "Beğendiğiniz bir görünümü görünüm kitaplığına kaydedin. Adlarını veya adreslerini değiştirmeden diğer kartlarda yeniden kullanın."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Aynı alanı başka bir bilgisayarda nasıl kullanırım?",
-      "searchTerms": "başka bir bilgisayar; cihazları senkronize edin; senkronizasyon; bulut; yerel senkronizasyon; senkronizasyonu durdurun; senkronizasyonu devre dışı bırak; yerel mod",
+      "searchTerms": "başka bir bilgisayar; cihazları senkronize edin; senkronizasyon; bulut; yerel senkronizasyon; senkronizasyonu durdurun; senkronizasyonu devre dışı bırak; yerel mod; Google Chrome; Microsoft Edge",
       "title": "Cihazlar arasında senkronize edin",
       "summary": "Tarayıcı senkronizasyonunu kullanarak alanınızı paylaşın.",
       "steps": [
-        "Google Chrome profilinizde oturum açın ve uzantı senkronizasyonunu etkinleştirin.",
+        "Google Chrome / Microsoft Edge profilinizde oturum açın ve uzantı senkronizasyonunu etkinleştirin.",
         "Ayarlar → Senkronizasyon'da Senkronize edildi'yi seçin ve onayı kabul edin. Geçiş hemen etkili olur: mevcut senkronize yer imleri ve ayarlar yüklenir veya kayıtlı yerel verileriniz, mevcut değilse senkronize edilir.",
-        "Diğer cihazda aynı Google Chrome profilini ve ID uzantısını kullanın. Paneldeki senkronizasyon durumunu ve kullanılabilir alanı kontrol edin. Kaldırmadan önce ayrı bir tam yedekleme tutun."
+        "Diğer cihazda aynı Google Chrome / Microsoft Edge profilini ve ID uzantısını kullanın. Paneldeki senkronizasyon durumunu ve kullanılabilir alanı kontrol edin. Kaldırmadan önce ayrı bir tam yedekleme tutun. Chrome ve Edge ayrı ayrı senkronize edilir; tüm cihazlarda aynı tarayıcıyı ve hesabı kullanın."
       ],
       "note": "Yerel dosyalar, geri dönüşüm kutusu ve günlük ipuçları her cihaza aittir. Senkronizasyonun depolama sınırları vardır; yerel resimler ve videolar için alternatif URL'ler kullanın. Yerel seçeneğinin seçilmesi aynı zamanda onay ister ve anında etkili olur, senkronize edilmiş veriler kayıtlı kalır.",
       "tip": "Senkronizasyon, alanınızı cihazlar arasında paylaşır, ancak yerel dosyaların alternatif bir URL'ye ihtiyacı vardır. Bkz. Ayarlar → Senkronizasyon."

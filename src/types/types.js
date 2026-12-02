@@ -88,6 +88,10 @@
  * @typedef {Omit<Bookmark, 'id'> & {id?: string}} BookmarkDraft
  */
 
+/** Folder appearance without identity, membership, geometry or timestamps.
+ * @typedef {Omit<BookmarkFolder, 'id'|'name'|'gx'|'gy'|'w'|'h'|'groupId'|'parentId'|'createdAt'|'updatedAt'>} FolderPreset
+ */
+
 /**
  * @typedef {Object} BookmarkPreset
  * @property {string|null} iconId
@@ -130,6 +134,8 @@
  * @property {number} theme.backgroundRotationSeconds
  * @property {BookmarkPreset} bookmarkDefault
  * @property {Array<{id: string, name: string, style: BookmarkPreset}>} bookmarkPresets
+ * @property {FolderPreset} folderDefault
+ * @property {Array<{id: string, name: string, style: FolderPreset}>} folderPresets
  * @property {Workspace[]} bookmarkGroups Legacy persisted field for workspaces.
  * @property {{name:string|null, backgroundImageUrl:string|null, backgroundImageLocal:string|null, backgroundImageSource:'url'|'local', backgroundImageUrlLocked:boolean, backgroundMedia:Array<{id:string,type:'image'|'video'}>, backgroundRotationSeconds:number}} mainWorkspace Editable name and image settings for Main.
  * @property {string|null} activeBookmarkGroupId

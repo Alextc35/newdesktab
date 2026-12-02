@@ -329,7 +329,7 @@
         "Otwórz podfoldery i użyj Powrót lub bułki tartej, aby wrócić. W trybie edycji listy wybierz wiersz i użyj Przesuń się w górę lub Przesuń w dół; Alt + ↑ / ↓ również przesuwa wybrany wiersz.",
         "Elementy sterujące edycją, usuwaniem i przenoszeniem pojawiają się po prawej stronie każdego wiersza listy. Kliknij nazwę folderu, aby zmienić jego nazwę, lub element sterujący jego wyglądem, aby zmienić jego styl."
       ],
-      "note": "Foldery nie mają stałego limitu liczby elementów. Kolejność zakładek i podfolderów jest zapisywana razem. Przenoszenie, powielanie, usuwanie lub przywracanie folderu obejmuje jego całe poddrzewo; przejrzyj potwierdzenia usunięcia.",
+      "note": "Foldery nie mają stałego limitu liczby elementów. Kolejność zakładek i podfolderów jest zapisywana razem. Przenoszenie, powielanie, usuwanie lub przywracanie folderu obejmuje jego całe poddrzewo; przejrzyj potwierdzenia usunięcia. Folder domyślny: Ustawienia → Zakładki → Skonfiguruj folder domyślny.",
       "tip": "Duże foldery zawierają wyszukiwanie i strony zawierające 54 elementów. W trybie edycji listy wybierz wiersz i użyj Przesuń się w górę lub Przesuń w dół albo naciśnij Alt + ↑ / ↓ w wybranym wierszu."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Jak ponownie wykorzystać styl, który mi się podoba?",
       "searchTerms": "zapisz styl; ponownie użyj wyglądu; style domyślne; biblioteka predefiniowana; zastosuj styl",
       "title": "Wykorzystuj ponownie wyglądy",
-      "summary": "Zapisz wygląd i zastosuj go do innych zakładek.",
+      "summary": "Zapisuj style zakładek i folderów i używaj ich ponownie.",
       "steps": [
         "Otwórz Bibliotekę redaktora, aby wybrać wygląd z dostępnej kolekcji.",
         "Zapisz niestandardowy wygląd jako ustawienie wstępne, aby ponownie wykorzystać jego kolory, tekst i ikonę bez kopiowania nazwy lub adresu zakładki.",
-        "W Ustawieniach → Zakładki skonfiguruj domyślny wygląd nowych zakładek. Pasek wyboru może zastosować go do kompatybilnych elementów."
+        "W Ustawienia → Zakładki użyj opcji „Skonfiguruj domyślną zakładkę” lub „Skonfiguruj folder domyślny”, aby wybrać wygląd nowych elementów. Każda ma osobną bibliotekę stylów."
       ],
-      "note": "Ustawienie wstępne zmienia wygląd, a nie tożsamość, miejsce docelowe lub położenie zakładki.",
+      "note": "Ustawienia wstępne zmieniają tylko wygląd. Nazwy, adresy, zawartość folderów i pozycje w siatce pozostają bez zmian.",
       "tip": "Zapisz wygląd, który Ci się podoba, w bibliotece wyglądów. Używaj go ponownie na innych kartach bez zmiany ich nazw i adresów."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Jak wykorzystać to samo miejsce na innym komputerze?",
-      "searchTerms": "inny komputer; synchronizować urządzenia; synchronizacja; chmura; synchronizacja lokalna; zatrzymaj synchronizację; wyłącz synchronizację; tryb lokalny",
+      "searchTerms": "inny komputer; synchronizować urządzenia; synchronizacja; chmura; synchronizacja lokalna; zatrzymaj synchronizację; wyłącz synchronizację; tryb lokalny; Google Chrome; Microsoft Edge",
       "title": "Synchronizuj na różnych urządzeniach",
       "summary": "Udostępnij swoją przestrzeń za pomocą synchronizacji przeglądarki.",
       "steps": [
-        "Zaloguj się i włącz synchronizację rozszerzeń w swoim profilu Google Chrome.",
+        "Zaloguj się i włącz synchronizację rozszerzeń w swoim profilu Google Chrome / Microsoft Edge.",
         "W Ustawieniach → Synchronizacja wybierz Synchronizowane i zaakceptuj potwierdzenie. Zmiana zaczyna obowiązywać natychmiast: istniejące zsynchronizowane zakładki i ustawienia zostaną załadowane lub zapisane dane lokalne zostaną zsynchronizowane, jeśli ich nie ma.",
-        "Użyj tego samego profilu i rozszerzenia Google Chrome ID na drugim urządzeniu. Sprawdź status synchronizacji i dostępną przestrzeń w panelu. Przed odinstalowaniem wykonaj oddzielną pełną kopię zapasową."
+        "Użyj tego samego profilu i rozszerzenia Google Chrome / Microsoft Edge ID na drugim urządzeniu. Sprawdź status synchronizacji i dostępną przestrzeń w panelu. Przed odinstalowaniem wykonaj oddzielną pełną kopię zapasową. Chrome i Edge synchronizują się osobno; na wszystkich urządzeniach używaj tej samej przeglądarki i konta."
       ],
       "note": "Pliki lokalne, kosz i codzienne napiwki należą do każdego urządzenia. Synchronizacja ma limity miejsca; używaj alternatywnych adresów URL dla lokalnych obrazów i filmów. Wybranie opcji Lokalny również wymaga potwierdzenia i skutkuje natychmiastowo, zachowując zsynchronizowane dane.",
       "tip": "Synchronizacja udostępnia Twoją przestrzeń między urządzeniami, ale pliki lokalne wymagają alternatywnego adresu URL. Zobacz Ustawienia → Synchronizacja."

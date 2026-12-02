@@ -13,7 +13,7 @@
     "success": "Uvezeno je {{count}} knjižnih oznaka i {{folders}} mapa.",
     "empty": "Nisu pronađene oznake za uvoz.",
     "error": "Nije moguće uvesti vaše oznake. Pokušajte ponovno ili odaberite drugu datoteku.",
-    "quotaError": "Ove oznake premašuju Chrome Sync prostora za pohranu. Prebacite se na način rada Lokalni u postavke → Sinkronizacija, a zatim pokušajte ponovo.",
+    "quotaError": "Ove oznake premašuju Chrome / Edge Sync prostora za pohranu. Prebacite se na način rada Lokalni u postavke → Sinkronizacija, a zatim pokušajte ponovo.",
     "unavailable": "Izravan uvoz iz Chromea nije dostupan. Umjesto toga možete uvesti HTML datoteku oznake.",
     "chromeButton": "Uvoz iz Google Chrome",
     "htmlButton": "Uvezi HTML datoteku",
@@ -39,6 +39,11 @@
     "mainFull": "Glavni nema slobodnog prostora za ove oznake. Oslobodite jednu ćeliju mreže i pokušajte ponovno."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Zadana mapa · Microsoft Edge",
+      "folders": "Odaberite izgled koji će se koristiti pri stvaranju novih mapa. Spremite stilove i ponovno ih upotrijebite prilikom postavljanja zadane mape.",
+      "sync": "Microsoft Edge sinkronizira New DeskTab putem vašeg Microsoft računa. New DeskTab ne pokreće vlastiti poslužitelj za sinkronizaciju. Prijavite se i omogućite sinkronizaciju proširenja u svom Microsoft Edge profilu."
+    },
     "v1_1_2": {
       "title": "Sinkronizacija bez mijenjanja načina rada",
       "sync": "Promjene primljene putem Chrome Sync sada osvježavaju otvorene New DeskTab kartice bez prebacivanja na lokalno i natrag na sinkronizaciju.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Neka se osjeća kao ti.",
-        "body": "U Postavkama → [[wallpapers|Tema]] odaberite boju, sliku ili pozadinu videa i rotirajte svoje omiljene pozadine. U Postavkama → [[sync|Sinkronizacija]], sinkronizirajte svoj prostor na svim uređajima koristeći račun prijavljen na vaš Chrome profil.",
+        "body": "U Postavkama → [[wallpapers|Tema]] odaberite boju, sliku ili pozadinu videa i rotirajte svoje omiljene pozadine. U Postavkama → [[sync|Sinkronizacija]], sinkronizirajte svoj prostor na svim uređajima koristeći račun prijavljen na vaš Google Chrome / Microsoft Edge profil.",
         "hint": "Dodajte [[clock|sat]] iz + → Widgeti. Također možete prilagoditi svoje mape [[appearance|izgled]]."
       },
       "ready": {
         "title": "Znate ono bitno.",
         "body": "Pritisnite [[search|/]] da pronađete oznaku. Koristite strelice [[history|poništiti i ponoviti]] za vraćanje promjena; izbrisane oznake idu na [[trash|koš za smeće]].",
-        "hint": "Promjene se spremaju automatski. U Postavkama izvezite [[backup|sigurnosna kopija]] ili omogućite izborni Google Chrome [[sync|sinkronizacija]]."
+        "hint": "Promjene se spremaju automatski. U Postavkama izvezite [[backup|sigurnosna kopija]] ili omogućite izborni Google Chrome / Microsoft Edge [[sync|sinkronizacija]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Stavke su premještene u odabrani radni prostor"
     },
     "settings": {
+      "folderDefaultSaved": "Izgled zadane mape je spremljen.",
+      "folderDefaultError": "Nije moguće spremiti izgled zadane mape.",
       "saved": "Postavke su spremljene",
       "bookmarkDefaultSaved": "Zadani izgled oznake spremljen",
       "bookmarkDefaultError": "Nije moguće spremiti zadani izgled oznake",
@@ -479,6 +486,9 @@
       "cancel": "Odbaciti promjene koša za smeće?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Odbaciti promjene izgleda zadane mape?"
+      },
       "cancel": "Odbaciti promjene postavki?",
       "reset": "Resetirati sve postavke? Knjižne oznake neće biti izbrisane.",
       "deleteAllData": "Izbrisati sve lokalne NewDeskTab podatke s ovog uređaja? Oznake, mape, widgeti, postavke, stavke koša za smeće, lokalne slike i lokalni videozapisi bit će trajno izbrisani. Podaci u oblaku neće se mijenjati. Ako je sinkronizacija aktivna, ovaj će se uređaj prvo prebaciti na lokalno. Ova se radnja ne može poništiti.",
@@ -777,6 +787,16 @@
       "help": "pomoć",
       "information": "Informacije"
     },
+    "folder": {
+      "title": "Zadana mapa",
+      "description": "Odaberite izgled koji će se koristiti pri stvaranju novih mapa.",
+      "configure": "Konfigurirajte zadanu mapu",
+      "editorTitle": "Izgled zadane mape",
+      "presets": {
+        "title": "Knjižnica stilova",
+        "description": "Spremite stilove i ponovno ih upotrijebite prilikom postavljanja zadane mape."
+      }
+    },
     "general": {
       "title": "generalno",
       "subtitle": "postavke",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sinkronizirano",
         "description": "Dostupno u Google Chrome profila povezanih s istim računom.",
+        "edgeDescription": "Dostupno u Microsoft Edge profila povezanih s istim računom.",
+        "unavailableDescription": "Sinkronizacija nije dostupna u ovom pregledniku.",
         "tooltip": "Informacije o sinkronizaciji"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sinkronizira New DeskTab putem vašeg Google računa. New DeskTab ne pokreće vlastiti poslužitelj za sinkronizaciju.",
+        "edge": "Microsoft Edge sinkronizira New DeskTab putem vašeg Microsoft računa. New DeskTab ne pokreće vlastiti poslužitelj za sinkronizaciju. Prijavite se i omogućite sinkronizaciju proširenja u svom Microsoft Edge profilu.",
         "brave": "Nije dostupno u Braveu: može pohraniti New DeskTab podataka u chrome.storage.sync, ali ih trenutno ne prenosi između uređaja.",
-        "unsupported": "Sinkronizirana pohrana za sada je dostupna samo u Google Chrome. Ostali preglednici ostaju onemogućeni dok se ne potvrdi podrška za više uređaja."
+        "unsupported": "Sinkronizacija nije dostupna u ovom pregledniku."
       },
       "existingNotice": "Prihvaćanje prebacivanja na Sinkronizirano učitava sve sinkronizirane podatke koji već postoje.",
       "deleteData": "Izbriši sinkronizirane podatke",

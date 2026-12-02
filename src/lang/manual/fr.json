@@ -329,7 +329,7 @@
         "Ouvrez les sous-dossiers et utilisez Retour ou le fil d'Ariane pour revenir. En mode édition de liste, sélectionnez une ligne et utilisez Monter ou Descendre ; Alt + ↑ / ↓ déplace également la ligne ciblée.",
         "Les contrôles de modification, de suppression et de déplacement apparaissent à droite de chaque ligne de la liste. Cliquez sur le nom du dossier pour le renommer ou sur son contrôle d'apparence pour modifier son style."
       ],
-      "note": "Les dossiers n’ont pas de limite fixe de nombre d’éléments. L’ordre des signets et des sous-dossiers est enregistré ensemble. Le déplacement, la duplication, la suppression ou la restauration d'un dossier inclut sa sous-arborescence complète ; examiner les confirmations de suppression.",
+      "note": "Les dossiers n’ont pas de limite fixe de nombre d’éléments. L’ordre des signets et des sous-dossiers est enregistré ensemble. Le déplacement, la duplication, la suppression ou la restauration d'un dossier inclut sa sous-arborescence complète ; examiner les confirmations de suppression. Dossier par défaut: Paramètres → Signets → Configurer le dossier par défaut.",
       "tip": "Les dossiers volumineux contiennent des recherches et des pages d'éléments 54. En mode édition de liste, sélectionnez une ligne et utilisez Monter ou Descendre, ou appuyez sur Alt + ↑ / ↓ sur la ligne sélectionnée."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Comment réutiliser un style que j’aime ?",
       "searchTerms": "enregistrer le style ; réutiliser l'apparence ; styles par défaut ; bibliothèque prédéfinie ; appliquer le style",
       "title": "Réutiliser les apparences",
-      "summary": "Enregistrez un look et appliquez-le à d’autres signets.",
+      "summary": "Enregistrez des styles pour les favoris et les dossiers et réutilisez-les.",
       "steps": [
         "Ouvrez la bibliothèque de l'éditeur pour choisir un look dans la collection disponible.",
         "Enregistrez une apparence personnalisée en tant que préréglage pour réutiliser ses couleurs, son texte et son icône sans copier le nom ou l'adresse du signet.",
-        "Dans Paramètres → Signets, configurez l'apparence par défaut des nouveaux signets. La barre de sélection peut l'appliquer aux éléments compatibles."
+        "Dans Paramètres → Signets, utilisez « Configurer le favori par défaut » ou « Configurer le dossier par défaut » pour choisir l'apparence des nouveaux éléments. Chacun possède sa propre bibliothèque de styles."
       ],
-      "note": "Un préréglage change d'apparence, mais pas d'identité, de destination ou de position du signet.",
+      "note": "Les styles prédéfinis modifient uniquement l'apparence. Les noms, adresses, contenus des dossiers et positions dans la grille sont conservés.",
       "tip": "Enregistrez un look que vous aimez dans la bibliothèque d'apparences. Réutilisez-le sur d'autres cartes sans changer leurs noms ou adresses."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Comment utiliser le même espace sur un autre ordinateur ?",
-      "searchTerms": "un autre ordinateur ; synchroniser les appareils ; synchronisation; nuage; synchronisation locale ; arrêter la synchronisation ; désactiver la synchronisation ; mode local",
+      "searchTerms": "un autre ordinateur ; synchroniser les appareils ; synchronisation; nuage; synchronisation locale ; arrêter la synchronisation ; désactiver la synchronisation ; mode local; Google Chrome; Microsoft Edge",
       "title": "Synchronisez sur tous les appareils",
       "summary": "Partagez votre espace grâce à la synchronisation du navigateur.",
       "steps": [
-        "Connectez-vous et activez la synchronisation des extensions dans votre profil Google Chrome.",
+        "Connectez-vous et activez la synchronisation des extensions dans votre profil Google Chrome / Microsoft Edge.",
         "Dans Paramètres → Synchronisation, choisissez Synchronisé et acceptez la confirmation. Le changement prend effet immédiatement : les signets et paramètres synchronisés existants sont chargés, ou vos données locales enregistrées sont synchronisées s'il n'en existe pas.",
-        "Utilisez le même profil Google Chrome et la même extension ID sur l'autre appareil. Vérifiez l'état de synchronisation et l'espace disponible dans le panneau. Conservez une sauvegarde complète distincte avant de désinstaller."
+        "Utilisez le même profil Google Chrome / Microsoft Edge et la même extension ID sur l'autre appareil. Vérifiez l'état de synchronisation et l'espace disponible dans le panneau. Conservez une sauvegarde complète distincte avant de désinstaller. Chrome et Edge se synchronisent séparément ; utilisez le même navigateur et le même compte sur tous vos appareils."
       ],
       "note": "Les fichiers locaux, la corbeille et les astuces quotidiennes appartiennent à chaque appareil. La synchronisation a des limites de stockage ; utilisez des URL alternatives pour les images et vidéos locales. Choisir Locale demande également une confirmation et prend effet immédiatement, en conservant les données synchronisées stockées.",
       "tip": "La synchronisation partage votre espace sur plusieurs appareils, mais les fichiers locaux nécessitent une URL alternative. Voir Paramètres → Synchronisation."

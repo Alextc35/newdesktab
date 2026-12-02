@@ -329,7 +329,7 @@
         "Nyissa meg az almappákat, és használja a Vissza vagy a navigációs útvonalat a visszatéréshez. Listaszerkesztés módban válasszon ki egy sort, és használja a Lépj felfelé vagy Mozgás lefelé; Alt + ↑ / ↓ szintén áthelyezi a fókuszált sort.",
         "A szerkesztési, törlési és kihelyezési vezérlők az egyes listasorok jobb oldalán jelennek meg. Kattintson a mappa nevére az átnevezéshez, vagy a megjelenés vezérlőelemére a stílus megváltoztatásához."
       ],
-      "note": "A mappáknak nincs rögzített tételszám-korlátja. A könyvjelzők és az almappák sorrendje együtt kerül mentésre. Egy mappa áthelyezése, sokszorosítása, törlése vagy visszaállítása magában foglalja a teljes részfát; tekintse át a törlési visszaigazolásokat.",
+      "note": "A mappáknak nincs rögzített tételszám-korlátja. A könyvjelzők és az almappák sorrendje együtt kerül mentésre. Egy mappa áthelyezése, sokszorosítása, törlése vagy visszaállítása magában foglalja a teljes részfát; tekintse át a törlési visszaigazolásokat. Alapértelmezett mappa: Beállítások elemre → Könyvjelzők → Az alapértelmezett mappa beállítása.",
       "tip": "A nagy mappákban keresés és 54 elem található. Listaszerkesztés módban válasszon ki egy sort, és használja a Lépj felfelé vagy Mozgás lefelé, vagy nyomja meg a Alt + ↑ / ↓ gombot a fókuszált sorban."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Hogyan használhatom fel újra az általam kedvelt stílust?",
       "searchTerms": "stílus mentése; újrahasználat megjelenése; alapértelmezett stílusok; előre beállított könyvtár; stílust alkalmazni",
       "title": "Használja újra a megjelenéseket",
-      "summary": "Mentse el a megjelenést, és alkalmazza más könyvjelzőkre.",
+      "summary": "Mentse el a könyvjelzők és mappák stílusait, és használja őket újra.",
       "steps": [
         "Nyissa meg a szerkesztő könyvtárát, és válasszon kinézetet a rendelkezésre álló gyűjteményből.",
         "Mentse el az egyéni megjelenést előre beállított értékként, hogy újra felhasználhassa annak színeit, szövegét és ikonját a könyvjelző nevének vagy címének másolása nélkül.",
-        "A Beállítások → Könyvjelzők menüpontban állítsa be az új könyvjelzők alapértelmezett megjelenését. A kiválasztó sáv kompatibilis elemekre alkalmazhatja."
+        "A Beállítások elemre → Könyvjelzők alatt a „Az alapértelmezett könyvjelző beállítása” vagy „Az alapértelmezett mappa beállítása” használatával válassza ki az új elemek megjelenését. Mindkettőnek külön stíluskönyvtára van."
       ],
-      "note": "Az előre beállított beállítások megváltoztatják a megjelenést, nem pedig a könyvjelző identitását, célját vagy pozícióját.",
+      "note": "A stílusok csak a megjelenést módosítják. A nevek, címek, mappatartalmak és a rácson elfoglalt helyek változatlanok maradnak.",
       "tip": "Mentse el a kívánt megjelenést a megjelenési könyvtárban. Használja újra más kártyákon anélkül, hogy megváltoztatná a nevüket vagy címüket."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Hogyan használhatom ugyanazt a helyet egy másik számítógépen?",
-      "searchTerms": "egy másik számítógép; eszközök szinkronizálása; szinkronizálás; felhő; helyi szinkronizálás; szinkronizálás leállítása; szinkronizálás letiltása; helyi mód",
+      "searchTerms": "egy másik számítógép; eszközök szinkronizálása; szinkronizálás; felhő; helyi szinkronizálás; szinkronizálás leállítása; szinkronizálás letiltása; helyi mód; Google Chrome; Microsoft Edge",
       "title": "Szinkronizálás az eszközök között",
       "summary": "Ossza meg terét a böngésző szinkronizálásával.",
       "steps": [
-        "Jelentkezzen be, és engedélyezze a bővítmények szinkronizálását Google Chrome profiljában.",
+        "Jelentkezzen be, és engedélyezze a bővítmények szinkronizálását Google Chrome / Microsoft Edge profiljában.",
         "A Beállítások → Szinkronizálás menüpontban válassza a Szinkronizált lehetőséget, és fogadja el a megerősítést. A váltás azonnal életbe lép: a meglévő szinkronizált könyvjelzők és beállítások betöltődnek, vagy a mentett helyi adatok szinkronizálódnak, ha nincsenek.",
-        "Használja ugyanazt a Google Chrome profilt és ID bővítményt a másik eszközön. Ellenőrizze a szinkronizálás állapotát és a rendelkezésre álló helyet a panelen. Az eltávolítás előtt készítsen külön teljes biztonsági másolatot."
+        "Használja ugyanazt a Google Chrome / Microsoft Edge profilt és ID bővítményt a másik eszközön. Ellenőrizze a szinkronizálás állapotát és a rendelkezésre álló helyet a panelen. Az eltávolítás előtt készítsen külön teljes biztonsági másolatot. A Chrome és az Edge külön szinkronizál; minden eszközön ugyanazt a böngészőt és fiókot használja."
       ],
       "note": "A helyi fájlok, a lomtár és a napi tippek minden eszközhöz tartoznak. A szinkronizálásnak vannak tárolási korlátai; alternatív URL-eket használjon a helyi képekhez és videókhoz. A Helyi lehetőség választása szintén megerősítést kér, és azonnal hatályba lép, tárolva a szinkronizált adatokat.",
       "tip": "A szinkronizálás megosztja a helyet az eszközök között, de a helyi fájloknak alternatív URL-címre van szükségük. Lásd: Beállítások → Szinkronizálás."

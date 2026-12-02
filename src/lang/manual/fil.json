@@ -329,7 +329,7 @@
         "Buksan ang mga subfolder at gamitin ang Bumalik o ang breadcrumb upang bumalik. Sa list edit mode, pumili ng row at gamitin ang Umakyat o Ilipat pababa; Alt + ↑ / ↓ din ang gumagalaw sa nakatutok na row.",
         "Ang mga kontrol sa pag-edit, tanggalin at paglipat-alis ay lilitaw sa kanan ng bawat hilera ng listahan. I-click ang pangalan ng folder upang palitan ang pangalan nito o ang kontrol sa hitsura nito upang baguhin ang istilo nito."
       ],
-      "note": "Ang mga folder ay walang nakapirming limitasyon sa bilang ng item. Ang pagkakasunud-sunod ng bookmark at subfolder ay nai-save nang magkasama. Kasama sa paglipat, pagdo-duplicate, pagtanggal o pagpapanumbalik ng isang folder ang kumpletong subtree nito; suriin ang mga kumpirmasyon sa pagtanggal.",
+      "note": "Ang mga folder ay walang nakapirming limitasyon sa bilang ng item. Ang pagkakasunud-sunod ng bookmark at subfolder ay nai-save nang magkasama. Kasama sa paglipat, pagdo-duplicate, pagtanggal o pagpapanumbalik ng isang folder ang kumpletong subtree nito; suriin ang mga kumpirmasyon sa pagtanggal. Default na folder: Mga setting → Mga bookmark → I-configure ang default na folder.",
       "tip": "Ang malalaking folder ay may paghahanap at mga pahina ng 54 item. Sa list edit mode, pumili ng row at gamitin ang Umakyat o Ilipat pababa, o pindutin ang Alt + ↑ / ↓ sa nakatutok na row."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Paano ko muling gagamitin ang istilong gusto ko?",
       "searchTerms": "i-save ang estilo; muling paggamit ng hitsura; mga default na istilo; preset na library; ilapat ang istilo",
       "title": "Muling gamitin ang mga pagpapakita",
-      "summary": "I-save ang isang hitsura at ilapat ito sa iba pang mga bookmark.",
+      "summary": "Mag-save ng mga istilo para sa mga bookmark at folder at gamitin muli ang mga ito.",
       "steps": [
         "Buksan ang Library ng editor para pumili ng hitsura mula sa available na koleksyon.",
         "Mag-save ng custom na hitsura bilang preset upang muling gamitin ang mga kulay, text at icon nito nang hindi kinokopya ang pangalan o address ng bookmark.",
-        "Sa Mga Setting → Mga Bookmark i-configure ang default na hitsura para sa mga bagong bookmark. Maaaring ilapat ito ng selection bar sa mga katugmang item."
+        "Sa Mga setting → Mga bookmark, gamitin ang “I-configure ang default na bookmark” o “I-configure ang default na folder” upang piliin ang hitsura ng mga bagong item. May hiwalay na style library ang bawat isa."
       ],
-      "note": "Ang isang preset ay nagbabago ng hitsura, hindi ang pagkakakilanlan, destinasyon o posisyon ng bookmark.",
+      "note": "Hitsura lang ang binabago ng mga preset. Nananatili ang mga pangalan, address, nilalaman ng folder at posisyon sa grid.",
       "tip": "Mag-save ng hitsura na gusto mo sa library ng hitsura. Muling gamitin ito sa iba pang mga card nang hindi binabago ang kanilang mga pangalan o address."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Paano ko gagamitin ang parehong espasyo sa ibang computer?",
-      "searchTerms": "isa pang computer; i-synchronize ang mga device; pag-synchronize; ulap; lokal na pag-sync; itigil ang pag-synchronize; huwag paganahin ang pag-sync; lokal na mode",
+      "searchTerms": "isa pang computer; i-synchronize ang mga device; pag-synchronize; ulap; lokal na pag-sync; itigil ang pag-synchronize; huwag paganahin ang pag-sync; lokal na mode; Google Chrome; Microsoft Edge",
       "title": "Mag-synchronize sa mga device",
       "summary": "Ibahagi ang iyong espasyo gamit ang pag-synchronize ng browser.",
       "steps": [
-        "Mag-sign in at paganahin ang pag-synchronize ng extension sa iyong Google Chrome profile.",
+        "Mag-sign in at paganahin ang pag-synchronize ng extension sa iyong Google Chrome / Microsoft Edge profile.",
         "Sa Mga Setting → Pag-synchronize piliin ang Naka-sync at tanggapin ang kumpirmasyon. Agad na magkakabisa ang switch: ang mga kasalukuyang naka-synchronize na bookmark at setting ay nilo-load, o ang iyong naka-save na lokal na data ay naka-synchronize kung wala.",
-        "Gamitin ang parehong Google Chrome profile at extension ID sa kabilang device. Suriin ang katayuan ng pag-synchronize at available na espasyo sa panel. Panatilihin ang isang hiwalay na buong backup bago i-uninstall."
+        "Gamitin ang parehong Google Chrome / Microsoft Edge profile at extension ID sa kabilang device. Suriin ang katayuan ng pag-synchronize at available na espasyo sa panel. Panatilihin ang isang hiwalay na buong backup bago i-uninstall. Magkahiwalay ang pag-sync ng Chrome at Edge; gamitin ang parehong browser at account sa lahat ng device."
       ],
       "note": "Ang mga lokal na file, ang recycle bin at mga pang-araw-araw na tip ay nabibilang sa bawat device. Ang pag-synchronize ay may mga limitasyon sa imbakan; gumamit ng mga alternatibong URL para sa mga lokal na larawan at video. Ang pagpili sa Lokal ay humihingi din ng kumpirmasyon at magkakabisa kaagad, na pinapanatili ang naka-synchronize na data.",
       "tip": "Ibinabahagi ng pag-synchronize ang iyong espasyo sa mga device, ngunit kailangan ng mga lokal na file ng alternatibong URL. Tingnan ang Mga Setting → Pag-synchronize."

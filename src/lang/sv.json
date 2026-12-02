@@ -13,7 +13,7 @@
     "success": "{{count}} bokmärken och {{folders}} mappar importerade.",
     "empty": "Inga bokmärken hittades att importera.",
     "error": "Det gick inte att importera dina bokmärken. Försök igen eller välj en annan fil.",
-    "quotaError": "Dessa bokmärken överskrider Chrome Sync lagringsutrymme. Växla till läget Lokalt i Inställningar → Synkronisera och försök sedan igen.",
+    "quotaError": "Dessa bokmärken överskrider Chrome / Edge Sync lagringsutrymme. Växla till läget Lokalt i Inställningar → Synkronisera och försök sedan igen.",
     "unavailable": "Det går inte att importera direkt från Chrome. Du kan importera en HTML-bokmärkesfil istället.",
     "chromeButton": "Importera från Google Chrome",
     "htmlButton": "Importera HTML-fil",
@@ -39,6 +39,11 @@
     "mainFull": "Main har inget ledigt utrymme för dessa bokmärken. Frigör en rutnätscell och försök igen."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Standardmapp · Microsoft Edge",
+      "folders": "Välj det utseende som används när du skapar nya mappar. Spara stilar och återanvänd dem när du ställer in standardmappen.",
+      "sync": "Microsoft Edge synkroniserar New DeskTab via ditt Microsoft-konto. New DeskTab kör inte sin egen synkroniseringsserver. Logga in och aktivera tilläggssynkronisering i din Microsoft Edge profil."
+    },
     "v1_1_2": {
       "title": "Synkronisera utan att byta läge",
       "sync": "Ändringar som tagits emot via Chrome Sync uppdaterar nu öppna New DeskTab-flikar utan att byta till lokalt och tillbaka till Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Få det att kännas som du.",
-        "body": "I Inställningar → [[wallpapers|Tema]], välj en färg, bild eller videobakgrund och rotera dina favoritbakgrunder. I Inställningar → [[sync|Synkronisering]] synkroniserar du ditt utrymme mellan enheter med kontot som är inloggat på din Chrome-profil.",
+        "body": "I Inställningar → [[wallpapers|Tema]], välj en färg, bild eller videobakgrund och rotera dina favoritbakgrunder. I Inställningar → [[sync|Synkronisering]] synkroniserar du ditt utrymme mellan enheter med kontot som är inloggat på din Google Chrome / Microsoft Edge-profil.",
         "hint": "Lägg till en [[clock|klocka]] från + → Widgets. Du kan också anpassa dina mappars [[appearance|utseende]]."
       },
       "ready": {
         "title": "Du vet det väsentliga.",
         "body": "Tryck på [[search|/]] för att hitta ett bokmärke. Använd pilarna [[history|ångra och gör om]] för att återställa ändringar; raderade bokmärken går till [[trash|papperskorgen]].",
-        "hint": "Ändringar sparas automatiskt. I Inställningar, exportera en [[backup|backup]] eller aktivera valfri Google Chrome [[sync|synkronisering]]."
+        "hint": "Ändringar sparas automatiskt. I Inställningar, exportera en [[backup|backup]] eller aktivera valfri Google Chrome / Microsoft Edge [[sync|synkronisering]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Objekt har flyttats till den valda arbetsytan"
     },
     "settings": {
+      "folderDefaultSaved": "Standardmappens utseende har sparats.",
+      "folderDefaultError": "Det gick inte att spara standardmappens utseende.",
       "saved": "Inställningar sparade",
       "bookmarkDefaultSaved": "Standardbokmärkets utseende har sparats",
       "bookmarkDefaultError": "Det gick inte att spara standardbokmärkets utseende",
@@ -479,6 +486,9 @@
       "cancel": "Släng byten av papperskorgen?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Vill du ignorera ändringar av standardmappens utseende?"
+      },
       "cancel": "Vill du ignorera inställningarna?",
       "reset": "Återställa alla inställningar? Bokmärken kommer inte att raderas.",
       "deleteAllData": "Vill du ta bort all lokal NewDeskTab data från den här enheten? Bokmärken, mappar, widgets, inställningar, papperskorgen, lokala bilder och lokala videor kommer att raderas permanent. Molndata kommer inte att ändras. Om Synkronisera är aktiv kommer den här enheten att byta till lokal först. Denna åtgärd kan inte ångras.",
@@ -777,6 +787,16 @@
       "help": "Hjälp",
       "information": "Information"
     },
+    "folder": {
+      "title": "Standardmapp",
+      "description": "Välj det utseende som används när du skapar nya mappar.",
+      "configure": "Konfigurera standardmapp",
+      "editorTitle": "Standardmappens utseende",
+      "presets": {
+        "title": "Stilbibliotek",
+        "description": "Spara stilar och återanvänd dem när du ställer in standardmappen."
+      }
+    },
     "general": {
       "title": "Allmänt",
       "subtitle": "Inställningar",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synkroniserad",
         "description": "Tillgängligt i Google Chrome profiler kopplade till samma konto.",
+        "edgeDescription": "Tillgängligt i Microsoft Edge profiler kopplade till samma konto.",
+        "unavailableDescription": "Synkronisering är inte tillgänglig i den här webbläsaren.",
         "tooltip": "Synkroniseringsinformation"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synkroniserar New DeskTab via ditt Google-konto. New DeskTab kör inte sin egen synkroniseringsserver.",
+        "edge": "Microsoft Edge synkroniserar New DeskTab via ditt Microsoft-konto. New DeskTab kör inte sin egen synkroniseringsserver. Logga in och aktivera tilläggssynkronisering i din Microsoft Edge profil.",
         "brave": "Ej tillgänglig i Brave: den kan lagra New DeskTab data i chrome.storage.sync, men sprider för närvarande inte den mellan enheter.",
-        "unsupported": "Synkroniserad lagring är endast tillgänglig i Google Chrome för närvarande. Andra webbläsare förblir inaktiverade tills stöd över flera enheter har verifierats."
+        "unsupported": "Synkronisering är inte tillgänglig i den här webbläsaren."
       },
       "existingNotice": "Om du accepterar övergången till Synkroniserad laddas all synkroniserad data som redan finns.",
       "deleteData": "Ta bort synkroniserad data",

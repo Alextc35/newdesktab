@@ -89,17 +89,21 @@ export function initTabs({
     }, eventOptions);
     btn.addEventListener('keydown', event => {
       if (btn.getAttribute('role') !== 'tab') return;
-      const index = [...buttons].indexOf(btn);
+      const available = [...rootEl.querySelectorAll(tabButtonSelector)]
+        .filter(button => !button.hidden && !button.disabled
+          && !button.classList.contains(hiddenClass));
+      const index = available.indexOf(btn);
+      if (index < 0) return;
       let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
-      if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
+      if (event.key === 'ArrowRight') next = (index + 1) % available.length;
+      if (event.key === 'ArrowLeft') next = (index + available.length - 1) % available.length;
       if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = buttons.length - 1;
+      if (event.key === 'End') next = available.length - 1;
       if (next === undefined) return;
       event.preventDefault();
       event.stopPropagation();
-      activate(buttons[next].dataset.tab);
-      buttons[next].focus();
+      activate(available[next].dataset.tab);
+      available[next].focus();
     }, eventOptions);
   });
 

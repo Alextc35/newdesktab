@@ -264,7 +264,7 @@
       "question": "How do I group bookmarks into folders?", "searchTerms": "create folder; group bookmarks; organize favorites; remove from folder; rename folder; subfolders; large folders; pages; move up; move down; reorder rows",
       "title": "Organize with folders", "summary": "Gather bookmarks and subfolders in one place.",
       "steps": ["Choose + → Folder and give it a name. In edit mode, drag bookmarks onto it. Small collections use a 3 × 6 grid; large or nested collections use searchable lists with pages of 54 items.", "Open subfolders and use Back or the breadcrumb to return. In list edit mode, select a row and use Move up or Move down; Alt + ↑ / ↓ also moves the focused row.", "Edit, delete and move-out controls appear at the right of each list row. Click the folder name to rename it or its appearance control to change its style."],
-      "note": "Folders have no fixed item-count limit. Bookmark and subfolder order is saved together. Moving, duplicating, deleting or restoring a folder includes its complete subtree; review deletion confirmations.",
+      "note": "Folders have no fixed item-count limit. Bookmark and subfolder order is saved together. Moving, duplicating, deleting or restoring a folder includes its complete subtree; review deletion confirmations. Default folder: Settings → Bookmarks → Configure default folder.",
       "tip": "Large folders have search and pages of 54 items. In list edit mode, select a row and use Move up or Move down, or press Alt + ↑ / ↓ on the focused row."
     },
     "workspaces": {
@@ -297,9 +297,9 @@
     },
     "presets": {
       "question": "How do I reuse a style I like?", "searchTerms": "save style; reuse appearance; default styles; preset library; apply style",
-      "title": "Reuse appearances", "summary": "Save a look and apply it to other bookmarks.",
-      "steps": ["Open the editor's Library to choose a look from the available collection.", "Save a custom appearance as a preset to reuse its colors, text and icon without copying the bookmark's name or address.", "In Settings → Bookmarks configure the default appearance for new bookmarks. The selection bar can apply it to compatible items."],
-      "note": "A preset changes appearance, not the bookmark's identity, destination or position.",
+      "title": "Reuse appearances", "summary": "Save bookmark and folder styles and reuse them.",
+      "steps": ["Open the editor's Library to choose a look from the available collection.", "Save a custom appearance as a preset to reuse its colors, text and icon without copying the bookmark's name or address.", "In Settings → Bookmarks, use “Configure default bookmark” or “Configure default folder” to choose how new items look. Each has its own style library."],
+      "note": "Presets only change appearance. Names, addresses, folder contents and grid positions stay unchanged.",
       "tip": "Save a look you like in the appearance library. Reuse it on other cards without changing their names or addresses."
     },
     "wallpapers": {
@@ -338,9 +338,9 @@
       "tip": "Import Chrome bookmarks or an HTML file from Settings → Bookmarks and choose the items first. Use a full backup from Settings → General before uninstalling or replacing your workspace."
     },
     "sync": {
-      "question": "How do I use the same space on another computer?", "searchTerms": "another computer; synchronize devices; synchronization; cloud; local sync; stop synchronization; disable sync; local mode",
+      "question": "How do I use the same space on another computer?", "searchTerms": "another computer; synchronize devices; synchronization; cloud; local sync; stop synchronization; disable sync; local mode; Google Chrome; Microsoft Edge",
       "title": "Synchronize across devices", "summary": "Share your space using browser synchronization.",
-      "steps": ["Sign in and enable extension synchronization in your Google Chrome profile.", "In Settings → Synchronization choose Synced and accept the confirmation. The switch takes effect immediately: existing synchronized bookmarks and settings are loaded, or your saved local data is synchronized if none exists.", "Use the same Google Chrome profile and extension ID on the other device. Check synchronization status and available space in the panel. Keep a separate full backup before uninstalling."],
+      "steps": ["Sign in and enable extension synchronization in your Google Chrome / Microsoft Edge profile.", "In Settings → Synchronization choose Synced and accept the confirmation. The switch takes effect immediately: existing synchronized bookmarks and settings are loaded, or your saved local data is synchronized if none exists.", "Use the same Google Chrome / Microsoft Edge profile and extension ID on the other device. Check synchronization status and available space in the panel. Keep a separate full backup before uninstalling. Chrome and Edge sync separately; use the same browser and account on every device."],
       "note": "Local files, the recycle bin and daily tips belong to each device. Synchronization has storage limits; use alternative URLs for local images and videos. Choosing Local also asks for confirmation and takes effect immediately, keeping the synchronized data stored.",
       "tip": "Synchronization shares your space across devices, but local files need an alternative URL. See Settings → Synchronization."
     },

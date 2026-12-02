@@ -13,7 +13,7 @@
     "success": "{{count}} dấu trang và {{folders}} thư mục đã được nhập.",
     "empty": "Không tìm thấy dấu trang nào để nhập.",
     "error": "Không thể nhập dấu trang của bạn. Hãy thử lại hoặc chọn một tệp khác.",
-    "quotaError": "Những dấu trang này vượt quá Chrome Sync dung lượng lưu trữ. Chuyển sang chế độ Địa phương trong Cài đặt → Đồng bộ hóa rồi thử lại.",
+    "quotaError": "Những dấu trang này vượt quá Chrome / Edge Sync dung lượng lưu trữ. Chuyển sang chế độ Địa phương trong Cài đặt → Đồng bộ hóa rồi thử lại.",
     "unavailable": "Nhập trực tiếp từ Chrome không khả dụng. Thay vào đó, bạn có thể nhập tệp đánh dấu HTML.",
     "chromeButton": "Nhập từ Google Chrome",
     "htmlButton": "Nhập tệp HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main không có không gian trống cho những dấu trang này. Giải phóng một ô lưới và thử lại."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Thư mục mặc định · Microsoft Edge",
+      "folders": "Chọn giao diện được sử dụng khi tạo thư mục mới. Lưu kiểu và sử dụng lại khi thiết lập thư mục mặc định.",
+      "sync": "Microsoft Edge đồng bộ hóa New DeskTab thông qua Tài khoản Microsoft của bạn. New DeskTab không chạy máy chủ đồng bộ hóa của chính nó. Đăng nhập và bật đồng bộ hóa tiện ích mở rộng trong hồ sơ Microsoft Edge của bạn."
+    },
     "v1_1_2": {
       "title": "Đồng bộ hóa mà không cần chuyển đổi chế độ",
       "sync": "Các thay đổi nhận được thông qua Chrome Sync hiện làm mới các tab New DeskTab đang mở mà không cần chuyển sang Cục bộ và quay lại Đồng bộ hóa.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Làm cho nó cảm thấy như bạn.",
-        "body": "Trong Cài đặt → [[wallpapers|chủ đề]], chọn màu, hình ảnh hoặc nền video và xoay hình nền yêu thích của bạn. Trong Cài đặt → [[sync|Đồng bộ hóa]], đồng bộ hóa không gian của bạn trên các thiết bị bằng tài khoản đã đăng nhập vào hồ sơ Chrome của bạn.",
+        "body": "Trong Cài đặt → [[wallpapers|chủ đề]], chọn màu, hình ảnh hoặc nền video và xoay hình nền yêu thích của bạn. Trong Cài đặt → [[sync|Đồng bộ hóa]], đồng bộ hóa không gian của bạn trên các thiết bị bằng tài khoản đã đăng nhập vào hồ sơ Google Chrome / Microsoft Edge của bạn.",
         "hint": "Thêm [[clock|đồng hồ]] từ + → Tiện ích. Bạn cũng có thể tùy chỉnh [[appearance|sự xuất hiện]] của thư mục của mình."
       },
       "ready": {
         "title": "Bạn biết những điều cần thiết.",
         "body": "Nhấn [[search|/]] để tìm dấu trang. Sử dụng mũi tên [[history|hoàn tác và làm lại]] để khôi phục các thay đổi; dấu trang đã xóa sẽ chuyển đến [[trash|thùng rác]].",
-        "hint": "Các thay đổi được lưu tự động. Trong Cài đặt, xuất [[backup|sao lưu]] hoặc bật Google Chrome [[sync|đồng bộ hóa]] tùy chọn."
+        "hint": "Các thay đổi được lưu tự động. Trong Cài đặt, xuất [[backup|sao lưu]] hoặc bật Google Chrome / Microsoft Edge [[sync|đồng bộ hóa]] tùy chọn."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Các mục đã được chuyển đến không gian làm việc đã chọn"
     },
     "settings": {
+      "folderDefaultSaved": "Đã lưu giao diện thư mục mặc định.",
+      "folderDefaultError": "Không thể lưu giao diện thư mục mặc định.",
       "saved": "Đã lưu cài đặt",
       "bookmarkDefaultSaved": "Đã lưu giao diện dấu trang mặc định",
       "bookmarkDefaultError": "Không thể lưu giao diện dấu trang mặc định",
@@ -479,6 +486,9 @@
       "cancel": "Hủy các thay đổi trong thùng rác?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Hủy các thay đổi về giao diện thư mục mặc định?"
+      },
       "cancel": "Hủy các thay đổi cài đặt?",
       "reset": "Đặt lại tất cả cài đặt? Dấu trang sẽ không bị xóa.",
       "deleteAllData": "Xóa tất cả dữ liệu NewDeskTab cục bộ khỏi thiết bị này? Dấu trang, thư mục, tiện ích, cài đặt, mục thùng rác, hình ảnh cục bộ và video cục bộ sẽ bị xóa vĩnh viễn. Dữ liệu đám mây sẽ không bị thay đổi. Nếu Đồng bộ hóa đang hoạt động, thiết bị này sẽ chuyển sang Cục bộ trước tiên. Không thể hoàn tác hành động này.",
@@ -777,6 +787,16 @@
       "help": "Trợ giúp",
       "information": "Thông tin"
     },
+    "folder": {
+      "title": "Thư mục mặc định",
+      "description": "Chọn giao diện được sử dụng khi tạo thư mục mới.",
+      "configure": "Định cấu hình thư mục mặc định",
+      "editorTitle": "Giao diện thư mục mặc định",
+      "presets": {
+        "title": "Thư viện kiểu",
+        "description": "Lưu kiểu và sử dụng lại khi thiết lập thư mục mặc định."
+      }
+    },
     "general": {
       "title": "chung",
       "subtitle": "Cài đặt",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Đã đồng bộ hóa",
         "description": "Có sẵn trong Google Chrome hồ sơ được kết nối với cùng một tài khoản.",
+        "edgeDescription": "Có sẵn trong Microsoft Edge hồ sơ được kết nối với cùng một tài khoản.",
+        "unavailableDescription": "Trình duyệt này không hỗ trợ đồng bộ hóa.",
         "tooltip": "Thông tin đồng bộ hóa"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome đồng bộ hóa New DeskTab thông qua Tài khoản Google của bạn. New DeskTab không chạy máy chủ đồng bộ hóa của chính nó.",
+        "edge": "Microsoft Edge đồng bộ hóa New DeskTab thông qua Tài khoản Microsoft của bạn. New DeskTab không chạy máy chủ đồng bộ hóa của chính nó. Đăng nhập và bật đồng bộ hóa tiện ích mở rộng trong hồ sơ Microsoft Edge của bạn.",
         "brave": "Không khả dụng trong Brave: nó có thể lưu trữ dữ liệu New DeskTab trong chrome.storage.sync nhưng hiện không truyền dữ liệu đó giữa các thiết bị.",
-        "unsupported": "Bộ nhớ đã đồng bộ hóa hiện chỉ khả dụng ở Google Chrome. Các trình duyệt khác vẫn bị vô hiệu hóa cho đến khi hỗ trợ trên nhiều thiết bị được xác minh."
+        "unsupported": "Trình duyệt này không hỗ trợ đồng bộ hóa."
       },
       "existingNotice": "Việc chấp nhận chuyển sang Đã đồng bộ hóa sẽ tải mọi dữ liệu được đồng bộ hóa đã tồn tại.",
       "deleteData": "Xóa dữ liệu đã đồng bộ hóa",

@@ -13,7 +13,7 @@
     "success": "{{count}} kirjanmerkkiä ja {{folders}} kansiota tuotu.",
     "empty": "Tuotavia kirjanmerkkejä ei löytynyt.",
     "error": "Kirjanmerkkejäsi ei voitu tuoda. Yritä uudelleen tai valitse toinen tiedosto.",
-    "quotaError": "Nämä kirjanmerkit ylittävät Chrome Sync tallennustilan. Vaihda tilaan Paikallinen paikassa Asetukset → Synkronoi ja yritä sitten uudelleen.",
+    "quotaError": "Nämä kirjanmerkit ylittävät Chrome / Edge Sync tallennustilan. Vaihda tilaan Paikallinen paikassa Asetukset → Synkronoi ja yritä sitten uudelleen.",
     "unavailable": "Tuonti suoraan Chromesta ei ole käytettävissä. Voit tuoda sen sijaan HTML-kirjanmerkkitiedoston.",
     "chromeButton": "Tuo paikasta Google Chrome",
     "htmlButton": "Tuo HTML-tiedosto",
@@ -39,6 +39,11 @@
     "mainFull": "Mainilla ei ole vapaata tilaa näille kirjanmerkeille. Vapauta yksi ruudukon solu ja yritä uudelleen."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Oletuskansio · Microsoft Edge",
+      "folders": "Valitse uusien kansioiden luomisessa käytettävä ulkoasu. Tallenna tyylejä ja käytä niitä uudelleen määrittäessäsi oletuskansiota.",
+      "sync": "Microsoft Edge synkronoi New DeskTab Microsoft-tilisi kautta. New DeskTab ei käytä omaa synkronointipalvelintaan. Kirjaudu sisään ja ota laajennussynkronointi käyttöön profiilissasi Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Synkronoi ilman tilan vaihtoa",
       "sync": "Palvelun Chrome Sync kautta vastaanotetut muutokset päivittävät nyt avoinna olevat New DeskTab välilehdet vaihtamatta paikalliseen ja takaisin synkronointiin.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Saa se tuntumaan sinulta.",
-        "body": "Valitse Asetukset → [[wallpapers|Teema]] väri-, kuva- tai videotausta ja kierrä suosikkitaustakuviasi. Kohdassa Asetukset → [[sync|Synkronointi]] synkronoi tilasi eri laitteiden välillä käyttämällä tiliä, joka on kirjautunut Chrome-profiiliisi.",
+        "body": "Valitse Asetukset → [[wallpapers|Teema]] väri-, kuva- tai videotausta ja kierrä suosikkitaustakuviasi. Kohdassa Asetukset → [[sync|Synkronointi]] synkronoi tilasi eri laitteiden välillä käyttämällä tiliä, joka on kirjautunut Google Chrome / Microsoft Edge-profiiliisi.",
         "hint": "Lisää [[clock|kello]] + → Widgeteistä. Voit myös muokata kansiosi [[appearance|ulkonäkö]]."
       },
       "ready": {
         "title": "Tiedät perusasiat.",
         "body": "Etsi kirjanmerkki painamalla [[search|/]]. Käytä [[history|kumoa ja tee uudelleen]]-nuolia muutosten palauttamiseen. poistetut kirjanmerkit menevät osoitteeseen [[trash|roskakori]].",
-        "hint": "Muutokset tallentuvat automaattisesti. Vie Asetuksissa [[backup|varmuuskopio]] tai ota valinnainen Google Chrome [[sync|synkronointi]] käyttöön."
+        "hint": "Muutokset tallentuvat automaattisesti. Vie Asetuksissa [[backup|varmuuskopio]] tai ota valinnainen Google Chrome / Microsoft Edge [[sync|synkronointi]] käyttöön."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Kohteet siirretty valittuun työtilaan"
     },
     "settings": {
+      "folderDefaultSaved": "Oletuskansion ulkoasu tallennettu.",
+      "folderDefaultError": "Oletuskansion ulkoasua ei voitu tallentaa.",
       "saved": "Asetukset tallennettu",
       "bookmarkDefaultSaved": "Kirjanmerkin oletusulkoasu tallennettu",
       "bookmarkDefaultError": "Kirjanmerkin oletusulkoasua ei voitu tallentaa",
@@ -479,6 +486,9 @@
       "cancel": "Hylätäänkö roskakoriin tehdyt muutokset?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Hylätäänkö oletuskansion ulkoasun muutokset?"
+      },
       "cancel": "Hylätäänkö asetusten muutokset?",
       "reset": "Nollataanko kaikki asetukset? Kirjanmerkkejä ei poisteta.",
       "deleteAllData": "Poistetaanko kaikki paikalliset NewDeskTab tiedot tältä laitteelta? Kirjanmerkit, kansiot, widgetit, asetukset, roskakorin kohteet, paikalliset kuvat ja paikalliset videot poistetaan pysyvästi. Pilvitietoja ei muuteta. Jos synkronointi on aktiivinen, tämä laite vaihtaa ensin paikalliseen. Tätä toimintoa ei voi kumota.",
@@ -777,6 +787,16 @@
       "help": "Apua",
       "information": "Tietoja"
     },
+    "folder": {
+      "title": "Oletuskansio",
+      "description": "Valitse uusien kansioiden luomisessa käytettävä ulkoasu.",
+      "configure": "Määritä oletuskansio",
+      "editorTitle": "Oletuskansion ulkoasu",
+      "presets": {
+        "title": "Tyylikirjasto",
+        "description": "Tallenna tyylejä ja käytä niitä uudelleen määrittäessäsi oletuskansiota."
+      }
+    },
     "general": {
       "title": "Kenraali",
       "subtitle": "Asetukset",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synkronoitu",
         "description": "Saatavilla Google Chrome profiilissa, jotka on yhdistetty samaan tiliin.",
+        "edgeDescription": "Saatavilla Microsoft Edge profiilissa, jotka on yhdistetty samaan tiliin.",
+        "unavailableDescription": "Synkronointi ei ole käytettävissä tässä selaimessa.",
         "tooltip": "Synkronointitiedot"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synkronoi New DeskTab Google-tilisi kautta. New DeskTab ei käytä omaa synkronointipalvelintaan.",
+        "edge": "Microsoft Edge synkronoi New DeskTab Microsoft-tilisi kautta. New DeskTab ei käytä omaa synkronointipalvelintaan. Kirjaudu sisään ja ota laajennussynkronointi käyttöön profiilissasi Microsoft Edge.",
         "brave": "Ei saatavilla Bravessa: se voi tallentaa New DeskTab dataa chrome.storage.synciin, mutta ei tällä hetkellä siirrä niitä laitteiden välillä.",
-        "unsupported": "Synkronoitu tallennustila on tällä hetkellä saatavilla vain paikassa Google Chrome. Muut selaimet pysyvät poissa käytöstä, kunnes laitteiden välinen tuki on vahvistettu."
+        "unsupported": "Synkronointi ei ole käytettävissä tässä selaimessa."
       },
       "existingNotice": "Synkronoituun siirtymisen hyväksyminen lataa kaikki jo olemassa olevat synkronoidut tiedot.",
       "deleteData": "Poista synkronoidut tiedot",

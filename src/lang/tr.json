@@ -13,7 +13,7 @@
     "success": "{{count}} yer imi ve {{folders}} klasör içe aktarıldı.",
     "empty": "İçe aktarılacak yer imi bulunamadı.",
     "error": "Yer işaretleriniz içe aktarılamadı. Tekrar deneyin veya başka bir dosya seçin.",
-    "quotaError": "Bu yer işaretleri Chrome Sync depolama alanını aşıyor. Ayarlar → Senkronizasyon'da Yerel moduna geçin ve tekrar deneyin.",
+    "quotaError": "Bu yer işaretleri Chrome / Edge Sync depolama alanını aşıyor. Ayarlar → Senkronizasyon'da Yerel moduna geçin ve tekrar deneyin.",
     "unavailable": "Doğrudan Chrome'dan içe aktarma mümkün değildir. Bunun yerine bir HTML yer imi dosyasını içe aktarabilirsiniz.",
     "chromeButton": "Google Chrome konumundan içe aktar",
     "htmlButton": "HTML dosyasını içe aktar",
@@ -39,6 +39,11 @@
     "mainFull": "Main'de bu yer imleri için boş alan yok. Bir ızgara hücresini serbest bırakın ve tekrar deneyin."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Varsayılan klasör · Microsoft Edge",
+      "folders": "Yeni klasörler oluşturulurken kullanılacak görünümü seçin. Stilleri kaydedin ve varsayılan klasörü ayarlarken bunları yeniden kullanın.",
+      "sync": "Microsoft Edge, New DeskTab öğesini Microsoft Hesabınız aracılığıyla senkronize eder. New DeskTab kendi senkronizasyon sunucusunu çalıştırmıyor. Microsoft Edge profilinizde oturum açın ve uzantı senkronizasyonunu etkinleştirin."
+    },
     "v1_1_2": {
       "title": "Modları değiştirmeden senkronizasyon",
       "sync": "Chrome Sync aracılığıyla alınan değişiklikler artık Yerel'e geçip Senkronizasyon'a geri dönmeden açık New DeskTab sekmelerini yeniliyor.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Kendin gibi hissetmesini sağla.",
-        "body": "Ayarlar → [[wallpapers|Tema]]'da bir renk, resim veya video arka planı seçin ve favori duvar kağıtlarınızı döndürün. Ayarlar → [[sync|Senkronizasyon]] bölümünde, Chrome profilinizde oturum açmış olduğunuz hesabı kullanarak alanınızı cihazlar arasında senkronize edin.",
+        "body": "Ayarlar → [[wallpapers|Tema]]'da bir renk, resim veya video arka planı seçin ve favori duvar kağıtlarınızı döndürün. Ayarlar → [[sync|Senkronizasyon]] bölümünde, Google Chrome / Microsoft Edge profilinizde oturum açmış olduğunuz hesabı kullanarak alanınızı cihazlar arasında senkronize edin.",
         "hint": "+ → Widget'lardan bir [[clock|saat]] ekleyin. [[appearance|görünüm]] klasörlerinizi de özelleştirebilirsiniz."
       },
       "ready": {
         "title": "Esasları biliyorsun.",
         "body": "Bir yer imini bulmak için [[search|/]] tuşuna basın. Değişiklikleri kurtarmak için [[history|geri al ve yeniden yap]] oklarını kullanın; silinen yer imleri [[trash|geri dönüşüm kutusu]] dizinine gider.",
-        "hint": "Değişiklikler otomatik olarak kaydedilir. Ayarlar'da, bir [[backup|yedekleme]] dışa aktarın veya isteğe bağlı Google Chrome [[sync|senkronizasyon]]'yu etkinleştirin."
+        "hint": "Değişiklikler otomatik olarak kaydedilir. Ayarlar'da, bir [[backup|yedekleme]] dışa aktarın veya isteğe bağlı Google Chrome / Microsoft Edge [[sync|senkronizasyon]]'yu etkinleştirin."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Öğeler seçilen çalışma alanına taşındı"
     },
     "settings": {
+      "folderDefaultSaved": "Varsayılan klasör görünümü kaydedildi.",
+      "folderDefaultError": "Varsayılan klasör görünümü kaydedilemedi.",
       "saved": "Ayarlar kaydedildi",
       "bookmarkDefaultSaved": "Varsayılan yer işareti görünümü kaydedildi",
       "bookmarkDefaultError": "Varsayılan yer işareti görünümü kaydedilemedi",
@@ -479,6 +486,9 @@
       "cancel": "Geri dönüşüm kutusu değişiklikleri silinsin mi?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Varsayılan klasör görünümündeki değişiklikler silinsin mi?"
+      },
       "cancel": "Ayar değişiklikleri silinsin mi?",
       "reset": "Tüm ayarlar sıfırlansın mı? Yer imleri silinmeyecek.",
       "deleteAllData": "Bu cihazdaki tüm yerel NewDeskTab verileri silinsin mi? Yer işaretleri, klasörler, widget'lar, ayarlar, geri dönüşüm kutusu öğeleri, yerel görseller ve yerel videolar kalıcı olarak silinecektir. Bulut verileri değişmeyecek. Senkronizasyon etkinse bu cihaz önce Yerel'e geçecektir. Bu eylem geri alınamaz.",
@@ -777,6 +787,16 @@
       "help": "Yardım",
       "information": "Bilgi"
     },
+    "folder": {
+      "title": "Varsayılan klasör",
+      "description": "Yeni klasörler oluşturulurken kullanılacak görünümü seçin.",
+      "configure": "Varsayılan klasörü yapılandır",
+      "editorTitle": "Varsayılan klasör görünümü",
+      "presets": {
+        "title": "Stil kitaplığı",
+        "description": "Stilleri kaydedin ve varsayılan klasörü ayarlarken bunları yeniden kullanın."
+      }
+    },
     "general": {
       "title": "Genel",
       "subtitle": "Ayarlar",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Senkronize edildi",
         "description": "Aynı hesaba bağlı Google Chrome profillerinde mevcuttur.",
+        "edgeDescription": "Aynı hesaba bağlı Microsoft Edge profillerinde mevcuttur.",
+        "unavailableDescription": "Bu tarayıcıda senkronizasyon kullanılamıyor.",
         "tooltip": "Senkronizasyon bilgileri"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome, New DeskTab öğesini Google Hesabınız aracılığıyla senkronize eder. New DeskTab kendi senkronizasyon sunucusunu çalıştırmıyor.",
+        "edge": "Microsoft Edge, New DeskTab öğesini Microsoft Hesabınız aracılığıyla senkronize eder. New DeskTab kendi senkronizasyon sunucusunu çalıştırmıyor. Microsoft Edge profilinizde oturum açın ve uzantı senkronizasyonunu etkinleştirin.",
         "brave": "Brave'de mevcut değil: New DeskTab verilerini chrome.storage.sync'de depolayabilir, ancak şu anda bunu cihazlar arasında yaymaz.",
-        "unsupported": "Senkronize depolama şimdilik yalnızca Google Chrome konumunda kullanılabilir. Cihazlar arası destek doğrulanana kadar diğer tarayıcılar devre dışı kalır."
+        "unsupported": "Bu tarayıcıda senkronizasyon kullanılamıyor."
       },
       "existingNotice": "Senkronize edilmiş durumuna geçişin kabul edilmesi, halihazırda mevcut olan tüm senkronize edilmiş verileri yükler.",
       "deleteData": "Senkronize edilen verileri silin",

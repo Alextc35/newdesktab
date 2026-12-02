@@ -13,7 +13,7 @@
     "success": "匯入了 {{count}} 個書籤和 {{folders}} 個資料夾。",
     "empty": "未找到可匯入的書籤。",
     "error": "無法匯入您的書籤。再試一次或選擇另一個文件。",
-    "quotaError": "這些書籤超出了 Chrome Sync 儲存空間。在 設定 → 同步 中切換到 本地 模式，然後重試。",
+    "quotaError": "這些書籤超出了 Chrome / Edge Sync 儲存空間。在 設定 → 同步 中切換到 本地 模式，然後重試。",
     "unavailable": "無法直接從 Chrome 導入。您可以匯入 HTML 書籤檔案。",
     "chromeButton": "從 Google Chrome 導入",
     "htmlButton": "導入 HTML 文件",
@@ -39,6 +39,11 @@
     "mainFull": "Main 没有可用空间来容纳这些书签。释放一个网格单元并重试。"
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "預設資料夾 · Microsoft Edge",
+      "folders": "選擇建立新資料夾時使用的外觀。 儲存樣式並在設定預設資料夾時重複使用。",
+      "sync": "Microsoft Edge 透過您的 Microsoft 帳戶同步 New DeskTab。 New DeskTab 不運作自己的同步伺服器。 登入並在您的 Microsoft Edge 個人資料中啟用擴充同步。"
+    },
     "v1_1_2": {
       "title": "無需切換模式即可同步",
       "sync": "透過 Chrome Sync 收到的變更現在會刷新開啟的 New DeskTab 選項卡，而無需切換到本地並返回同步。",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "讓它感覺像你。",
-        "body": "在設定 → [[wallpapers|主題]] 中，選擇顏色、影像或影片背景並旋轉您喜愛的桌布。在「設定」 → [[sync|同步]] 中，使用登入 Chrome 個人資料的帳號在裝置之間同步您的空間。",
+        "body": "在設定 → [[wallpapers|主題]] 中，選擇顏色、影像或影片背景並旋轉您喜愛的桌布。在「設定」 → [[sync|同步]] 中，使用登入 Google Chrome / Microsoft Edge 個人資料的帳號在裝置之間同步您的空間。",
         "hint": "從 + → 小工具新增 [[clock|時鐘]]。您也可以自訂資料夾的 [[appearance|外觀]] 。"
       },
       "ready": {
         "title": "你知道要點。",
         "body": "按 [[search|/]] 尋找書籤。使用 [[history|撤銷和重做]] 箭頭恢復變更；刪除的書籤前往 [[trash|回收站]]。",
-        "hint": "更改自動儲存。在「設定」中，匯出 [[backup|備份]] 或啟用可選的 Google Chrome [[sync|同步]]。"
+        "hint": "更改自動儲存。在「設定」中，匯出 [[backup|備份]] 或啟用可選的 Google Chrome / Microsoft Edge [[sync|同步]]。"
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "項目移至選定的工作區"
     },
     "settings": {
+      "folderDefaultSaved": "已儲存預設資料夾外觀。",
+      "folderDefaultError": "無法儲存預設資料夾外觀。",
       "saved": "設定已儲存",
       "bookmarkDefaultSaved": "已儲存預設書籤外觀",
       "bookmarkDefaultError": "無法儲存預設書籤外觀",
@@ -479,6 +486,9 @@
       "cancel": "放棄回收站更改？"
     },
     "settings": {
+      "folder": {
+        "cancel": "放棄對預設資料夾外觀的更改？"
+      },
       "cancel": "放棄設定更改？",
       "reset": "重置所有設定？書籤不會被刪除。",
       "deleteAllData": "從此裝置中刪除所有本機 NewDeskTab 資料嗎？書籤、資料夾、小工具、設定、回收站項目、本地圖像和本地影片將永久刪除。雲端資料不會改變。如果同步處於活動狀態，該裝置將首先切換到本機。此操作無法撤銷。",
@@ -777,6 +787,16 @@
       "help": "幫助",
       "information": "資訊"
     },
+    "folder": {
+      "title": "預設資料夾",
+      "description": "選擇建立新資料夾時使用的外觀。",
+      "configure": "設定預設資料夾",
+      "editorTitle": "預設資料夾外觀",
+      "presets": {
+        "title": "風格庫",
+        "description": "儲存樣式並在設定預設資料夾時重複使用。"
+      }
+    },
     "general": {
       "title": "一般",
       "subtitle": "設定",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "已同步",
         "description": "在連接到相同帳戶的 Google Chrome 設定檔中可用。",
+        "edgeDescription": "在連接到相同帳戶的 Microsoft Edge 設定檔中可用。",
+        "unavailableDescription": "此瀏覽器不支援同步。",
         "tooltip": "同步訊息"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome 透過您的 Google 帳戶同步 New DeskTab。 New DeskTab 不運作自己的同步伺服器。",
+        "edge": "Microsoft Edge 透過您的 Microsoft 帳戶同步 New DeskTab。 New DeskTab 不運作自己的同步伺服器。 登入並在您的 Microsoft Edge 個人資料中啟用擴充同步。",
         "brave": "在 Brave 中不可用：它可以在 chrome.storage.sync 中儲存 New DeskTab 數據，但目前不會在裝置之間傳播它。",
-        "unsupported": "同步儲存目前僅在 Google Chrome 中可用。在驗證跨裝置支援之前，其他瀏覽器將保持停用狀態。"
+        "unsupported": "此瀏覽器不支援同步。"
       },
       "existingNotice": "接受切換到「已同步」會載入任何已存在的同步資料。",
       "deleteData": "刪除同步數據",

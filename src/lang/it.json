@@ -13,7 +13,7 @@
     "success": "{{count}} segnalibri e {{folders}} cartelle importate.",
     "empty": "Nessun segnalibro trovato da importare.",
     "error": "Impossibile importare i tuoi segnalibri. Riprova o scegli un altro file.",
-    "quotaError": "Questi segnalibri superano lo spazio di archiviazione Chrome Sync. Passa alla modalità Locale in Impostazioni → Sincronizzazione, quindi riprova.",
+    "quotaError": "Questi segnalibri superano lo spazio di archiviazione Chrome / Edge Sync. Passa alla modalità Locale in Impostazioni → Sincronizzazione, quindi riprova.",
     "unavailable": "L'importazione diretta da Chrome non è disponibile. Puoi invece importare un file di segnalibri HTML.",
     "chromeButton": "Importa da Google Chrome",
     "htmlButton": "Importa file HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main non ha spazio libero per questi segnalibri. Liberare una cella della griglia e riprovare."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Cartella predefinita · Microsoft Edge",
+      "folders": "Scegli l'aspetto da usare quando crei nuove cartelle. Salva gli stili e riutilizzali quando imposti la cartella predefinita.",
+      "sync": "Microsoft Edge sincronizza New DeskTab tramite il tuo account Microsoft. New DeskTab non esegue il proprio server di sincronizzazione. Accedi e attiva la sincronizzazione delle estensioni nel tuo profilo Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sincronizzazione senza cambiare modalità",
       "sync": "Le modifiche ricevute tramite Chrome Sync ora aggiornano le schede New DeskTab aperte senza passare a Locale e tornare a Sincronizzazione.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Fallo sentire come te.",
-        "body": "In Impostazioni → [[wallpapers|Tema]], scegli un colore, un'immagine o uno sfondo video e ruota i tuoi sfondi preferiti. In Impostazioni → [[sync|Sincronizzazione]], sincronizza il tuo spazio su tutti i dispositivi utilizzando l'account collegato al tuo profilo Chrome.",
+        "body": "In Impostazioni → [[wallpapers|Tema]], scegli un colore, un'immagine o uno sfondo video e ruota i tuoi sfondi preferiti. In Impostazioni → [[sync|Sincronizzazione]], sincronizza il tuo spazio su tutti i dispositivi utilizzando l'account collegato al tuo profilo Google Chrome / Microsoft Edge.",
         "hint": "Aggiungi un [[clock|orologio]] da + → Widget. Puoi personalizzare anche [[appearance|aspetto]] delle tue cartelle."
       },
       "ready": {
         "title": "Conosci l'essenziale.",
         "body": "Premi [[search|/]] per trovare un segnalibro. Utilizza le frecce [[history|annullare e ripetere]] per recuperare le modifiche; i segnalibri eliminati vanno a [[trash|cestino]].",
-        "hint": "Le modifiche vengono salvate automaticamente. In Impostazioni, esporta un [[backup|backup]] o abilita l'opzione Google Chrome [[sync|sincronizzazione]]."
+        "hint": "Le modifiche vengono salvate automaticamente. In Impostazioni, esporta un [[backup|backup]] o abilita l'opzione Google Chrome / Microsoft Edge [[sync|sincronizzazione]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elementi spostati nell'area di lavoro selezionata"
     },
     "settings": {
+      "folderDefaultSaved": "Aspetto della cartella predefinita salvato.",
+      "folderDefaultError": "Impossibile salvare l'aspetto della cartella predefinita.",
       "saved": "Impostazioni salvate",
       "bookmarkDefaultSaved": "Aspetto predefinito dei segnalibri salvato",
       "bookmarkDefaultError": "Impossibile salvare l'aspetto predefinito dei segnalibri",
@@ -479,6 +486,9 @@
       "cancel": "Eliminare le modifiche apportate al cestino?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Vuoi scartare le modifiche all'aspetto della cartella predefinita?"
+      },
       "cancel": "Vuoi eliminare le modifiche alle impostazioni?",
       "reset": "Ripristinare tutte le impostazioni? I segnalibri non verranno eliminati.",
       "deleteAllData": "Eliminare tutti i dati NewDeskTab locali da questo dispositivo? Segnalibri, cartelle, widget, impostazioni, elementi del cestino, immagini locali e video locali verranno eliminati definitivamente. I dati del cloud non verranno modificati. Se la sincronizzazione è attiva, questo dispositivo passerà prima a Locale. Questa azione non può essere annullata.",
@@ -777,6 +787,16 @@
       "help": "Aiuto",
       "information": "Informazioni"
     },
+    "folder": {
+      "title": "Cartella predefinita",
+      "description": "Scegli l'aspetto da usare quando crei nuove cartelle.",
+      "configure": "Configura la cartella predefinita",
+      "editorTitle": "Aspetto della cartella predefinita",
+      "presets": {
+        "title": "Libreria di stili",
+        "description": "Salva gli stili e riutilizzali quando imposti la cartella predefinita."
+      }
+    },
     "general": {
       "title": "Generale",
       "subtitle": "Impostazioni",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sincronizzato",
         "description": "Disponibile nei profili Google Chrome collegati allo stesso account.",
+        "edgeDescription": "Disponibile nei profili Microsoft Edge collegati allo stesso account.",
+        "unavailableDescription": "La sincronizzazione non è disponibile in questo browser.",
         "tooltip": "Informazioni sulla sincronizzazione"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sincronizza New DeskTab tramite il tuo account Google. New DeskTab non esegue il proprio server di sincronizzazione.",
+        "edge": "Microsoft Edge sincronizza New DeskTab tramite il tuo account Microsoft. New DeskTab non esegue il proprio server di sincronizzazione. Accedi e attiva la sincronizzazione delle estensioni nel tuo profilo Microsoft Edge.",
         "brave": "Non disponibile in Brave: può memorizzare i dati New DeskTab in chrome.storage.sync, ma attualmente non li propaga tra i dispositivi.",
-        "unsupported": "Per il momento lo spazio di archiviazione sincronizzato è disponibile solo in Google Chrome. Gli altri browser rimangono disabilitati finché non viene verificato il supporto multidispositivo."
+        "unsupported": "La sincronizzazione non è disponibile in questo browser."
       },
       "existingNotice": "Accettando il passaggio a Sincronizzato vengono caricati tutti i dati sincronizzati già esistenti.",
       "deleteData": "Elimina i dati sincronizzati",

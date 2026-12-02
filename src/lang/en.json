@@ -13,7 +13,7 @@
     "success": "{{count}} bookmarks and {{folders}} folders imported.",
     "empty": "No bookmarks were found to import.",
     "error": "Could not import your bookmarks. Try again or choose another file.",
-    "quotaError": "These bookmarks exceed Chrome Sync storage. Switch to Local mode in Settings → Sync, then try again.",
+    "quotaError": "These bookmarks exceed Chrome / Edge Sync storage. Switch to Local mode in Settings → Sync, then try again.",
     "unavailable": "Importing directly from Chrome is unavailable. You can import an HTML bookmark file instead.",
     "chromeButton": "Import from Google Chrome",
     "htmlButton": "Import HTML file",
@@ -39,6 +39,11 @@
     "mainFull": "Main has no free space for these bookmarks. Free one grid cell and try again."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Default folder · Microsoft Edge",
+      "folders": "Choose the appearance used when creating new folders. Save styles and reuse them when setting up the default folder.",
+      "sync": "Microsoft Edge syncs New DeskTab through your Microsoft Account. New DeskTab does not run its own sync server. Sign in and enable extension synchronization in your Microsoft Edge profile."
+    },
     "v1_1_2": {
       "title": "Sync without switching modes",
       "sync": "Changes received through Chrome Sync now refresh open New DeskTab tabs without switching to Local and back to Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Make it feel like you.",
-        "body": "In Settings → [[wallpapers|Theme]], choose a color, image or video background and rotate your favorite wallpapers. In Settings → [[sync|Synchronization]], sync your space across devices using the account signed into your Chrome profile.",
+        "body": "In Settings → [[wallpapers|Theme]], choose a color, image or video background and rotate your favorite wallpapers. In Settings → [[sync|Synchronization]], sync your space across devices using the account signed into your Google Chrome / Microsoft Edge profile.",
         "hint": "Add a [[clock|clock]] from + → Widgets. You can customize your folders' [[appearance|appearance]] too."
       },
       "ready": {
         "title": "You know the essentials.",
         "body": "Press [[search|/]] to find a bookmark. Use the [[history|undo and redo]] arrows to recover changes; deleted bookmarks go to the [[trash|recycle bin]].",
-        "hint": "Changes save automatically. In Settings, export a [[backup|backup]] or enable optional Google Chrome [[sync|synchronization]]."
+        "hint": "Changes save automatically. In Settings, export a [[backup|backup]] or enable optional Google Chrome / Microsoft Edge [[sync|synchronization]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Items moved to the selected workspace"
     },
     "settings": {
+      "folderDefaultSaved": "Default folder appearance saved.",
+      "folderDefaultError": "Could not save the default folder appearance.",
       "saved": "Settings saved",
       "bookmarkDefaultSaved": "Default bookmark appearance saved",
       "bookmarkDefaultError": "Could not save the default bookmark appearance",
@@ -479,6 +486,9 @@
       "cancel": "Discard recycle bin changes?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Discard changes to the default folder appearance?"
+      },
       "cancel": "Discard settings changes?",
       "reset": "Reset all settings? Bookmarks will not be deleted.",
       "deleteAllData": "Delete all local NewDeskTab data from this device? Bookmarks, folders, widgets, settings, recycle-bin items, local images and local videos will be permanently deleted. Cloud data will not be changed. If Sync is active, this device will switch to Local first. This action cannot be undone.",
@@ -777,6 +787,16 @@
       "help": "Help",
       "information": "Information"
     },
+    "folder": {
+      "title": "Default folder",
+      "description": "Choose the appearance used when creating new folders.",
+      "configure": "Configure default folder",
+      "editorTitle": "Default folder appearance",
+      "presets": {
+        "title": "Style library",
+        "description": "Save styles and reuse them when setting up the default folder."
+      }
+    },
     "general": {
       "title": "General",
       "subtitle": "Settings",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synced",
         "description": "Available in Google Chrome profiles connected to the same account.",
+        "edgeDescription": "Available in Microsoft Edge profiles connected to the same account.",
+        "unavailableDescription": "Synchronization is unavailable in this browser.",
         "tooltip": "Synchronization information"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome syncs New DeskTab through your Google Account. New DeskTab does not run its own sync server.",
+        "edge": "Microsoft Edge syncs New DeskTab through your Microsoft Account. New DeskTab does not run its own sync server. Sign in and enable extension synchronization in your Microsoft Edge profile.",
         "brave": "Unavailable in Brave: it can store New DeskTab data in chrome.storage.sync, but currently does not propagate it between devices.",
-        "unsupported": "Synced storage is only available in Google Chrome for now. Other browsers remain disabled until cross-device support is verified."
+        "unsupported": "Synchronization is unavailable in this browser."
       },
       "existingNotice": "Accepting the switch to Synced loads any synchronized data that already exists.",
       "deleteData": "Delete synced data",

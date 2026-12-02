@@ -329,7 +329,7 @@
         "Fungua folda ndogo na utumie Nyuma au breadcrumb kurejesha. Katika hali ya kuhariri orodha, chagua safu mlalo na utumie Sogeza juu au Sogeza chini; Alt + ↑ / ↓ pia husogeza safu mlalo iliyolengwa.",
         "Vidhibiti, futa na kusogeza nje vinaonekana upande wa kulia wa kila safu ya orodha. Bofya jina la folda ili uipe jina jipya au udhibiti wake wa kuonekana ili kubadilisha mtindo wake."
       ],
-      "note": "Folda hazina kikomo kisichobadilika cha kuhesabu bidhaa. Alamisho na agizo la folda ndogo huhifadhiwa pamoja. Kusonga, kurudia, kufuta au kurejesha folda ni pamoja na subtree yake kamili; kagua uthibitisho wa kufutwa.",
+      "note": "Folda hazina kikomo kisichobadilika cha kuhesabu bidhaa. Alamisho na agizo la folda ndogo huhifadhiwa pamoja. Kusonga, kurudia, kufuta au kurejesha folda ni pamoja na subtree yake kamili; kagua uthibitisho wa kufutwa. Folda chaguomsingi: Mipangilio → Alamisho → Sanidi folda chaguomsingi.",
       "tip": "Folda kubwa zina utafutaji na kurasa za vipengee 54. Katika hali ya kuhariri orodha, chagua safu mlalo na utumie Sogeza juu au Sogeza chini, au ubonyeze Alt + ↑ / ↓ kwenye safu mlalo iliyolengwa."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Je, nitatumiaje tena mtindo ninaoupenda?",
       "searchTerms": "kuokoa mtindo; tumia tena kuonekana; mitindo chaguo-msingi; maktaba iliyowekwa tayari; tumia mtindo",
       "title": "Tumia tena mionekano",
-      "summary": "Hifadhi mwonekano na uitumie kwenye vialamisho vingine.",
+      "summary": "Hifadhi mitindo ya alamisho na folda na uitumie tena.",
       "steps": [
         "Fungua Maktaba ya kihariri ili kuchagua mwonekano kutoka kwa mkusanyiko unaopatikana.",
         "Hifadhi mwonekano maalum kama uwekaji mapema ili kutumia tena rangi, maandishi na ikoni yake bila kunakili jina au anwani ya alamisho.",
-        "Katika Mipangilio → Alamisho sanidi mwonekano chaguo-msingi wa alamisho mpya. Upau wa uteuzi unaweza kuitumia kwa vipengee vinavyooana."
+        "Katika Mipangilio → Alamisho, tumia «Sanidi alamisho chaguo-msingi» au «Sanidi folda chaguomsingi» kuchagua mwonekano wa vipengee vipya. Kila moja ina maktaba yake ya mitindo."
       ],
-      "note": "Uwekaji mapema hubadilisha mwonekano, si utambulisho wa alamisho, lengwa au nafasi.",
+      "note": "Mipangilio iliyowekwa tayari hubadilisha mwonekano pekee. Majina, anwani, yaliyomo kwenye folda na nafasi kwenye gridi hazibadiliki.",
       "tip": "Hifadhi mwonekano unaopenda kwenye maktaba ya mwonekano. Itumie tena kwenye kadi zingine bila kubadilisha majina au anwani zao."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Je, ninawezaje kutumia nafasi sawa kwenye kompyuta nyingine?",
-      "searchTerms": "kompyuta nyingine; kusawazisha vifaa; maingiliano; wingu; usawazishaji wa ndani; kuacha maingiliano; Zima usawazishaji; hali ya ndani",
+      "searchTerms": "kompyuta nyingine; kusawazisha vifaa; maingiliano; wingu; usawazishaji wa ndani; kuacha maingiliano; Zima usawazishaji; hali ya ndani; Google Chrome; Microsoft Edge",
       "title": "Sawazisha kwenye vifaa vyote",
       "summary": "Shiriki nafasi yako kwa kutumia ulandanishi wa kivinjari.",
       "steps": [
-        "Ingia na uwashe upatanishi wa kiendelezi katika wasifu wako wa Google Chrome.",
+        "Ingia na uwashe upatanishi wa kiendelezi katika wasifu wako wa Google Chrome / Microsoft Edge.",
         "Katika Mipangilio → Usawazishaji chagua Imesawazishwa na ukubali uthibitisho. Swichi inaanza kutumika mara moja: vialamisho na mipangilio iliyopo iliyosawazishwa imepakiwa, au data yako ya ndani iliyohifadhiwa inasawazishwa ikiwa hakuna.",
-        "Tumia wasifu sawa wa Google Chrome na kiendelezi ID kwenye kifaa kingine. Angalia hali ya maingiliano na nafasi inayopatikana kwenye paneli. Weka nakala tofauti kamili kabla ya kusanidua."
+        "Tumia wasifu sawa wa Google Chrome / Microsoft Edge na kiendelezi ID kwenye kifaa kingine. Angalia hali ya maingiliano na nafasi inayopatikana kwenye paneli. Weka nakala tofauti kamili kabla ya kusanidua. Chrome na Edge husawazisha kando; tumia kivinjari na akaunti ileile kwenye vifaa vyote."
       ],
       "note": "Faili za ndani, pipa la kuchakata na vidokezo vya kila siku ni vya kila kifaa. Usawazishaji una vikomo vya kuhifadhi; tumia URL mbadala kwa picha na video za karibu nawe. Kuchagua Karibu Nawe pia huuliza uthibitisho na huanza kutumika mara moja, kuhifadhi data iliyosawazishwa iliyohifadhiwa.",
       "tip": "Usawazishaji hushiriki nafasi yako kwenye vifaa vyote, lakini faili za ndani zinahitaji URL mbadala. Tazama Mipangilio → Usawazishaji."

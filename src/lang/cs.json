@@ -13,7 +13,7 @@
     "success": "Bylo importováno {{count}} záložek a {{folders}} složek.",
     "empty": "Nebyly nalezeny žádné záložky k importu.",
     "error": "Nepodařilo se importovat vaše záložky. Zkuste to znovu nebo vyberte jiný soubor.",
-    "quotaError": "Tyto záložky přesahují Chrome Sync úložiště. Přepněte do režimu Místní v Nastavení → Synchronizovat a zkuste to znovu.",
+    "quotaError": "Tyto záložky přesahují Chrome / Edge Sync úložiště. Přepněte do režimu Místní v Nastavení → Synchronizovat a zkuste to znovu.",
     "unavailable": "Import přímo z Chromu není k dispozici. Místo toho můžete importovat soubor záložek HTML.",
     "chromeButton": "Importovat z Google Chrome",
     "htmlButton": "Importujte soubor HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main nemá pro tyto záložky volné místo. Uvolněte jednu buňku mřížky a zkuste to znovu."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Výchozí složka · Microsoft Edge",
+      "folders": "Vyberte vzhled používaný při vytváření nových složek. Uložte styly a znovu je použijte při nastavování výchozí složky.",
+      "sync": "Microsoft Edge synchronizuje New DeskTab prostřednictvím vašeho účtu Microsoft. New DeskTab nespouští svůj vlastní synchronizační server. Přihlaste se a povolte synchronizaci rozšíření ve svém profilu Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Synchronizace bez přepínání režimů",
       "sync": "Změny přijaté prostřednictvím Chrome Sync nyní obnovují otevřené karty New DeskTab bez přepínání na místní a zpět na synchronizaci.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Ať se cítí jako vy.",
-        "body": "V Nastavení → [[wallpapers|téma]] vyberte barvu, pozadí obrázku nebo videa a otočte své oblíbené tapety. V Nastavení → [[sync|Synchronizace]] synchronizujte svůj prostor mezi zařízeními pomocí účtu přihlášeného do vašeho profilu Chrome.",
+        "body": "V Nastavení → [[wallpapers|téma]] vyberte barvu, pozadí obrázku nebo videa a otočte své oblíbené tapety. V Nastavení → [[sync|Synchronizace]] synchronizujte svůj prostor mezi zařízeními pomocí účtu přihlášeného do vašeho profilu Google Chrome / Microsoft Edge.",
         "hint": "Přidejte [[clock|hodiny]] z + → Widgety. Můžete si také přizpůsobit [[appearance|vzhled]] svých složek."
       },
       "ready": {
         "title": "Víte to podstatné.",
         "body": "Stisknutím [[search|/]] vyhledejte záložku. Pomocí šipek [[history|vrátit zpět a znovu]] obnovte změny; smazané záložky přejdou na [[trash|odpadkový koš]].",
-        "hint": "Změny se automaticky uloží. V Nastavení exportujte [[backup|zálohování]] nebo povolte volitelné Google Chrome [[sync|synchronizace]]."
+        "hint": "Změny se automaticky uloží. V Nastavení exportujte [[backup|zálohování]] nebo povolte volitelné Google Chrome / Microsoft Edge [[sync|synchronizace]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Položky přesunuty do vybraného pracovního prostoru"
     },
     "settings": {
+      "folderDefaultSaved": "Vzhled výchozí složky byl uložen.",
+      "folderDefaultError": "Vzhled výchozí složky se nepodařilo uložit.",
       "saved": "Nastavení uloženo",
       "bookmarkDefaultSaved": "Výchozí vzhled záložky byl uložen",
       "bookmarkDefaultError": "Výchozí vzhled záložky nelze uložit",
@@ -479,6 +486,9 @@
       "cancel": "Zahodit změny koše?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Zahodit změny vzhledu výchozí složky?"
+      },
       "cancel": "Zahodit změny nastavení?",
       "reset": "Obnovit všechna nastavení? Záložky nebudou smazány.",
       "deleteAllData": "Smazat všechna místní data NewDeskTab z tohoto zařízení? Záložky, složky, widgety, nastavení, položky koše, místní obrázky a místní videa budou trvale odstraněny. Cloudová data se nezmění. Pokud je synchronizace aktivní, toto zařízení se nejprve přepne na místní. Tuto akci nelze vrátit zpět.",
@@ -777,6 +787,16 @@
       "help": "Pomoc",
       "information": "Informace"
     },
+    "folder": {
+      "title": "Výchozí složka",
+      "description": "Vyberte vzhled používaný při vytváření nových složek.",
+      "configure": "Nakonfigurovat výchozí složku",
+      "editorTitle": "Vzhled výchozí složky",
+      "presets": {
+        "title": "Knihovna stylů",
+        "description": "Uložte styly a znovu je použijte při nastavování výchozí složky."
+      }
+    },
     "general": {
       "title": "Generál",
       "subtitle": "Nastavení",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Synchronizováno",
         "description": "Dostupné v profilech Google Chrome připojených ke stejnému účtu.",
+        "edgeDescription": "Dostupné v profilech Microsoft Edge připojených ke stejnému účtu.",
+        "unavailableDescription": "Synchronizace není v tomto prohlížeči dostupná.",
         "tooltip": "Informace o synchronizaci"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synchronizuje New DeskTab prostřednictvím vašeho účtu Google. New DeskTab nespouští svůj vlastní synchronizační server.",
+        "edge": "Microsoft Edge synchronizuje New DeskTab prostřednictvím vašeho účtu Microsoft. New DeskTab nespouští svůj vlastní synchronizační server. Přihlaste se a povolte synchronizaci rozšíření ve svém profilu Microsoft Edge.",
         "brave": "Nedostupné v Brave: může ukládat data New DeskTab v chrome.storage.sync, ale momentálně je nepřenáší mezi zařízeními.",
-        "unsupported": "Synchronizované úložiště je zatím k dispozici pouze v Google Chrome. Ostatní prohlížeče zůstanou vypnuté, dokud nebude ověřena podpora mezi zařízeními."
+        "unsupported": "Synchronizace není v tomto prohlížeči dostupná."
       },
       "existingNotice": "Přijetím přepnutí na synchronizované se načtou všechna synchronizovaná data, která již existují.",
       "deleteData": "Smazat synchronizovaná data",

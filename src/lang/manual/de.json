@@ -329,7 +329,7 @@
         "Öffnen Sie Unterordner und verwenden Sie Zurück oder den Breadcrumb, um zurückzukehren. Wählen Sie im Listenbearbeitungsmodus eine Zeile aus und verwenden Sie Bewegen Sie sich nach oben oder Bewegen Sie sich nach unten; Alt + ↑ / ↓ verschiebt auch die fokussierte Zeile.",
         "Rechts neben jeder Listenzeile werden Steuerelemente zum Bearbeiten, Löschen und Verschieben angezeigt. Klicken Sie auf den Ordnernamen, um ihn umzubenennen, oder auf die Darstellungssteuerung, um seinen Stil zu ändern."
       ],
-      "note": "Für Ordner gibt es keine feste Begrenzung der Elementanzahl. Die Reihenfolge der Lesezeichen und Unterordner wird zusammen gespeichert. Das Verschieben, Duplizieren, Löschen oder Wiederherstellen eines Ordners umfasst auch seinen gesamten Unterbaum; Überprüfen Sie die Löschbestätigungen.",
+      "note": "Für Ordner gibt es keine feste Begrenzung der Elementanzahl. Die Reihenfolge der Lesezeichen und Unterordner wird zusammen gespeichert. Das Verschieben, Duplizieren, Löschen oder Wiederherstellen eines Ordners umfasst auch seinen gesamten Unterbaum; Überprüfen Sie die Löschbestätigungen. Standardordner: Einstellungen → Lesezeichen → Standardordner konfigurieren.",
       "tip": "Große Ordner verfügen über Such- und Seiten mit 54 Elementen. Wählen Sie im Listenbearbeitungsmodus eine Zeile aus und verwenden Sie Bewegen Sie sich nach oben oder Bewegen Sie sich nach unten oder drücken Sie Alt + ↑ / ↓ in der fokussierten Zeile."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Wie kann ich einen Stil wiederverwenden, der mir gefällt?",
       "searchTerms": "Stil speichern; Erscheinungsbild wiederverwenden; Standardstile; voreingestellte Bibliothek; Stil anwenden",
       "title": "Erscheinungsbilder wiederverwenden",
-      "summary": "Speichern Sie einen Look und wenden Sie ihn auf andere Lesezeichen an.",
+      "summary": "Speichern Sie Stile für Lesezeichen und Ordner und verwenden Sie sie wieder.",
       "steps": [
         "Öffnen Sie die Bibliothek des Editors, um einen Look aus der verfügbaren Sammlung auszuwählen.",
         "Speichern Sie ein benutzerdefiniertes Erscheinungsbild als Voreinstellung, um dessen Farben, Text und Symbol wiederzuverwenden, ohne den Namen oder die Adresse des Lesezeichens zu kopieren.",
-        "Konfigurieren Sie unter Einstellungen → Lesezeichen das Standard-Erscheinungsbild für neue Lesezeichen. Die Auswahlleiste kann es auf kompatible Elemente anwenden."
+        "Verwenden Sie unter Einstellungen → Lesezeichen „Standard-Lesezeichen konfigurieren“ oder „Standardordner konfigurieren“, um das Aussehen neuer Elemente festzulegen. Beide haben eine eigene Stilbibliothek."
       ],
-      "note": "Eine Voreinstellung ändert das Aussehen, nicht die Identität, das Ziel oder die Position des Lesezeichens.",
+      "note": "Vorlagen ändern nur das Aussehen. Namen, Adressen, Ordnerinhalte und Positionen im Raster bleiben unverändert.",
       "tip": "Speichern Sie einen Look, der Ihnen gefällt, in der Erscheinungsbildbibliothek. Verwenden Sie es auf anderen Karten wieder, ohne deren Namen oder Adressen zu ändern."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Wie nutze ich denselben Speicherplatz auf einem anderen Computer?",
-      "searchTerms": "ein anderer Computer; Geräte synchronisieren; Synchronisation; Wolke; lokale Synchronisierung; Stoppen Sie die Synchronisierung; Synchronisierung deaktivieren; Lokaler Modus",
+      "searchTerms": "ein anderer Computer; Geräte synchronisieren; Synchronisation; Wolke; lokale Synchronisierung; Stoppen Sie die Synchronisierung; Synchronisierung deaktivieren; Lokaler Modus; Google Chrome; Microsoft Edge",
       "title": "Geräteübergreifend synchronisieren",
       "summary": "Teilen Sie Ihren Bereich mithilfe der Browsersynchronisierung.",
       "steps": [
-        "Melden Sie sich an und aktivieren Sie die Erweiterungssynchronisierung in Ihrem Google Chrome-Profil.",
+        "Melden Sie sich an und aktivieren Sie die Erweiterungssynchronisierung in Ihrem Google Chrome / Microsoft Edge-Profil.",
         "Wählen Sie unter Einstellungen → Synchronisierung die Option „Synchronisiert“ und akzeptieren Sie die Bestätigung. Der Wechsel wird sofort wirksam: Vorhandene synchronisierte Lesezeichen und Einstellungen werden geladen, oder Ihre gespeicherten lokalen Daten werden synchronisiert, falls keine vorhanden sind.",
-        "Verwenden Sie auf dem anderen Gerät dasselbe Google Chrome-Profil und die gleiche Erweiterung ID. Überprüfen Sie den Synchronisierungsstatus und den verfügbaren Platz im Panel. Erstellen Sie vor der Deinstallation ein separates Voll-Backup."
+        "Verwenden Sie auf dem anderen Gerät dasselbe Google Chrome / Microsoft Edge-Profil und die gleiche Erweiterung ID. Überprüfen Sie den Synchronisierungsstatus und den verfügbaren Platz im Panel. Erstellen Sie vor der Deinstallation ein separates Voll-Backup. Chrome und Edge synchronisieren getrennt; verwenden Sie auf allen Geräten denselben Browser und dasselbe Konto."
       ],
       "note": "Zu jedem Gerät gehören lokale Dateien, der Papierkorb und tägliche Tipps. Für die Synchronisierung gelten Speicherbeschränkungen. Verwenden Sie alternative URLs für lokale Bilder und Videos. Die Auswahl von „Lokal“ erfordert ebenfalls eine Bestätigung und wird sofort wirksam, wobei die synchronisierten Daten gespeichert bleiben.",
       "tip": "Durch die Synchronisierung wird Ihr Speicherplatz geräteübergreifend freigegeben, lokale Dateien benötigen jedoch eine alternative URL. Siehe Einstellungen → Synchronisierung."

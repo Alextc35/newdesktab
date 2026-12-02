@@ -14,7 +14,7 @@ import {
   normalizeWindowResizeMode
 } from '../../domain/settings/gridInteractionModes.js';
 import { normalizeKeyboardShortcuts } from '../../shared/keyboard/keyboardShortcuts.js';
-import { normalizeFolderStyle } from '../../domain/folders/folderModel.js';
+import { normalizeFolderPreset, normalizeFolderStyle } from '../../domain/folders/folderModel.js';
 import { normalizeBackgroundImage } from '../../shared/images/backgroundImage.js';
 import { normalizePrimaryVideo, normalizeWallpaperInterval, normalizeWallpaperMedia } from '../../domain/settings/wallpaperMedia.js';
 import {
@@ -126,6 +126,8 @@ export function migratePersistedData(input, { useDefaultsWhenEmpty = true } = {}
       showWorkspaceToolbar: rawSettings.showWorkspaceToolbar !== false,
       recycleBinRetentionDays: normalizeRecycleBinRetentionDays(rawSettings.recycleBinRetentionDays),
       bookmarkPresets: normalizeNamedPresets(rawSettings.bookmarkPresets),
+      folderDefault: normalizeFolderPreset(rawSettings.folderDefault),
+      folderPresets: normalizeNamedPresets(rawSettings.folderPresets, normalizeFolderPreset),
       bookmarkGroups: workspaces,
       mainWorkspace: normalizeMainWorkspace(rawSettings.mainWorkspace),
       activeBookmarkGroupId: activeWorkspaceId
@@ -290,7 +292,7 @@ function normalizeTimestamp(value, fallback) {
   return Number.isFinite(value) && value >= 0 ? value : fallback;
 }
 
-function normalizeNamedPresets(value) {
+function normalizeNamedPresets(value, normalizeStyle = normalizeBookmarkPreset) {
   if (!Array.isArray(value)) return [];
 
   return value
@@ -302,7 +304,7 @@ function normalizeNamedPresets(value) {
       name: typeof preset.name === 'string' && preset.name.trim()
         ? preset.name.trim()
         : `Preset ${index + 1}`,
-      style: normalizeBookmarkPreset(preset.style ?? preset)
+      style: normalizeStyle(preset.style ?? preset)
     }));
 }
 
@@ -438,11 +440,12 @@ function validateImportedData(value) {
   if (value.recycleBin !== undefined && !isRecord(value.recycleBin)) throw invalidBackup();
   if (value.settings !== undefined) {
     if (!isRecord(value.settings)) throw invalidBackup();
-    for (const key of ['theme', 'bookmarkDefault']) {
+    for (const key of ['theme', 'bookmarkDefault', 'folderDefault']) {
       if (value.settings[key] !== undefined && !isRecord(value.settings[key])) throw invalidBackup();
     }
     validateImportedRecords(value.settings.bookmarkGroups);
     validateImportedRecords(value.settings.bookmarkPresets);
+    validateImportedRecords(value.settings.folderPresets);
   }
   for (const entry of value.trash ?? []) {
     if (entry.type === 'bookmark' && isRecord(entry.bookmark)) continue;

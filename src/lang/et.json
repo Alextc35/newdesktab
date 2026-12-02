@@ -13,7 +13,7 @@
     "success": "Imporditud {{count}} järjehoidjat ja {{folders}} kausta.",
     "empty": "Imporditavaid järjehoidjaid ei leitud.",
     "error": "Teie järjehoidjaid ei saanud importida. Proovige uuesti või valige mõni muu fail.",
-    "quotaError": "Need järjehoidjad ületavad Chrome Sync salvestusruumi. Lülituge režiimis Kohalik Seaded → Sünkroonimine ja proovige uuesti.",
+    "quotaError": "Need järjehoidjad ületavad Chrome / Edge Sync salvestusruumi. Lülituge režiimis Kohalik Seaded → Sünkroonimine ja proovige uuesti.",
     "unavailable": "Otse Chrome'ist importimine pole saadaval. Selle asemel saate importida HTML-järjehoidja faili.",
     "chromeButton": "Import kohast Google Chrome",
     "htmlButton": "Importige HTML-faili",
@@ -39,6 +39,11 @@
     "mainFull": "Mainil pole nende järjehoidjate jaoks vaba ruumi. Vabastage üks ruudustiku lahter ja proovige uuesti."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Vaikekaust · Microsoft Edge",
+      "folders": "Valige uute kaustade loomisel kasutatav välimus. Salvestage stiilid ja kasutage neid vaikekausta seadistamisel uuesti.",
+      "sync": "Microsoft Edge sünkroonib New DeskTab teie Microsoft'i konto kaudu. New DeskTab ei käita oma sünkroonimisserverit. Logige sisse ja lubage laienduse sünkroonimine oma profiilis Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sünkroonimine ilma režiimide vahetamiseta",
       "sync": "Teenuse Chrome Sync kaudu saadud muudatused värskendavad nüüd avatud New DeskTab vahekaarti, lülitumata kohalikule ja tagasi sünkroonimisele.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Laske end tunda nagu sina.",
-        "body": "Valige jaotises Seaded → [[wallpapers|Teema]] värv, pilt või video taust ja pöörake oma lemmiktaustapilte. Menüüs Seaded → [[sync|Sünkroonimine]] sünkroonige oma ruum seadmete vahel, kasutades oma Chrome'i profiilile sisse logitud kontot.",
+        "body": "Valige jaotises Seaded → [[wallpapers|Teema]] värv, pilt või video taust ja pöörake oma lemmiktaustapilte. Menüüs Seaded → [[sync|Sünkroonimine]] sünkroonige oma ruum seadmete vahel, kasutades oma Google Chrome / Microsoft Edge'i profiilile sisse logitud kontot.",
         "hint": "Lisage [[clock|kella]] jaotisest + → Vidinad. Saate kohandada ka oma kaustu [[appearance|välimus]]."
       },
       "ready": {
         "title": "Sa tead olulisi asju.",
         "body": "Järjehoidja leidmiseks vajutage klahvi [[search|/]]. Kasutage muudatuste taastamiseks nooli [[history|tagasi võtta ja uuesti teha]]; kustutatud järjehoidjad lähevad [[trash|prügikast]].",
-        "hint": "Muudatused salvestatakse automaatselt. Menüüs Seaded eksportige [[backup|varukoopia]] või lubage valikuline Google Chrome [[sync|sünkroonimine]]."
+        "hint": "Muudatused salvestatakse automaatselt. Menüüs Seaded eksportige [[backup|varukoopia]] või lubage valikuline Google Chrome / Microsoft Edge [[sync|sünkroonimine]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Üksused teisaldati valitud tööruumi"
     },
     "settings": {
+      "folderDefaultSaved": "Vaikekausta välimus on salvestatud.",
+      "folderDefaultError": "Vaikekausta välimust ei saanud salvestada.",
       "saved": "Seaded salvestatud",
       "bookmarkDefaultSaved": "Järjehoidja vaikeilm on salvestatud",
       "bookmarkDefaultError": "Järjehoidja vaikevälimust ei saanud salvestada",
@@ -479,6 +486,9 @@
       "cancel": "Kas visata prügikasti muudatused ära?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Kas loobuda vaikekausta välimuse muudatustest?"
+      },
       "cancel": "Kas loobuda seadete muudatustest?",
       "reset": "Kas lähtestada kõik seaded? Järjehoidjaid ei kustutata.",
       "deleteAllData": "Kas kustutada sellest seadmest kõik kohalikud NewDeskTab andmed? Järjehoidjad, kaustad, vidinad, seaded, prügikasti üksused, kohalikud pildid ja kohalikud videod kustutatakse jäädavalt. Pilveandmeid ei muudeta. Kui sünkroonimine on aktiivne, lülitub see seade esmalt kohalikule. Seda toimingut ei saa tagasi võtta.",
@@ -777,6 +787,16 @@
       "help": "Abi",
       "information": "Teave"
     },
+    "folder": {
+      "title": "Vaikekaust",
+      "description": "Valige uute kaustade loomisel kasutatav välimus.",
+      "configure": "Vaikekausta seadistamine",
+      "editorTitle": "Vaikekausta välimus",
+      "presets": {
+        "title": "Stiili raamatukogu",
+        "description": "Salvestage stiilid ja kasutage neid vaikekausta seadistamisel uuesti."
+      }
+    },
     "general": {
       "title": "Kindral",
       "subtitle": "Seaded",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Sünkroonitud",
         "description": "Saadaval sama kontoga ühendatud Google Chrome profiilides.",
+        "edgeDescription": "Saadaval sama kontoga ühendatud Microsoft Edge profiilides.",
+        "unavailableDescription": "Sünkroonimine pole selles brauseris saadaval.",
         "tooltip": "Sünkroonimise teave"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome sünkroonib New DeskTab teie Google'i konto kaudu. New DeskTab ei käita oma sünkroonimisserverit.",
+        "edge": "Microsoft Edge sünkroonib New DeskTab teie Microsoft'i konto kaudu. New DeskTab ei käita oma sünkroonimisserverit. Logige sisse ja lubage laienduse sünkroonimine oma profiilis Microsoft Edge.",
         "brave": "Pole Brave'is saadaval: see võib salvestada New DeskTab andmeid kaustas chrome.storage.sync, kuid praegu ei levita neid seadmete vahel.",
-        "unsupported": "Sünkroonitud salvestusruum on praegu saadaval ainult asukohas Google Chrome. Teised brauserid jäävad keelatuks, kuni seadmeteülene tugi on kinnitatud."
+        "unsupported": "Sünkroonimine pole selles brauseris saadaval."
       },
       "existingNotice": "Sünkroonitud lülitiga nõustumisel laaditakse kõik juba olemasolevad sünkroonitud andmed.",
       "deleteData": "Kustutage sünkroonitud andmed",

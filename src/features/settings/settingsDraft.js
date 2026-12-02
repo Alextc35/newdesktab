@@ -7,6 +7,9 @@ import { normalizeInterfaceTheme } from '../../domain/settings/interfacePreferen
 import { normalizeRecycleBinRetentionDays } from '../../domain/settings/recycleBinRetention.js';
 import { normalizeKeyboardShortcuts } from '../../shared/keyboard/keyboardShortcuts.js';
 import { getSettings } from '../../state/appStore.js';
+import { DEFAULT_FOLDER_STYLE } from '../../domain/folders/folderDefaults.js';
+import { normalizeFolderPreset } from '../../domain/folders/folderModel.js';
+import { mergeChanges } from '../../shared/data/mergeChanges.js';
 
 /**
  * Draft theme state used while the settings modal is open.
@@ -31,6 +34,8 @@ let draftBookmarkDefault = null;
 
 /** Named appearance presets edited alongside the default bookmark appearance. */
 let draftBookmarkPresets = null;
+let draftFolderDefault = null;
+let draftFolderPresets = null;
 
 /** Drag collision behavior selected for bookmarks. */
 let draftBookmarkDragMode = null;
@@ -52,6 +57,8 @@ let draftStorageMode = null;
  * Used for change detection and restore flows.
  */
 let initialSnapshot = null;
+/** An explicit settings reset replaces values received since the modal opened. */
+let draftSettingsReplaced = false;
 
 /* ==================================================
    INIT
@@ -67,6 +74,7 @@ let initialSnapshot = null;
  * @param {'local'|'sync'} storageMode
  */
 export function initDraft(settings, storageMode) {
+  draftSettingsReplaced = false;
   initialSnapshot = structuredClone(settings);
   initialSnapshot.storageMode = storageMode;
 
@@ -80,6 +88,8 @@ export function initDraft(settings, storageMode) {
   draftWindowResizeMode = normalizeWindowResizeMode(settings.windowResizeMode);
   draftBookmarkDefault = structuredClone(settings.bookmarkDefault);
   draftBookmarkPresets = structuredClone(settings.bookmarkPresets ?? []);
+  draftFolderDefault = normalizeFolderPreset(settings.folderDefault);
+  draftFolderPresets = structuredClone(settings.folderPresets ?? []);
   draftBookmarkDragMode = normalizeBookmarkDragMode(settings.bookmarkDragMode);
   draftBookmarkResizeMode = normalizeBookmarkResizeMode(settings.bookmarkResizeMode);
   draftKeyboardShortcuts = normalizeKeyboardShortcuts(settings.keyboardShortcuts);
@@ -92,6 +102,7 @@ export function initDraft(settings, storageMode) {
  * This is typically called after saving or fully cancelling the modal.
  */
 export function resetState() {
+  draftSettingsReplaced = false;
   draftTheme = null;
   draftLanguage = null;
   draftInterfaceTheme = null;
@@ -102,6 +113,8 @@ export function resetState() {
   draftWindowResizeMode = null;
   draftBookmarkDefault = null;
   draftBookmarkPresets = null;
+  draftFolderDefault = null;
+  draftFolderPresets = null;
   draftBookmarkDragMode = null;
   draftBookmarkResizeMode = null;
   draftKeyboardShortcuts = null;
@@ -195,6 +208,14 @@ export function getDraftBookmarkDefault() {
 
 export function getDraftBookmarkPresets() {
   return draftBookmarkPresets ?? getSettings().bookmarkPresets ?? [];
+}
+
+export function getDraftFolderDefault() {
+  return draftFolderDefault ?? getSettings().folderDefault ?? DEFAULT_FOLDER_STYLE;
+}
+
+export function getDraftFolderPresets() {
+  return draftFolderPresets ?? getSettings().folderPresets ?? [];
 }
 
 export function getDraftBookmarkDragMode() {
@@ -311,12 +332,23 @@ export function replaceDraftBookmarkPresets(presets) {
   draftBookmarkPresets = structuredClone(presets);
 }
 
+/** Commits the independently saved folder default without committing other drafts. */
+export function commitDraftFolderDefault(preset) {
+  draftFolderDefault = normalizeFolderPreset(preset);
+  if (initialSnapshot) initialSnapshot.folderDefault = structuredClone(draftFolderDefault);
+}
+
+export function replaceDraftFolderPresets(presets) {
+  draftFolderPresets = structuredClone(presets);
+}
+
 export function replaceDraftKeyboardShortcuts(shortcuts) {
   draftKeyboardShortcuts = normalizeKeyboardShortcuts(shortcuts);
 }
 
 /** Replaces every editable settings draft while preserving the storage choice. */
 export function replaceDraftSettings(settings) {
+  draftSettingsReplaced = true;
   draftTheme = structuredClone(settings.theme);
   draftLanguage = settings.language;
   draftInterfaceTheme = normalizeInterfaceTheme(settings.interfaceTheme);
@@ -327,6 +359,8 @@ export function replaceDraftSettings(settings) {
   draftWindowResizeMode = normalizeWindowResizeMode(settings.windowResizeMode);
   draftBookmarkDefault = structuredClone(settings.bookmarkDefault);
   draftBookmarkPresets = structuredClone(settings.bookmarkPresets ?? []);
+  draftFolderDefault = normalizeFolderPreset(settings.folderDefault);
+  draftFolderPresets = structuredClone(settings.folderPresets ?? []);
   draftBookmarkDragMode = normalizeBookmarkDragMode(settings.bookmarkDragMode);
   draftBookmarkResizeMode = normalizeBookmarkResizeMode(settings.bookmarkResizeMode);
   draftKeyboardShortcuts = normalizeKeyboardShortcuts(settings.keyboardShortcuts);
@@ -350,6 +384,7 @@ export function replaceDraftSettings(settings) {
  */
 export function hasChanges() {
   if (!initialSnapshot) return false;
+  if (draftSettingsReplaced) return true;
 
   const draftComparable = {
     storageMode: draftStorageMode,
@@ -365,7 +400,9 @@ export function hasChanges() {
     bookmarkResizeMode: draftBookmarkResizeMode,
     keyboardShortcuts: draftKeyboardShortcuts,
     bookmarkDefault: draftBookmarkDefault,
-    bookmarkPresets: draftBookmarkPresets
+    bookmarkPresets: draftBookmarkPresets,
+    folderDefault: draftFolderDefault,
+    folderPresets: draftFolderPresets
   };
   const initialComparable = {
     storageMode: initialSnapshot.storageMode,
@@ -381,7 +418,9 @@ export function hasChanges() {
     bookmarkResizeMode: normalizeBookmarkResizeMode(initialSnapshot.bookmarkResizeMode),
     keyboardShortcuts: normalizeKeyboardShortcuts(initialSnapshot.keyboardShortcuts),
     bookmarkDefault: initialSnapshot.bookmarkDefault,
-    bookmarkPresets: initialSnapshot.bookmarkPresets ?? []
+    bookmarkPresets: initialSnapshot.bookmarkPresets ?? [],
+    folderDefault: normalizeFolderPreset(initialSnapshot.folderDefault),
+    folderPresets: initialSnapshot.folderPresets ?? []
   };
 
   return JSON.stringify(draftComparable) !== JSON.stringify(initialComparable);
@@ -401,6 +440,21 @@ export function hasChanges() {
  */
 export function buildNewSettings() {
   const currentSettings = getSettings();
+  // Settings may remain open while another tab or device updates folder styles.
+  // Reapply only this draft's changes to those latest appearance values.
+  const folderAppearance = draftSettingsReplaced ? {
+    folderDefault: normalizeFolderPreset(draftFolderDefault),
+    folderPresets: structuredClone(draftFolderPresets ?? [])
+  } : mergeChanges({
+    folderDefault: normalizeFolderPreset(initialSnapshot?.folderDefault),
+    folderPresets: initialSnapshot?.folderPresets ?? []
+  }, {
+    folderDefault: normalizeFolderPreset(draftFolderDefault),
+    folderPresets: draftFolderPresets ?? []
+  }, {
+    folderDefault: normalizeFolderPreset(currentSettings.folderDefault),
+    folderPresets: currentSettings.folderPresets ?? []
+  });
   return {
     language: draftLanguage,
     interfaceTheme: draftInterfaceTheme,
@@ -415,6 +469,7 @@ export function buildNewSettings() {
     keyboardShortcuts: structuredClone(draftKeyboardShortcuts),
     bookmarkDefault: structuredClone(draftBookmarkDefault),
     bookmarkPresets: structuredClone(draftBookmarkPresets),
+    ...folderAppearance,
     bookmarkGroups: structuredClone(currentSettings.bookmarkGroups ?? []),
     mainWorkspace: structuredClone(currentSettings.mainWorkspace ?? {
       name: null,

@@ -329,7 +329,7 @@
         "Mở các thư mục con và sử dụng Quay lại hoặc đường dẫn để quay lại. Trong chế độ chỉnh sửa danh sách, hãy chọn một hàng và sử dụng Di chuyển lên hoặc Di chuyển xuống; Alt + ↑ / ↓ cũng di chuyển hàng được tập trung.",
         "Các điều khiển chỉnh sửa, xóa và di chuyển xuất hiện ở bên phải mỗi hàng danh sách. Bấm vào tên thư mục để đổi tên hoặc điều khiển giao diện của nó để thay đổi kiểu dáng."
       ],
-      "note": "Các thư mục không có giới hạn số lượng mục cố định. Thứ tự dấu trang và thư mục con được lưu cùng nhau. Di chuyển, sao chép, xóa hoặc khôi phục một thư mục bao gồm cây con hoàn chỉnh của nó; xem xét xác nhận xóa.",
+      "note": "Các thư mục không có giới hạn số lượng mục cố định. Thứ tự dấu trang và thư mục con được lưu cùng nhau. Di chuyển, sao chép, xóa hoặc khôi phục một thư mục bao gồm cây con hoàn chỉnh của nó; xem xét xác nhận xóa. Thư mục mặc định: Cài đặt → Dấu trang → Định cấu hình thư mục mặc định.",
       "tip": "Các thư mục lớn có tìm kiếm và các trang gồm 54 mục. Trong chế độ chỉnh sửa danh sách, hãy chọn một hàng và sử dụng Di chuyển lên hoặc Di chuyển xuống hoặc nhấn Alt + ↑ / ↓ trên hàng được đặt tiêu điểm."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Làm cách nào để sử dụng lại phong cách tôi thích?",
       "searchTerms": "lưu phong cách; tái sử dụng ngoại hình; phong cách mặc định; thư viện cài sẵn; áp dụng phong cách",
       "title": "Tái sử dụng lần xuất hiện",
-      "summary": "Lưu giao diện và áp dụng nó cho các dấu trang khác.",
+      "summary": "Lưu kiểu của dấu trang và thư mục để sử dụng lại.",
       "steps": [
         "Mở Thư viện của trình chỉnh sửa để chọn giao diện từ bộ sưu tập có sẵn.",
         "Lưu giao diện tùy chỉnh làm giá trị đặt trước để sử dụng lại màu sắc, văn bản và biểu tượng của nó mà không cần sao chép tên hoặc địa chỉ của dấu trang.",
-        "Trong Cài đặt → Dấu trang, định cấu hình giao diện mặc định cho dấu trang mới. Thanh lựa chọn có thể áp dụng nó cho các mục tương thích."
+        "Trong Cài đặt → Dấu trang, dùng “Định cấu hình dấu trang mặc định” hoặc “Định cấu hình thư mục mặc định” để chọn giao diện cho các mục mới. Mỗi loại có thư viện kiểu riêng."
       ],
-      "note": "Giá trị đặt trước thay đổi hình thức chứ không phải danh tính, đích đến hoặc vị trí của dấu trang.",
+      "note": "Các kiểu đặt sẵn chỉ thay đổi giao diện. Tên, địa chỉ, nội dung thư mục và vị trí trên lưới được giữ nguyên.",
       "tip": "Lưu giao diện bạn thích trong thư viện giao diện. Tái sử dụng nó trên các thẻ khác mà không thay đổi tên hoặc địa chỉ của chúng."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Làm cách nào để sử dụng cùng một không gian trên một máy tính khác?",
-      "searchTerms": "một máy tính khác; đồng bộ hóa thiết bị; đồng bộ hóa; đám mây; đồng bộ cục bộ; dừng đồng bộ hóa; vô hiệu hóa đồng bộ hóa; chế độ cục bộ",
+      "searchTerms": "một máy tính khác; đồng bộ hóa thiết bị; đồng bộ hóa; đám mây; đồng bộ cục bộ; dừng đồng bộ hóa; vô hiệu hóa đồng bộ hóa; chế độ cục bộ; Google Chrome; Microsoft Edge",
       "title": "Đồng bộ hóa trên các thiết bị",
       "summary": "Chia sẻ không gian của bạn bằng cách sử dụng đồng bộ hóa trình duyệt.",
       "steps": [
-        "Đăng nhập và bật đồng bộ hóa tiện ích mở rộng trong hồ sơ Google Chrome của bạn.",
+        "Đăng nhập và bật đồng bộ hóa tiện ích mở rộng trong hồ sơ Google Chrome / Microsoft Edge của bạn.",
         "Trong Cài đặt → Đồng bộ hóa, chọn Đã đồng bộ hóa và chấp nhận xác nhận. Việc chuyển đổi sẽ có hiệu lực ngay lập tức: các dấu trang và cài đặt đã đồng bộ hóa hiện có sẽ được tải hoặc dữ liệu cục bộ đã lưu của bạn được đồng bộ hóa nếu không có dữ liệu nào tồn tại.",
-        "Sử dụng cùng cấu hình Google Chrome và tiện ích mở rộng ID trên thiết bị kia. Kiểm tra trạng thái đồng bộ hóa và dung lượng trống trong bảng điều khiển. Giữ một bản sao lưu đầy đủ riêng biệt trước khi gỡ cài đặt."
+        "Sử dụng cùng cấu hình Google Chrome / Microsoft Edge và tiện ích mở rộng ID trên thiết bị kia. Kiểm tra trạng thái đồng bộ hóa và dung lượng trống trong bảng điều khiển. Giữ một bản sao lưu đầy đủ riêng biệt trước khi gỡ cài đặt. Chrome và Edge đồng bộ riêng biệt; hãy dùng cùng trình duyệt và tài khoản trên mọi thiết bị."
       ],
       "note": "Các tệp cục bộ, thùng rác và mẹo hàng ngày thuộc về từng thiết bị. Đồng bộ hóa có giới hạn lưu trữ; sử dụng URL thay thế cho hình ảnh và video địa phương. Việc chọn Địa phương cũng yêu cầu xác nhận và có hiệu lực ngay lập tức, giữ cho dữ liệu đã đồng bộ được lưu trữ.",
       "tip": "Đồng bộ hóa chia sẻ không gian của bạn trên các thiết bị nhưng các tệp cục bộ cần có URL thay thế. Xem Cài đặt → Đồng bộ hóa."

@@ -8,6 +8,26 @@ beforeEach(() => {
 });
 
 describe('folder visual', () => {
+  test('uses the supplied local logo for editor samples and skips it when previews are disabled', () => {
+    const sample = [{ name: 'New DeskTab', url: '' }];
+    const faviconUrl = 'chrome-extension://preview/assets/icons/icon-128.png';
+    const visible = createFolderVisual({ noBackground: true }, sample, { faviconUrl });
+    expect(visible.querySelector('.folder-previews .bookmark-favicon-image').getAttribute('src'))
+      .toBe(faviconUrl);
+    expect(visible.querySelector('.bookmark-favicon-fallback')).toBeNull();
+    const hidden = createFolderVisual({ showPreviews: false }, sample, { faviconUrl });
+    expect(hidden.querySelector('img')).toBeNull();
+  });
+
+  test('keeps icon inversion on fallback initials inside transparent folders', () => {
+    const visual = createFolderVisual({ noBackground: true }, [{
+      name: 'a', url: '', noBackground: true, invertColorIcon: true
+    }]);
+    const fallback = visual.querySelector('.bookmark-favicon-fallback');
+    expect(fallback.querySelector('.bookmark-favicon-initials').textContent).toBe('A');
+    expect(fallback.style.filter).toBe('invert(1)');
+  });
+
   test('uses one fixed-ratio SVG silhouette on every folder surface', () => {
     const visual = createFolderVisual({});
     const svg = visual.querySelector('.folder-svg');

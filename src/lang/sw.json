@@ -13,7 +13,7 @@
     "success": "Alamisho {{count}} na folda {{folders}} zilizoletwa.",
     "empty": "Hakuna alamisho zilizopatikana kuleta.",
     "error": "Haikuweza kuleta alamisho zako. Jaribu tena au uchague faili nyingine.",
-    "quotaError": "Alamisho hizi zinazidi hifadhi ya Chrome Sync. Badili hadi Ndani modi katika Mipangilio → Sawazisha, kisha ujaribu tena.",
+    "quotaError": "Alamisho hizi zinazidi hifadhi ya Chrome / Edge Sync. Badili hadi Ndani modi katika Mipangilio → Sawazisha, kisha ujaribu tena.",
     "unavailable": "Kuleta moja kwa moja kutoka kwa Chrome hakupatikani. Unaweza kuleta faili ya alamisho ya HTML badala yake.",
     "chromeButton": "Leta kutoka Google Chrome",
     "htmlButton": "Ingiza faili ya HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main haina nafasi ya bure ya vialamisho hivi. Bure kisanduku cha gridi moja na ujaribu tena."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Folda chaguomsingi · Microsoft Edge",
+      "folders": "Chagua mwonekano utakaotumika wakati wa kuunda folda mpya. Hifadhi mitindo na uitumie tena unapoweka folda chaguomsingi.",
+      "sync": "Microsoft Edge inasawazisha New DeskTab kupitia Akaunti yako ya Microsoft. New DeskTab haiendeshi seva yake ya kusawazisha. Ingia na uwashe upatanishi wa kiendelezi katika wasifu wako wa Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Sawazisha bila kubadili hali",
       "sync": "Mabadiliko yaliyopokelewa kupitia Chrome Sync sasa onyesha upya vichupo New DeskTab bila kubadili hadi Local na kurudi kwenye Usawazishaji.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Ifanye ihisi kama wewe.",
-        "body": "Katika Mipangilio → [[wallpapers|Mandhari]], chagua mandharinyuma ya rangi, picha au video na uzungushe mandhari unazozipenda. Katika Mipangilio → [[sync|Usawazishaji]], sawazisha nafasi yako kwenye vifaa vyote kwa kutumia akaunti iliyoingia katika wasifu wako kwenye Chrome.",
+        "body": "Katika Mipangilio → [[wallpapers|Mandhari]], chagua mandharinyuma ya rangi, picha au video na uzungushe mandhari unazozipenda. Katika Mipangilio → [[sync|Usawazishaji]], sawazisha nafasi yako kwenye vifaa vyote kwa kutumia akaunti iliyoingia katika wasifu wako kwenye Google Chrome / Microsoft Edge.",
         "hint": "Ongeza [[clock|saa]] kutoka + → Wijeti. Unaweza kubinafsisha [[appearance|mwonekano]] ya folda zako pia."
       },
       "ready": {
         "title": "Unajua mambo muhimu.",
         "body": "Bonyeza [[search|/]] ili kupata alamisho. Tumia vishale [[history|tengua na fanya upya]] kurejesha mabadiliko; alamisho zilizofutwa nenda kwa [[trash|recycle bin]].",
-        "hint": "Mabadiliko huhifadhi kiotomatiki. Katika Mipangilio, hamisha [[backup|chelezo]] au uwashe hiari Google Chrome [[sync|ulandanishi]]."
+        "hint": "Mabadiliko huhifadhi kiotomatiki. Katika Mipangilio, hamisha [[backup|chelezo]] au uwashe hiari Google Chrome / Microsoft Edge [[sync|ulandanishi]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Vipengee vimehamishwa hadi kwenye nafasi ya kazi iliyochaguliwa"
     },
     "settings": {
+      "folderDefaultSaved": "Mwonekano wa folda chaguomsingi umehifadhiwa.",
+      "folderDefaultError": "Imeshindwa kuhifadhi mwonekano wa folda chaguomsingi.",
       "saved": "Mipangilio imehifadhiwa",
       "bookmarkDefaultSaved": "Mwonekano chaguomsingi wa alamisho umehifadhiwa",
       "bookmarkDefaultError": "Haikuweza kuhifadhi mwonekano chaguomsingi wa alamisho",
@@ -479,6 +486,9 @@
       "cancel": "Ungependa kutupa mabadiliko ya mapipa ya kuchakata?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Ungependa kutupa mabadiliko kwenye mwonekano wa folda chaguomsingi?"
+      },
       "cancel": "Ungependa kutupa mabadiliko ya mipangilio?",
       "reset": "Ungependa kuweka upya mipangilio yote? Alamisho hazitafutwa.",
       "deleteAllData": "Je, ungependa kufuta data yote ya NewDeskTab ya kifaa hiki? Alamisho, folda, wijeti, mipangilio, vipengee vya kuhifadhi tena, picha za ndani na video za karibu zitafutwa kabisa. Data ya wingu haitabadilishwa. Ikiwa Usawazishaji unatumika, kifaa hiki kitabadilisha hadi kwenye Google Play kwanza. Kitendo hiki hakiwezi kutenduliwa.",
@@ -777,6 +787,16 @@
       "help": "Msaada",
       "information": "Habari"
     },
+    "folder": {
+      "title": "Folda chaguomsingi",
+      "description": "Chagua mwonekano utakaotumika wakati wa kuunda folda mpya.",
+      "configure": "Sanidi folda chaguomsingi",
+      "editorTitle": "Mwonekano wa folda chaguomsingi",
+      "presets": {
+        "title": "Maktaba ya mtindo",
+        "description": "Hifadhi mitindo na uitumie tena unapoweka folda chaguomsingi."
+      }
+    },
     "general": {
       "title": "Mkuu",
       "subtitle": "Mipangilio",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Imesawazishwa",
         "description": "Inapatikana katika wasifu Google Chrome uliounganishwa kwa akaunti sawa.",
+        "edgeDescription": "Inapatikana katika wasifu Microsoft Edge uliounganishwa kwa akaunti sawa.",
+        "unavailableDescription": "Usawazishaji haupatikani katika kivinjari hiki.",
         "tooltip": "Maelezo ya maingiliano"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome inasawazisha New DeskTab kupitia Akaunti yako ya Google. New DeskTab haiendeshi seva yake ya kusawazisha.",
+        "edge": "Microsoft Edge inasawazisha New DeskTab kupitia Akaunti yako ya Microsoft. New DeskTab haiendeshi seva yake ya kusawazisha. Ingia na uwashe upatanishi wa kiendelezi katika wasifu wako wa Microsoft Edge.",
         "brave": "Haipatikani katika Brave: inaweza kuhifadhi New DeskTab data katika chrome.storage.sync, lakini kwa sasa haienezi kati ya vifaa.",
-        "unsupported": "Hifadhi iliyosawazishwa inapatikana tu katika Google Chrome kwa sasa. Vivinjari vingine husalia kizimwa hadi usaidizi wa vifaa tofauti uthibitishwe."
+        "unsupported": "Usawazishaji haupatikani katika kivinjari hiki."
       },
       "existingNotice": "Kukubali ubadilishaji hadi Imesawazishwa hupakia data yoyote iliyosawazishwa ambayo tayari ipo.",
       "deleteData": "Futa data iliyosawazishwa",

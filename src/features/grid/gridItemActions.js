@@ -3,7 +3,7 @@ import {
   applyBookmarkPreset,
   normalizeBookmark
 } from '../../domain/bookmarks/bookmarkModel.js';
-import { DEFAULT_FOLDER_STYLE } from '../../domain/folders/folderDefaults.js';
+import { normalizeFolderPreset } from '../../domain/folders/folderModel.js';
 import { getFolderRoots, getFolderTreeIds } from '../../domain/folders/folderTree.js';
 import { resolveWorkspaceId } from '../../domain/workspaces/workspaceModel.js';
 import { findFirstFreeSlot } from '../../shared/grid/gridPlacement.js';
@@ -84,7 +84,7 @@ export function applyDefaultStylesToGridItems(selectedItems, bookmarkPreset) {
     folderCount += 1;
     return {
       ...folder,
-      ...structuredClone(DEFAULT_FOLDER_STYLE),
+      ...normalizeFolderPreset(data.settings.folderDefault),
       updatedAt: now
     };
   });

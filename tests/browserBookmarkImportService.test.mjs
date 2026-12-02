@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { JSDOM } from 'jsdom';
 
 const localData = {};
 const syncData = {};
@@ -34,7 +35,7 @@ globalThis.chrome = {
     { title: 'Native bookmark', url: 'https://native.test' }
   ] }] }]); } }
 };
-const { detectChromeBookmarks, importChromeBookmarks } = await import('../src/features/bookmarks/browserBookmarkImport.js');
+const { detectChromeBookmarks, importChromeBookmarks, importBrowserBookmarksHtml } = await import('../src/features/bookmarks/browserBookmarkImport.js');
 const { getState, hydrateStore, setState, changeStorageMode } = await import('../src/state/appStore.js');
 
 test('native detection is read-only, and import waits for successful persistence', async () => {
@@ -63,6 +64,38 @@ test('a failed storage write restores the complete pre-import collection and wor
   assert.deepEqual(getState().data, before);
   assert.deepEqual(localData.bookmarks, before.bookmarks);
   assert.deepEqual(localData.folders, before.folders);
+});
+
+test('HTML File and text imports persist folder defaults without duplicating an existing import', async () => {
+  const dom = new JSDOM('');
+  const previousParser = globalThis.DOMParser;
+  globalThis.DOMParser = dom.window.DOMParser;
+  try {
+    await setState({ data: { settings: { ...getState().data.settings, folderDefault: {
+      ...getState().data.settings.folderDefault,
+      backgroundColor: '#123456', noBackground: true, showPreviews: false
+    } } } });
+    const html = '<DL><DT><H3>HTML collection</H3><DL><DT><A HREF="https://html-import.test">HTML bookmark</A></DL></DL>';
+    const imported = await importBrowserBookmarksHtml(new File([html], 'bookmarks.html'));
+    assert.equal(imported.bookmarkCount, 1);
+    assert.equal(imported.folderCount, 1);
+    const folder = localData.folders.find(item => item.name === 'HTML collection');
+    assert.ok(folder);
+    assert.equal(folder.backgroundColor, '#123456');
+    assert.equal(folder.noBackground, true);
+    assert.equal(folder.showPreviews, false);
+    assert.equal(localData.bookmarks.find(item => item.url === 'https://html-import.test').folderId, folder.id);
+    const before = structuredClone(getState().data);
+    const repeated = await importBrowserBookmarksHtml(html);
+    assert.equal(repeated.bookmarkCount, 0);
+    assert.deepEqual(getState().data.bookmarks, before.bookmarks);
+    assert.deepEqual(getState().data.folders, before.folders);
+    assert.equal(getState().ui.persistence.status, 'saved');
+  } finally {
+    if (previousParser === undefined) delete globalThis.DOMParser;
+    else globalThis.DOMParser = previousParser;
+    dom.window.close();
+  }
 });
 
 test('an oversized sync import is rejected before optimistic state or durable data change', async () => {

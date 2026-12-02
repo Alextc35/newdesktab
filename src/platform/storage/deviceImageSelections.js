@@ -31,6 +31,7 @@ function imageSlots(data) {
     ...(data.settings?.mainWorkspace?.backgroundMedia ?? []).filter(item => item.type === 'video')
       .map(item => [`workspace-video:main:${item.id}`, item]),
     ['bookmarkDefault', data.settings?.bookmarkDefault],
+    ['folderDefault', data.settings?.folderDefault],
     ['recycleBin', data.recycleBin],
     ...(data.bookmarks ?? []).map(item => [`bookmark:${item.id}`, item]),
     ...(data.folders ?? []).map(item => [`folder:${item.id}`, item]),
@@ -41,7 +42,8 @@ function imageSlots(data) {
         ...entry.bookmarks.map(item => [`trash:${entry.id}:bookmark:${item.id}`, item])
       ]
       : [[`trash:${entry.id}:bookmark:${entry.bookmark.id}`, entry.bookmark]]),
-    ...(data.settings?.bookmarkPresets ?? []).map(item => [`preset:${item.id}`, item.style])
+    ...(data.settings?.bookmarkPresets ?? []).map(item => [`preset:${item.id}`, item.style]),
+    ...(data.settings?.folderPresets ?? []).map(item => [`folder-preset:${item.id}`, item.style])
   ].filter(([, style]) => style && typeof style === 'object');
 }
 

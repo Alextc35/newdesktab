@@ -27,7 +27,7 @@ const corpus = usageReferences.map(item => item.text).join('\n');
 const dynamicClasses = [
   { names: ['manual-sequence-next'], file: 'src/features/help/manual.js', expression: 'manual-sequence-${direction}' },
   { names: ['editor-look-sample-original'], file: 'src/features/item-editor/itemAppearanceEditor.js', expression: 'editor-look-sample-${look}' },
-  { names: ['editor-icon-group'], file: 'src/features/item-editor/itemAppearanceEditor.js', expression: 'editor-${name}-group' },
+  { names: ['editor-icon-group', 'editor-text-group'], file: 'src/features/item-editor/itemAppearanceEditor.js', expression: 'editor-${name}-group' },
   { names: ['flash-success', 'flash-error', 'flash-info'], file: 'src/shared/ui/flash.js', expression: 'flash-${type}' },
   { names: ['newdesktab-themed-icon-dark', 'newdesktab-themed-icon-light'], file: 'src/shared/ui/svgIcons.js', expression: 'newdesktab-themed-icon-${theme}' }
 ];
@@ -55,6 +55,8 @@ for (const file of sourceFiles.filter(file => file.endsWith('.css'))) {
 const exportCandidates = [];
 const reviewedExports = [];
 const retainedApis = {
+  importChromeBookmarks: 'Documented native-bookmark import adapter, exercised by service persistence tests.',
+  importBrowserBookmarksHtml: 'Documented HTML/File import adapter, exercised by service persistence tests.',
   exportReferencedLocalVideos: 'Legacy JSON video-backup API, exercised by compatibility and migration tests.',
   registerWidget: 'Documented widget registration API, exercised by registry tests.'
 };

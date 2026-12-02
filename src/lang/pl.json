@@ -13,7 +13,7 @@
     "success": "Zaimportowano {{count}} zakładek i {{folders}} folderów.",
     "empty": "Nie znaleziono zakładek do zaimportowania.",
     "error": "Nie można zaimportować zakładek. Spróbuj ponownie lub wybierz inny plik.",
-    "quotaError": "Te zakładki zajmują więcej miejsca niż Chrome Sync. Przełącz na tryb Lokalny w Ustawienia → Synchronizuj i spróbuj ponownie.",
+    "quotaError": "Te zakładki zajmują więcej miejsca niż Chrome / Edge Sync. Przełącz na tryb Lokalny w Ustawienia → Synchronizuj i spróbuj ponownie.",
     "unavailable": "Importowanie bezpośrednio z przeglądarki Chrome jest niedostępne. Zamiast tego możesz zaimportować plik zakładek HTML.",
     "chromeButton": "Importuj z Google Chrome",
     "htmlButton": "Zaimportuj plik HTML",
@@ -39,6 +39,11 @@
     "mainFull": "W głównym folderze nie ma wolnego miejsca na te zakładki. Uwolnij jedną komórkę siatki i spróbuj ponownie."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Folder domyślny · Microsoft Edge",
+      "folders": "Wybierz wygląd używany podczas tworzenia nowych folderów. Zapisuj style i używaj ich ponownie podczas konfigurowania folderu domyślnego.",
+      "sync": "Microsoft Edge synchronizuje New DeskTab za pośrednictwem Twojego konta Microsoft. New DeskTab nie obsługuje własnego serwera synchronizacji. Zaloguj się i włącz synchronizację rozszerzeń w swoim profilu Microsoft Edge."
+    },
     "v1_1_2": {
       "title": "Synchronizuj bez przełączania trybów",
       "sync": "Zmiany otrzymane przez Chrome Sync teraz odświeżają otwarte karty New DeskTab bez przełączania na tryb lokalny i powrót do synchronizacji.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Spraw, żeby poczuł się jak ty.",
-        "body": "W Ustawieniach → [[wallpapers|Temat]] wybierz kolor, tło obrazu lub wideo i obróć swoje ulubione tapety. W Ustawieniach → [[sync|Synchronizacja]] zsynchronizuj swoją przestrzeń między urządzeniami, korzystając z konta zalogowanego w profilu Chrome.",
+        "body": "W Ustawieniach → [[wallpapers|Temat]] wybierz kolor, tło obrazu lub wideo i obróć swoje ulubione tapety. W Ustawieniach → [[sync|Synchronizacja]] zsynchronizuj swoją przestrzeń między urządzeniami, korzystając z konta zalogowanego w profilu Google Chrome / Microsoft Edge.",
         "hint": "Dodaj [[clock|zegar]] z + → Widżety. Możesz także dostosować swoje foldery [[appearance|wygląd]]."
       },
       "ready": {
         "title": "Znasz najważniejsze informacje.",
         "body": "Naciśnij [[search|/]], aby znaleźć zakładkę. Użyj strzałek [[history|cofnąć i powtórzyć]], aby odzyskać zmiany; usunięte zakładki trafiają do [[trash|kosz]].",
-        "hint": "Zmiany zapisują się automatycznie. W Ustawieniach wyeksportuj [[backup|kopia zapasowa]] lub włącz opcjonalne Google Chrome [[sync|synchronizacja]]."
+        "hint": "Zmiany zapisują się automatycznie. W Ustawieniach wyeksportuj [[backup|kopia zapasowa]] lub włącz opcjonalne Google Chrome / Microsoft Edge [[sync|synchronizacja]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Elementy zostały przeniesione do wybranego obszaru roboczego"
     },
     "settings": {
+      "folderDefaultSaved": "Wygląd folderu domyślnego został zapisany.",
+      "folderDefaultError": "Nie udało się zapisać wyglądu folderu domyślnego.",
       "saved": "Ustawienia zostały zapisane",
       "bookmarkDefaultSaved": "Domyślny wygląd zakładki został zapisany",
       "bookmarkDefaultError": "Nie można zapisać domyślnego wyglądu zakładki",
@@ -479,6 +486,9 @@
       "cancel": "Odrzucić zmiany w koszu?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Odrzucić zmiany wyglądu folderu domyślnego?"
+      },
       "cancel": "Odrzucić zmiany ustawień?",
       "reset": "Zresetować wszystkie ustawienia? Zakładki nie zostaną usunięte.",
       "deleteAllData": "Usunąć wszystkie lokalne dane NewDeskTab z tego urządzenia? Zakładki, foldery, widżety, ustawienia, elementy kosza, lokalne obrazy i lokalne filmy zostaną trwale usunięte. Dane w chmurze nie ulegną zmianie. Jeśli synchronizacja jest aktywna, to urządzenie najpierw przełączy się na tryb lokalny. Tej akcji nie można cofnąć.",
@@ -777,6 +787,16 @@
       "help": "Pomoc",
       "information": "Informacje"
     },
+    "folder": {
+      "title": "Folder domyślny",
+      "description": "Wybierz wygląd używany podczas tworzenia nowych folderów.",
+      "configure": "Skonfiguruj folder domyślny",
+      "editorTitle": "Wygląd folderu domyślnego",
+      "presets": {
+        "title": "Biblioteka stylów",
+        "description": "Zapisuj style i używaj ich ponownie podczas konfigurowania folderu domyślnego."
+      }
+    },
     "general": {
       "title": "Generał",
       "subtitle": "Ustawienia",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Zsynchronizowane",
         "description": "Dostępne w profilach Google Chrome połączonych z tym samym kontem.",
+        "edgeDescription": "Dostępne w profilach Microsoft Edge połączonych z tym samym kontem.",
+        "unavailableDescription": "Synchronizacja nie jest dostępna w tej przeglądarce.",
         "tooltip": "Informacje o synchronizacji"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome synchronizuje New DeskTab za pośrednictwem Twojego konta Google. New DeskTab nie obsługuje własnego serwera synchronizacji.",
+        "edge": "Microsoft Edge synchronizuje New DeskTab za pośrednictwem Twojego konta Microsoft. New DeskTab nie obsługuje własnego serwera synchronizacji. Zaloguj się i włącz synchronizację rozszerzeń w swoim profilu Microsoft Edge.",
         "brave": "Niedostępne w Brave: może przechowywać New DeskTab danych w chrome.storage.sync, ale obecnie nie propaguje ich między urządzeniami.",
-        "unsupported": "Zsynchronizowana pamięć jest obecnie dostępna tylko w Google Chrome. Inne przeglądarki pozostają wyłączone do czasu sprawdzenia obsługi różnych urządzeń."
+        "unsupported": "Synchronizacja nie jest dostępna w tej przeglądarce."
       },
       "existingNotice": "Zaakceptowanie przejścia na opcję Synchronizowane powoduje załadowanie wszelkich zsynchronizowanych danych, które już istnieją.",
       "deleteData": "Usuń zsynchronizowane dane",

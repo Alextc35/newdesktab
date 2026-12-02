@@ -329,7 +329,7 @@
         "Otevřete podsložky a pro návrat použijte Zpět nebo drobenku. V režimu úprav seznamu vyberte řádek a použijte Posuňte se nahoru nebo Posuňte se dolů; Alt + ↑ / ↓ také přesune vybraný řádek.",
         "Ovládací prvky pro úpravy, odstranění a přesunutí se zobrazí napravo od každého řádku seznamu. Klepněte na název složky, chcete-li ji přejmenovat, nebo na její ovládací prvek vzhledu, chcete-li změnit její styl."
       ],
-      "note": "Složky nemají pevný limit počtu položek. Pořadí záložek a podsložek se uloží společně. Přesouvání, duplikování, mazání nebo obnovování složky zahrnuje její úplný podstrom; zkontrolovat potvrzení o smazání.",
+      "note": "Složky nemají pevný limit počtu položek. Pořadí záložek a podsložek se uloží společně. Přesouvání, duplikování, mazání nebo obnovování složky zahrnuje její úplný podstrom; zkontrolovat potvrzení o smazání. Výchozí složka: Nastavení → Záložky → Nakonfigurovat výchozí složku.",
       "tip": "Velké složky obsahují vyhledávání a stránky 54 položek. V režimu úprav seznamu vyberte řádek a použijte Posuňte se nahoru nebo Posuňte se dolů, nebo stiskněte Alt + ↑ / ↓ na vybraném řádku."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Jak mohu znovu použít styl, který se mi líbí?",
       "searchTerms": "uložit styl; znovu použít vzhled; výchozí styly; přednastavená knihovna; aplikovat styl",
       "title": "Znovu použít vzhledy",
-      "summary": "Uložte si pohled a použijte jej na jiné záložky.",
+      "summary": "Ukládejte styly záložek a složek a používejte je znovu.",
       "steps": [
         "Otevřete knihovnu editora a vyberte vzhled z dostupné kolekce.",
         "Uložte si vlastní vzhled jako předvolbu, abyste mohli znovu použít jeho barvy, text a ikonu bez kopírování názvu nebo adresy záložky.",
-        "V Nastavení → Záložky nakonfigurujte výchozí vzhled nových záložek. Lišta výběru ji může použít na kompatibilní položky."
+        "V Nastavení → Záložky zvolte „Nakonfigurujte výchozí záložku“ nebo „Nakonfigurovat výchozí složku“ a nastavte vzhled nových položek. Každá možnost má vlastní knihovnu stylů."
       ],
-      "note": "Předvolba mění vzhled, nikoli identitu, cíl nebo pozici záložky.",
+      "note": "Předvolby mění pouze vzhled. Názvy, adresy, obsah složek a pozice v mřížce zůstávají beze změny.",
       "tip": "Uložte si vzhled, který se vám líbí, do knihovny vzhledů. Znovu jej použijte na jiných kartách, aniž byste změnili jejich jména nebo adresy."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Jak mohu využít stejný prostor na jiném počítači?",
-      "searchTerms": "jiný počítač; synchronizovat zařízení; synchronizace; mrak; místní synchronizace; zastavit synchronizaci; zakázat synchronizaci; místní režim",
+      "searchTerms": "jiný počítač; synchronizovat zařízení; synchronizace; mrak; místní synchronizace; zastavit synchronizaci; zakázat synchronizaci; místní režim; Google Chrome; Microsoft Edge",
       "title": "Synchronizujte mezi zařízeními",
       "summary": "Sdílejte svůj prostor pomocí synchronizace prohlížeče.",
       "steps": [
-        "Přihlaste se a povolte synchronizaci rozšíření ve svém profilu Google Chrome.",
+        "Přihlaste se a povolte synchronizaci rozšíření ve svém profilu Google Chrome / Microsoft Edge.",
         "V Nastavení → Synchronizace vyberte Synchronizováno a potvrďte potvrzení. Přepnutí se projeví okamžitě: načtou se stávající synchronizované záložky a nastavení nebo se synchronizují vaše uložená místní data, pokud žádná neexistují.",
-        "Použijte stejný profil Google Chrome a rozšíření ID na druhém zařízení. Zkontrolujte stav synchronizace a dostupné místo na panelu. Před odinstalací si ponechte samostatnou plnou zálohu."
+        "Použijte stejný profil Google Chrome / Microsoft Edge a rozšíření ID na druhém zařízení. Zkontrolujte stav synchronizace a dostupné místo na panelu. Před odinstalací si ponechte samostatnou plnou zálohu. Chrome a Edge se synchronizují odděleně; na všech zařízeních používejte stejný prohlížeč a účet."
       ],
       "note": "Ke každému zařízení patří místní soubory, koš a denní tipy. Synchronizace má limity úložiště; použijte alternativní adresy URL pro místní obrázky a videa. Volba Místní také požádá o potvrzení a projeví se okamžitě, přičemž synchronizovaná data zůstanou uložena.",
       "tip": "Synchronizace sdílí váš prostor mezi zařízeními, ale místní soubory potřebují alternativní adresu URL. Viz Nastavení → Synchronizace."

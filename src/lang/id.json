@@ -13,7 +13,7 @@
     "success": "{{count}} bookmark dan {{folders}} folder diimpor.",
     "empty": "Tidak ada bookmark yang ditemukan untuk diimpor.",
     "error": "Tidak dapat mengimpor bookmark Anda. Coba lagi atau pilih file lain.",
-    "quotaError": "Bookmark ini melebihi penyimpanan Chrome Sync. Beralih ke mode Lokal di Pengaturan → Sinkronisasi, lalu coba lagi.",
+    "quotaError": "Bookmark ini melebihi penyimpanan Chrome / Edge Sync. Beralih ke mode Lokal di Pengaturan → Sinkronisasi, lalu coba lagi.",
     "unavailable": "Mengimpor langsung dari Chrome tidak tersedia. Anda dapat mengimpor file bookmark HTML sebagai gantinya.",
     "chromeButton": "Impor dari Google Chrome",
     "htmlButton": "Impor berkas HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Main tidak memiliki ruang kosong untuk bookmark ini. Bebaskan satu sel kisi dan coba lagi."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Map default · Microsoft Edge",
+      "folders": "Pilih tampilan yang digunakan saat membuat map baru. Simpan gaya dan gunakan kembali saat menyiapkan map default.",
+      "sync": "Microsoft Edge menyinkronkan New DeskTab melalui Akun Microsoft Anda. New DeskTab tidak menjalankan server sinkronisasinya sendiri. Masuk dan aktifkan sinkronisasi ekstensi di profil Microsoft Edge Anda."
+    },
     "v1_1_2": {
       "title": "Sinkronisasi tanpa berpindah mode",
       "sync": "Perubahan yang diterima melalui Chrome Sync kini menyegarkan tab New DeskTab yang terbuka tanpa beralih ke Lokal dan kembali ke Sinkronisasi.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Buatlah itu terasa seperti Anda.",
-        "body": "Di Pengaturan → [[wallpapers|Tema]], pilih warna, gambar, atau latar belakang video dan putar wallpaper favorit Anda. Di Pengaturan → [[sync|Sinkronisasi]], sinkronkan ruang Anda di seluruh perangkat menggunakan akun yang masuk ke profil Chrome Anda.",
+        "body": "Di Pengaturan → [[wallpapers|Tema]], pilih warna, gambar, atau latar belakang video dan putar wallpaper favorit Anda. Di Pengaturan → [[sync|Sinkronisasi]], sinkronkan ruang Anda di seluruh perangkat menggunakan akun yang masuk ke profil Google Chrome / Microsoft Edge Anda.",
         "hint": "Tambahkan [[clock|jam]] dari + → Widget. Anda juga dapat menyesuaikan [[appearance|penampilan]] folder Anda."
       },
       "ready": {
         "title": "Anda tahu hal-hal penting.",
         "body": "Tekan [[search|/]] untuk menemukan bookmark. Gunakan panah [[history|batalkan dan ulangi]] untuk memulihkan perubahan; bookmark yang dihapus, buka [[trash|tempat sampah daur ulang]].",
-        "hint": "Perubahan disimpan secara otomatis. Di Pengaturan, ekspor [[backup|cadangan]] atau aktifkan Google Chrome [[sync|sinkronisasi]] opsional."
+        "hint": "Perubahan disimpan secara otomatis. Di Pengaturan, ekspor [[backup|cadangan]] atau aktifkan Google Chrome / Microsoft Edge [[sync|sinkronisasi]] opsional."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Item dipindahkan ke ruang kerja yang dipilih"
     },
     "settings": {
+      "folderDefaultSaved": "Tampilan map default disimpan.",
+      "folderDefaultError": "Tidak dapat menyimpan tampilan map default.",
       "saved": "Pengaturan disimpan",
       "bookmarkDefaultSaved": "Tampilan bookmark default disimpan",
       "bookmarkDefaultError": "Tidak dapat menyimpan tampilan bookmark default",
@@ -479,6 +486,9 @@
       "cancel": "Buang perubahan di keranjang sampah?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Buang perubahan pada tampilan map default?"
+      },
       "cancel": "Hapus perubahan setelan?",
       "reset": "Reset semua pengaturan? Bookmark tidak akan dihapus.",
       "deleteAllData": "Hapus semua data NewDeskTab lokal dari perangkat ini? Bookmark, folder, widget, pengaturan, item keranjang sampah, gambar lokal, dan video lokal akan dihapus secara permanen. Data cloud tidak akan diubah. Jika Sinkronisasi aktif, perangkat ini akan beralih ke Lokal terlebih dahulu. Tindakan ini tidak dapat dibatalkan.",
@@ -777,6 +787,16 @@
       "help": "Bantuan",
       "information": "Informasi"
     },
+    "folder": {
+      "title": "Map default",
+      "description": "Pilih tampilan yang digunakan saat membuat map baru.",
+      "configure": "Konfigurasikan map default",
+      "editorTitle": "Tampilan map default",
+      "presets": {
+        "title": "Perpustakaan gaya",
+        "description": "Simpan gaya dan gunakan kembali saat menyiapkan map default."
+      }
+    },
     "general": {
       "title": "Umum",
       "subtitle": "Pengaturan",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Disinkronkan",
         "description": "Tersedia di profil Google Chrome yang terhubung ke akun yang sama.",
+        "edgeDescription": "Tersedia di profil Microsoft Edge yang terhubung ke akun yang sama.",
+        "unavailableDescription": "Sinkronisasi tidak tersedia di browser ini.",
         "tooltip": "Informasi sinkronisasi"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome menyinkronkan New DeskTab melalui Akun Google Anda. New DeskTab tidak menjalankan server sinkronisasinya sendiri.",
+        "edge": "Microsoft Edge menyinkronkan New DeskTab melalui Akun Microsoft Anda. New DeskTab tidak menjalankan server sinkronisasinya sendiri. Masuk dan aktifkan sinkronisasi ekstensi di profil Microsoft Edge Anda.",
         "brave": "Tidak tersedia di Brave: dapat menyimpan data New DeskTab di chrome.storage.sync, tetapi saat ini tidak menyebarkannya antar perangkat.",
-        "unsupported": "Penyimpanan yang disinkronkan hanya tersedia di Google Chrome untuk saat ini. Browser lain tetap dinonaktifkan hingga dukungan lintas perangkat diverifikasi."
+        "unsupported": "Sinkronisasi tidak tersedia di browser ini."
       },
       "existingNotice": "Menerima peralihan ke Tersinkron akan memuat semua data tersinkronisasi yang sudah ada.",
       "deleteData": "Hapus data yang disinkronkan",

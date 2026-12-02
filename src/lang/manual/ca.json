@@ -329,7 +329,7 @@
         "Obriu les subcarpetes i utilitzeu Enrere o la ruta de navegació per tornar. En el mode d'edició de llista, seleccioneu una fila i utilitzeu Mou cap amunt o Mou cap avall; Alt + ↑ / ↓ també mou la fila enfocada.",
         "Els controls d'edició, supressió i desplaçament apareixen a la dreta de cada fila de la llista. Feu clic al nom de la carpeta per canviar-ne el nom o al seu control d'aparença per canviar-ne l'estil."
       ],
-      "note": "Les carpetes no tenen un límit fix de recompte d'elements. L'ordre de les adreces d'interès i de les subcarpetes es desa junts. Moure, duplicar, suprimir o restaurar una carpeta inclou el seu subarbre complet; revisa les confirmacions d'eliminació.",
+      "note": "Les carpetes no tenen un límit fix de recompte d'elements. L'ordre de les adreces d'interès i de les subcarpetes es desa junts. Moure, duplicar, suprimir o restaurar una carpeta inclou el seu subarbre complet; revisa les confirmacions d'eliminació. Carpeta per defecte: Configuració → Adreces d'interès → Configura la carpeta per defecte.",
       "tip": "Les carpetes grans tenen cerca i pàgines de 54 elements. En el mode d'edició de llista, seleccioneu una fila i feu servir Mou cap amunt o Mou cap avall, o premeu Alt + ↑ / ↓ a la fila enfocada."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Com puc reutilitzar un estil que m'agrada?",
       "searchTerms": "guardar estil; aspecte de reutilització; estils per defecte; biblioteca preestablerta; aplicar l'estil",
       "title": "Reutilitza les aparences",
-      "summary": "Deseu un cop d'ull i apliqueu-lo a altres adreces d'interès.",
+      "summary": "Desa estils de marcadors i carpetes i reutilitza'ls.",
       "steps": [
         "Obriu la biblioteca de l'editor per triar un aspecte de la col·lecció disponible.",
         "Desa una aparença personalitzada com a valor predefinit per reutilitzar-ne els colors, el text i la icona sense copiar el nom o l'adreça del marcador.",
-        "A Configuració → Adreces d'interès configureu l'aspecte predeterminat per a les adreces d'interès noves. La barra de selecció la pot aplicar als elements compatibles."
+        "A Configuració → Adreces d'interès, fes servir «Configura el marcador predeterminat» o «Configura la carpeta per defecte» per definir l'aspecte dels elements nous. Cadascun té la seva pròpia biblioteca d'estils."
       ],
-      "note": "Un valor predefinit canvia l'aspecte, no la identitat, la destinació o la posició del marcador.",
+      "note": "Els estils només canvien l'aspecte. Els noms, les adreces, el contingut de les carpetes i les posicions a la graella es conserven.",
       "tip": "Deseu un aspecte que us agradi a la biblioteca d'aparences. Reutilitza'l en altres targetes sense canviar-ne el nom o l'adreça."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Com puc utilitzar el mateix espai en un altre ordinador?",
-      "searchTerms": "un altre ordinador; sincronitzar dispositius; sincronització; núvol; sincronització local; aturar la sincronització; desactivar la sincronització; manera local",
+      "searchTerms": "un altre ordinador; sincronitzar dispositius; sincronització; núvol; sincronització local; aturar la sincronització; desactivar la sincronització; manera local; Google Chrome; Microsoft Edge",
       "title": "Sincronitza entre dispositius",
       "summary": "Comparteix el teu espai mitjançant la sincronització del navegador.",
       "steps": [
-        "Inicieu la sessió i activeu la sincronització d'extensions al vostre perfil Google Chrome.",
+        "Inicieu la sessió i activeu la sincronització d'extensions al vostre perfil Google Chrome / Microsoft Edge.",
         "A Configuració → Sincronització, trieu Sincronitzat i accepteu la confirmació. El canvi té efecte immediatament: es carreguen les adreces d'interès i la configuració sincronitzades existents, o les dades locals desades es sincronitzen si no n'hi ha cap.",
-        "Utilitzeu el mateix perfil Google Chrome i l'extensió ID a l'altre dispositiu. Comproveu l'estat de sincronització i l'espai disponible al panell. Manteniu una còpia de seguretat completa per separat abans de desinstal·lar."
+        "Utilitzeu el mateix perfil Google Chrome / Microsoft Edge i l'extensió ID a l'altre dispositiu. Comproveu l'estat de sincronització i l'espai disponible al panell. Manteniu una còpia de seguretat completa per separat abans de desinstal·lar. Chrome i Edge se sincronitzen per separat; utilitza el mateix navegador i compte en tots els dispositius."
       ],
       "note": "Els fitxers locals, la paperera de reciclatge i els consells diaris pertanyen a cada dispositiu. La sincronització té límits d'emmagatzematge; utilitzeu URL alternatius per a imatges i vídeos locals. Si escolliu Local també es demana confirmació i té efecte immediatament, mantenint les dades sincronitzades emmagatzemades.",
       "tip": "La sincronització comparteix el vostre espai entre dispositius, però els fitxers locals necessiten un URL alternatiu. Vegeu Configuració → Sincronització."

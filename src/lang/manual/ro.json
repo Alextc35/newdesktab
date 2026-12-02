@@ -329,7 +329,7 @@
         "Deschideți subfolderele și folosiți Înapoi sau breadcrumb pentru a reveni. În modul de editare a listei, selectați un rând și utilizați Mișcă-te în sus sau Deplasați-vă în jos; Alt + ↑ / ↓ mută și rândul focalizat.",
         "Comenzile de editare, ștergere și mutare apar în partea dreaptă a fiecărui rând de listă. Faceți clic pe numele folderului pentru a-l redenumi sau pe controlul aspectului său pentru a-i schimba stilul."
       ],
-      "note": "Dosarele nu au o limită fixă de număr de articole. Ordinea marcajelor și a subdosarelor sunt salvate împreună. Mutarea, duplicarea, ștergerea sau restaurarea unui folder include subarborele complet al acestuia; examinați confirmările de ștergere.",
+      "note": "Dosarele nu au o limită fixă de număr de articole. Ordinea marcajelor și a subdosarelor sunt salvate împreună. Mutarea, duplicarea, ștergerea sau restaurarea unui folder include subarborele complet al acestuia; examinați confirmările de ștergere. Folder implicit: Setări → Marcaje → Configurați folderul implicit.",
       "tip": "Dosarele mari au căutare și pagini cu 54 elemente. În modul de editare a listei, selectați un rând și utilizați Mișcă-te în sus sau Deplasați-vă în jos sau apăsați Alt + ↑ / ↓ pe rândul focalizat."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Cum pot reutiliza un stil care îmi place?",
       "searchTerms": "salvați stilul; aspect de reutilizare; stiluri implicite; biblioteca presetată; aplica stilul",
       "title": "Reutilizați aparențe",
-      "summary": "Salvați o privire și aplicați-o altor marcaje.",
+      "summary": "Salvați stilurile marcajelor și folderelor și reutilizați-le.",
       "steps": [
         "Deschideți Biblioteca editorului pentru a alege un aspect din colecția disponibilă.",
         "Salvați un aspect personalizat ca presetare pentru a-i reutiliza culorile, textul și pictograma fără a copia numele sau adresa marcajului.",
-        "În Setări → Marcaje configurați aspectul implicit pentru marcajele noi. Bara de selecție o poate aplica articolelor compatibile."
+        "În Setări → Marcaje, folosiți „Configurați marcajul implicit” sau „Configurați folderul implicit” pentru a alege aspectul elementelor noi. Fiecare are propria bibliotecă de stiluri."
       ],
-      "note": "O presetare schimbă aspectul, nu identitatea, destinația sau poziția marcajului.",
+      "note": "Presetările modifică doar aspectul. Numele, adresele, conținutul folderelor și pozițiile din grilă rămân neschimbate.",
       "tip": "Salvați un aspect care vă place în biblioteca de aspect. Reutilizați-l pe alte carduri fără a le schimba numele sau adresele."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Cum folosesc același spațiu pe alt computer?",
-      "searchTerms": "alt computer; sincronizarea dispozitivelor; sincronizare; nor; sincronizare locală; opriți sincronizarea; dezactivați sincronizarea; modul local",
+      "searchTerms": "alt computer; sincronizarea dispozitivelor; sincronizare; nor; sincronizare locală; opriți sincronizarea; dezactivați sincronizarea; modul local; Google Chrome; Microsoft Edge",
       "title": "Sincronizați între dispozitive",
       "summary": "Partajați spațiul dvs. utilizând sincronizarea browserului.",
       "steps": [
-        "Conectați-vă și activați sincronizarea extensiilor în profilul dvs. Google Chrome.",
+        "Conectați-vă și activați sincronizarea extensiilor în profilul dvs. Google Chrome / Microsoft Edge.",
         "În Setări → Sincronizare, alegeți Sincronizat și acceptați confirmarea. Comutarea are efect imediat: marcajele și setările sincronizate existente sunt încărcate sau datele dvs. locale salvate sunt sincronizate dacă nu există.",
-        "Utilizați același profil Google Chrome și extensia ID pe celălalt dispozitiv. Verificați starea sincronizării și spațiul disponibil în panou. Păstrați o copie de rezervă completă separată înainte de dezinstalare."
+        "Utilizați același profil Google Chrome / Microsoft Edge și extensia ID pe celălalt dispozitiv. Verificați starea sincronizării și spațiul disponibil în panou. Păstrați o copie de rezervă completă separată înainte de dezinstalare. Chrome și Edge se sincronizează separat; utilizați același browser și același cont pe toate dispozitivele."
       ],
       "note": "Fișierele locale, coșul de reciclare și sfaturile zilnice aparțin fiecărui dispozitiv. Sincronizarea are limite de stocare; utilizați adrese URL alternative pentru imagini și videoclipuri locale. Alegerea locală cere și confirmare și intră în vigoare imediat, păstrând datele sincronizate stocate.",
       "tip": "Sincronizarea vă împarte spațiul pe dispozitive, dar fișierele locale au nevoie de o adresă URL alternativă. Consultați Setări → Sincronizare."

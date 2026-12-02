@@ -152,7 +152,8 @@ export function prepareBrowserBookmarkImport(tree, data, {
       } else if (Array.isArray(node.children)) {
         sourceFolders.push({ id, parentId, positionIndex });
         if (!existingIds.has(id)) {
-          folders.push(makeFolder(id, name || 'Folder', parentId, positionIndex, workspaceId, createdAt));
+          folders.push(makeFolder(id, name || 'Folder', parentId, positionIndex, workspaceId, createdAt,
+            data.settings.folderDefault));
           existingIds.add(id);
         }
         stack.push({ children: node.children, parentId: id, path: nodePath });
@@ -287,7 +288,8 @@ export function prepareBrowserBookmarkImport(tree, data, {
     if (!wrapperPosition) throw importError('MAIN_WORKSPACE_FULL');
     // A legacy wrapper containing personal additions stays untouched in its old
     // workspace; a separate overflow folder receives newly imported roots.
-    const wrapper = { ...(oldWrapper ?? makeFolder(overflowId, workspaceName, null, 0, workspaceId, now)),
+    const wrapper = { ...(oldWrapper ?? makeFolder(overflowId, workspaceName, null, 0, workspaceId, now,
+      data.settings.folderDefault)),
       ...wrapperPosition, groupId: null, parentId: null };
     if (retainedWrapper) combinedFolders = combinedFolders.map(folder => folder.id === wrapper.id ? wrapper : folder);
     else combinedFolders.push(wrapper);
@@ -326,9 +328,9 @@ export function prepareBrowserBookmarkImport(tree, data, {
   };
 }
 
-function makeFolder(id, name, parentId, index, groupId, now) {
+function makeFolder(id, name, parentId, index, groupId, now, preset) {
   return {
-    ...normalizeFolderStyle({ noOuterBackground: true }), id, name, parentId, groupId,
+    ...normalizeFolderStyle({ noOuterBackground: true, ...preset }), id, name, parentId, groupId,
     gx: index % IMPORT_COLUMNS, gy: Math.floor(index / IMPORT_COLUMNS), w: 1, h: 1,
     createdAt: now, updatedAt: now
   };

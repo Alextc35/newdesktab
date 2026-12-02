@@ -13,7 +13,7 @@
     "success": "{{count}} bookmark at {{folders}} folder ang na-import.",
     "empty": "Walang nakitang mga bookmark upang mag-import.",
     "error": "Hindi ma-import ang iyong mga bookmark. Subukang muli o pumili ng isa pang file.",
-    "quotaError": "Ang mga bookmark na ito ay lumampas sa Chrome Sync storage. Lumipat sa Lokal mode sa Mga setting → I-sync, pagkatapos ay subukang muli.",
+    "quotaError": "Ang mga bookmark na ito ay lumampas sa Chrome / Edge Sync storage. Lumipat sa Lokal mode sa Mga setting → I-sync, pagkatapos ay subukang muli.",
     "unavailable": "Hindi available ang direktang pag-import mula sa Chrome. Maaari kang mag-import ng HTML bookmark file sa halip.",
     "chromeButton": "Mag-import mula sa Google Chrome",
     "htmlButton": "Mag-import ng HTML file",
@@ -39,6 +39,11 @@
     "mainFull": "Ang Main ay walang libreng espasyo para sa mga bookmark na ito. Magbakante ng isang grid cell at subukang muli."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Default na folder · Microsoft Edge",
+      "folders": "Piliin ang hitsurang gagamitin sa paggawa ng mga bagong folder. I-save ang mga istilo at muling gamitin ang mga ito kapag nagse-set up ng default na folder.",
+      "sync": "Sini-sync ng Microsoft Edge ang New DeskTab sa pamamagitan ng iyong Microsoft Account. New DeskTab ay hindi nagpapatakbo ng sarili nitong sync server. Mag-sign in at paganahin ang pag-synchronize ng extension sa iyong Microsoft Edge profile."
+    },
     "v1_1_2": {
       "title": "Mag-sync nang hindi lumilipat ng mga mode",
       "sync": "Ang mga pagbabagong natanggap sa pamamagitan ng Chrome Sync ay nagre-refresh na ngayon sa bukas na New DeskTab na mga tab nang hindi lumilipat sa Lokal at bumalik sa Sync.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Iparamdam mo sa iyo.",
-        "body": "Sa Mga Setting → [[wallpapers|Tema]], pumili ng kulay, larawan o background ng video at i-rotate ang iyong mga paboritong wallpaper. Sa Mga Setting → [[sync|Pag-synchronize]], i-sync ang iyong espasyo sa mga device gamit ang account na naka-sign in sa iyong profile sa Chrome.",
+        "body": "Sa Mga Setting → [[wallpapers|Tema]], pumili ng kulay, larawan o background ng video at i-rotate ang iyong mga paboritong wallpaper. Sa Mga Setting → [[sync|Pag-synchronize]], i-sync ang iyong espasyo sa mga device gamit ang account na naka-sign in sa iyong profile sa Google Chrome / Microsoft Edge.",
         "hint": "Magdagdag ng [[clock|orasan]] mula sa + → Mga Widget. Maaari mo ring i-customize ang [[appearance|hitsura]] ng iyong mga folder."
       },
       "ready": {
         "title": "Alam mo ang mga mahahalaga.",
         "body": "Pindutin ang [[search|/]] para maghanap ng bookmark. Gamitin ang [[history|i-undo at gawing muli]] na mga arrow upang mabawi ang mga pagbabago; ang mga tinanggal na bookmark ay mapupunta sa [[trash|recycle bin]].",
-        "hint": "Awtomatikong nai-save ang mga pagbabago. Sa Mga Setting, mag-export ng [[backup|backup]] o paganahin ang opsyonal na Google Chrome [[sync|pag-synchronize]]."
+        "hint": "Awtomatikong nai-save ang mga pagbabago. Sa Mga Setting, mag-export ng [[backup|backup]] o paganahin ang opsyonal na Google Chrome / Microsoft Edge [[sync|pag-synchronize]]."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Inilipat ang mga item sa napiling workspace"
     },
     "settings": {
+      "folderDefaultSaved": "Na-save ang hitsura ng default na folder.",
+      "folderDefaultError": "Hindi ma-save ang hitsura ng default na folder.",
       "saved": "Na-save ang mga setting",
       "bookmarkDefaultSaved": "Na-save ang default na hitsura ng bookmark",
       "bookmarkDefaultError": "Hindi ma-save ang default na hitsura ng bookmark",
@@ -479,6 +486,9 @@
       "cancel": "Itapon ang mga pagbabago sa recycle bin?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Itapon ang mga pagbabago sa hitsura ng default na folder?"
+      },
       "cancel": "Itapon ang mga pagbabago sa mga setting?",
       "reset": "I-reset ang lahat ng mga setting? Ang mga bookmark ay hindi tatanggalin.",
       "deleteAllData": "Tanggalin ang lahat ng lokal na NewDeskTab data mula sa device na ito? Ang mga bookmark, folder, widget, setting, recycle-bin item, lokal na larawan at lokal na video ay permanenteng tatanggalin. Hindi mababago ang data ng cloud. Kung aktibo ang I-sync, lilipat muna ang device na ito sa Lokal. Ang pagkilos na ito ay hindi maaaring i-undo.",
@@ -777,6 +787,16 @@
       "help": "Tulong",
       "information": "Impormasyon"
     },
+    "folder": {
+      "title": "Default na folder",
+      "description": "Piliin ang hitsurang gagamitin sa paggawa ng mga bagong folder.",
+      "configure": "I-configure ang default na folder",
+      "editorTitle": "Hitsura ng default na folder",
+      "presets": {
+        "title": "Style library",
+        "description": "I-save ang mga istilo at muling gamitin ang mga ito kapag nagse-set up ng default na folder."
+      }
+    },
     "general": {
       "title": "Heneral",
       "subtitle": "Mga setting",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "Naka-sync",
         "description": "Available sa Google Chrome profile na konektado sa parehong account.",
+        "edgeDescription": "Available sa Microsoft Edge profile na konektado sa parehong account.",
+        "unavailableDescription": "Hindi available ang pag-synchronize sa browser na ito.",
         "tooltip": "Impormasyon sa pag-synchronize"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Sini-sync ng Google Chrome ang New DeskTab sa pamamagitan ng iyong Google Account. New DeskTab ay hindi nagpapatakbo ng sarili nitong sync server.",
+        "edge": "Sini-sync ng Microsoft Edge ang New DeskTab sa pamamagitan ng iyong Microsoft Account. New DeskTab ay hindi nagpapatakbo ng sarili nitong sync server. Mag-sign in at paganahin ang pag-synchronize ng extension sa iyong Microsoft Edge profile.",
         "brave": "Hindi available sa Brave: maaari itong mag-imbak ng New DeskTab data sa chrome.storage.sync, ngunit sa kasalukuyan ay hindi ito pinapalaganap sa pagitan ng mga device.",
-        "unsupported": "Available lang ang naka-sync na storage sa Google Chrome sa ngayon. Nananatiling hindi pinagana ang iba pang mga browser hanggang sa ma-verify ang cross-device na suporta."
+        "unsupported": "Hindi available ang pag-synchronize sa browser na ito."
       },
       "existingNotice": "Ang pagtanggap sa paglipat sa Naka-sync ay naglo-load ng anumang naka-synchronize na data na mayroon na.",
       "deleteData": "Tanggalin ang naka-sync na data",

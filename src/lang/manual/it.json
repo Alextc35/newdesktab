@@ -329,7 +329,7 @@
         "Apri le sottocartelle e utilizza Indietro o il breadcrumb per tornare. Nella modalità di modifica elenco, seleziona una riga e utilizza Vai su o Spostati giù; Alt + ↑ / ↓ sposta anche la riga focalizzata.",
         "I controlli di modifica, eliminazione e spostamento vengono visualizzati a destra di ciascuna riga dell'elenco. Fare clic sul nome della cartella per rinominarla o sul controllo dell'aspetto per modificarne lo stile."
       ],
-      "note": "Le cartelle non hanno un limite fisso di conteggio degli elementi. L'ordine dei segnalibri e delle sottocartelle viene salvato insieme. Lo spostamento, la duplicazione, l'eliminazione o il ripristino di una cartella include il suo sottoalbero completo; rivedere le conferme di eliminazione.",
+      "note": "Le cartelle non hanno un limite fisso di conteggio degli elementi. L'ordine dei segnalibri e delle sottocartelle viene salvato insieme. Lo spostamento, la duplicazione, l'eliminazione o il ripristino di una cartella include il suo sottoalbero completo; rivedere le conferme di eliminazione. Cartella predefinita: Impostazioni → Segnalibri → Configura la cartella predefinita.",
       "tip": "Le cartelle di grandi dimensioni contengono pagine di ricerca e di 54 elementi. Nella modalità di modifica elenco, seleziona una riga e utilizza Vai su o Spostati giù oppure premi Alt + ↑ / ↓ sulla riga evidenziata."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Come riutilizzo uno stile che mi piace?",
       "searchTerms": "salva stile; riutilizzare l'aspetto; stili predefiniti; libreria preimpostata; applicare lo stile",
       "title": "Riutilizzare le apparenze",
-      "summary": "Salva uno sguardo e applicalo ad altri segnalibri.",
+      "summary": "Salva gli stili di segnalibri e cartelle e riutilizzali.",
       "steps": [
         "Apri la Libreria dell'editor per scegliere un look dalla raccolta disponibile.",
         "Salva un aspetto personalizzato come preimpostazione per riutilizzarne i colori, il testo e l'icona senza copiare il nome o l'indirizzo del segnalibro.",
-        "In Impostazioni → Segnalibri configura l'aspetto predefinito per i nuovi segnalibri. La barra di selezione può applicarlo agli articoli compatibili."
+        "In Impostazioni → Segnalibri, usa «Configura il segnalibro predefinito» o «Configura la cartella predefinita» per scegliere l'aspetto dei nuovi elementi. Ognuno ha la propria libreria di stili."
       ],
-      "note": "Una preimpostazione cambia l'aspetto, non l'identità, la destinazione o la posizione del segnalibro.",
+      "note": "I preset cambiano solo l'aspetto. Nomi, indirizzi, contenuti delle cartelle e posizioni sulla griglia restano invariati.",
       "tip": "Salva l'aspetto che ti piace nella libreria degli aspetti. Riutilizzalo su altre carte senza cambiarne i nomi o gli indirizzi."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Come posso utilizzare lo stesso spazio su un altro computer?",
-      "searchTerms": "un altro computer; sincronizzare i dispositivi; sincronizzazione; nuvola; sincronizzazione locale; interrompere la sincronizzazione; disabilitare la sincronizzazione; modalità locale",
+      "searchTerms": "un altro computer; sincronizzare i dispositivi; sincronizzazione; nuvola; sincronizzazione locale; interrompere la sincronizzazione; disabilitare la sincronizzazione; modalità locale; Google Chrome; Microsoft Edge",
       "title": "Sincronizza tra dispositivi",
       "summary": "Condividi il tuo spazio utilizzando la sincronizzazione del browser.",
       "steps": [
-        "Accedi e attiva la sincronizzazione delle estensioni nel tuo profilo Google Chrome.",
+        "Accedi e attiva la sincronizzazione delle estensioni nel tuo profilo Google Chrome / Microsoft Edge.",
         "In Impostazioni → Sincronizzazione scegli Sincronizzato e accetta la conferma. Il passaggio ha effetto immediato: i segnalibri e le impostazioni sincronizzati esistenti vengono caricati oppure i dati locali salvati vengono sincronizzati se non ne esistono.",
-        "Utilizza lo stesso profilo Google Chrome e l'estensione ID sull'altro dispositivo. Controlla lo stato della sincronizzazione e lo spazio disponibile nel pannello. Conservare un backup completo separato prima della disinstallazione."
+        "Utilizza lo stesso profilo Google Chrome / Microsoft Edge e l'estensione ID sull'altro dispositivo. Controlla lo stato della sincronizzazione e lo spazio disponibile nel pannello. Conservare un backup completo separato prima della disinstallazione. Chrome ed Edge si sincronizzano separatamente; usa lo stesso browser e lo stesso account su tutti i dispositivi."
       ],
       "note": "I file locali, il cestino e i suggerimenti giornalieri appartengono a ciascun dispositivo. La sincronizzazione ha limiti di archiviazione; utilizzare URL alternativi per immagini e video locali. Anche la scelta Locale richiede conferma ed ha effetto immediato, mantenendo memorizzati i dati sincronizzati.",
       "tip": "La sincronizzazione condivide il tuo spazio su più dispositivi, ma i file locali necessitano di un URL alternativo. Vedi Impostazioni → Sincronizzazione."

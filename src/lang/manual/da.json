@@ -329,7 +329,7 @@
         "Åbn undermapper og brug Tilbage eller brødkrumme for at vende tilbage. I listeredigeringstilstand skal du vælge en række og bruge Flyt op eller Flyt ned; Alt + ↑ / ↓ flytter også den fokuserede række.",
         "Kontrolelementer til redigering, sletning og flytning vises til højre for hver listerække. Klik på mappenavnet for at omdøbe den eller dens udseendekontrol for at ændre dens stil."
       ],
-      "note": "Mapper har ingen fast vareantal grænse. Bogmærke- og undermapperækkefølgen gemmes sammen. Flytning, duplikering, sletning eller gendannelse af en mappe inkluderer dens komplette undertræ; gennemgå slettebekræftelser.",
+      "note": "Mapper har ingen fast vareantal grænse. Bogmærke- og undermapperækkefølgen gemmes sammen. Flytning, duplikering, sletning eller gendannelse af en mappe inkluderer dens komplette undertræ; gennemgå slettebekræftelser. Standardmappe: Indstillinger → Bogmærker → Konfigurer standardmappe.",
       "tip": "Store mapper har søgning og sider med 54 elementer. I listeredigeringstilstand skal du vælge en række og bruge Flyt op eller Flyt ned, eller trykke på Alt + ↑ / ↓ på den fokuserede række."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Hvordan genbruger jeg en stil, jeg kan lide?",
       "searchTerms": "gem stil; genbrug udseende; standard stilarter; forudindstillet bibliotek; anvende stil",
       "title": "Genbrug udseende",
-      "summary": "Gem et look og anvend det på andre bogmærker.",
+      "summary": "Gem stilarter til bogmærker og mapper, og genbrug dem.",
       "steps": [
         "Åbn editorens bibliotek for at vælge et look fra den tilgængelige samling.",
         "Gem et brugerdefineret udseende som en forudindstilling for at genbruge dets farver, tekst og ikon uden at kopiere bogmærkets navn eller adresse.",
-        "I Indstillinger → Bogmærker, konfigurer standardudseendet for nye bogmærker. Markeringslinjen kan anvende den på kompatible elementer."
+        "I Indstillinger → Bogmærker skal du bruge „Konfigurer standardbogmærke“ eller „Konfigurer standardmappe“ til at vælge nye elementers udseende. Hver har sit eget stilbibliotek."
       ],
-      "note": "En forudindstilling ændrer udseende, ikke bogmærkets identitet, destination eller position.",
+      "note": "Forudindstillinger ændrer kun udseendet. Navne, adresser, mappeindhold og placeringer i gitteret forbliver uændrede.",
       "tip": "Gem et look, du kan lide, i udseendebiblioteket. Genbrug det på andre kort uden at ændre deres navne eller adresser."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Hvordan bruger jeg den samme plads på en anden computer?",
-      "searchTerms": "en anden computer; synkronisere enheder; synkronisering; sky; lokal synkronisering; stop synkronisering; deaktiver synkronisering; lokal tilstand",
+      "searchTerms": "en anden computer; synkronisere enheder; synkronisering; sky; lokal synkronisering; stop synkronisering; deaktiver synkronisering; lokal tilstand; Google Chrome; Microsoft Edge",
       "title": "Synkroniser på tværs af enheder",
       "summary": "Del din plads ved hjælp af browsersynkronisering.",
       "steps": [
-        "Log ind og aktiver udvidelsessynkronisering i din Google Chrome profil.",
+        "Log ind og aktiver udvidelsessynkronisering i din Google Chrome / Microsoft Edge profil.",
         "I Indstillinger → Synkronisering skal du vælge Synkroniseret og acceptere bekræftelsen. Skiftet træder i kraft med det samme: eksisterende synkroniserede bogmærker og indstillinger indlæses, eller dine gemte lokale data synkroniseres, hvis ingen eksisterer.",
-        "Brug den samme Google Chrome profil og udvidelse ID på den anden enhed. Tjek synkroniseringsstatus og ledig plads i panelet. Opbevar en separat fuld sikkerhedskopi, før du afinstallerer."
+        "Brug den samme Google Chrome / Microsoft Edge profil og udvidelse ID på den anden enhed. Tjek synkroniseringsstatus og ledig plads i panelet. Opbevar en separat fuld sikkerhedskopi, før du afinstallerer. Chrome og Edge synkroniserer hver for sig; brug samme browser og konto på alle enheder."
       ],
       "note": "Lokale filer, papirkurven og daglige tips hører til hver enhed. Synkronisering har lagergrænser; bruge alternative URL'er til lokale billeder og videoer. Hvis du vælger Lokal, bliver det også bedt om bekræftelse og træder i kraft med det samme, og de synkroniserede data opbevares.",
       "tip": "Synkronisering deler din plads på tværs af enheder, men lokale filer har brug for en alternativ URL. Se Indstillinger → Synkronisering."

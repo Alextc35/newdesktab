@@ -4,7 +4,8 @@ import {
   updateBookmarkFolder
 } from './folderActions.js';
 import { DEFAULT_FOLDER_STYLE } from '../../domain/folders/folderDefaults.js';
-import { validateFolderDraft } from '../../domain/folders/folderModel.js';
+import { DEFAULT_BOOKMARK_STYLE } from '../../domain/bookmarks/bookmarkDefaults.js';
+import { normalizeFolderPreset, validateFolderDraft } from '../../domain/folders/folderModel.js';
 import { t } from '../../platform/i18n/i18n.js';
 import { getState, getStorageMode, requirePersistence, subscribe } from '../../state/appStore.js';
 import { showAlert } from '../../shared/ui/alertModal.js';
@@ -27,11 +28,12 @@ import { createItemAppearanceEditor } from '../item-editor/itemAppearanceEditor.
 import { ensurePanelFits } from '../../shared/ui/viewportMode.js';
 import { applyFolderAppearance } from './folderAppearance.js';
 import { createFolderVisual } from './folderVisual.js';
+import { createPresetLibrary } from '../item-editor/presetLibrary.js';
 
 let initialized = false;
 let iconId = null;
 let iconColor = null;
-/** @type {'create'|'edit'|null} */
+/** @type {'create'|'edit'|'preset'|null} */
 let mode = null;
 let activeFolderId = null;
 let initialValue = null;
@@ -68,6 +70,8 @@ let imageController;
 let submitting = false;
 let appearanceEditor;
 let previewBookmarks = [];
+let applyPreset = null;
+let presetLibrary = null;
 
 export function initFolderEditorModal() {
   if (initialized) return;
@@ -212,7 +216,9 @@ export function openCreateFolder() {
 
   mode = 'create';
   activeFolderId = null;
-  initialValue = editableFolderValue({ ...DEFAULT_FOLDER_STYLE, name: '' });
+  initialValue = editableFolderValue({
+    ...DEFAULT_FOLDER_STYLE, ...getState().data.settings.folderDefault, name: ''
+  });
   populateForm(initialValue);
   setEditorTitle(modalTitle, 'folder.editor.createTitle', { creating: true });
   saveButton.textContent = t('buttons.add');
@@ -238,6 +244,12 @@ export function openFolderEditor(folderId) {
   setEditorTitle(modalTitle, 'folder.editor.title');
   saveButton.textContent = t('buttons.save');
   setCreateCompactMode(false);
+  presetLibrary = createPresetLibrary({
+    root: modal.querySelector('[data-folder-preset-library]'),
+    editable: false,
+    getPresets: () => getState().data.settings.folderPresets ?? [],
+    onApply: applyPresetToDraft
+  });
   prepareEditor();
 
   openModal('folder-editor', {
@@ -245,6 +257,41 @@ export function openFolderEditor(folderId) {
     onCancel: handleCancel,
     initialFocus: nameInput
   });
+}
+
+/** Edits new-folder appearance using the production folder preview and controls. */
+export function openFolderPresetEditor(preset, { onApply, getPresets, replacePresets, onPresetsChange } = {}) {
+  if (!initialized || !ensurePanelFits()) return;
+  if (typeof onApply !== 'function' || typeof getPresets !== 'function' || typeof replacePresets !== 'function') {
+    throw new TypeError('Folder preset editor requires apply and preset library callbacks.');
+  }
+  mode = 'preset';
+  activeFolderId = null;
+  applyPreset = onApply;
+  initialValue = editableFolderValue({ ...normalizeFolderPreset(preset), name: t('folder.editor.previewName') });
+  populateForm(initialValue);
+  setEditorTitle(modalTitle, 'settingsModal.folder.editorTitle');
+  saveButton.textContent = t('buttons.apply');
+  setCreateCompactMode(false);
+  presetLibrary = createPresetLibrary({
+    root: modal.querySelector('[data-folder-preset-library]'),
+    getPresets,
+    replacePresets,
+    getStyle: () => normalizeFolderPreset(currentValue()),
+    onApply: applyPresetToDraft,
+    onChange: onPresetsChange
+  });
+  prepareEditor();
+  openModal('folder-editor', {
+    onAccept: handleSave,
+    onCancel: handleCancel,
+    initialFocus: modal.querySelector('[role="tab"][aria-selected="true"]')
+  });
+}
+
+function applyPresetToDraft(style) {
+  populateForm({ ...currentValue(), ...normalizeFolderPreset(style) });
+  handleInput();
 }
 
 function populateForm(value) {
@@ -272,11 +319,21 @@ function fallbackOuterBackgroundColor() {
 }
 
 function prepareEditor() {
+  const presetMode = mode === 'preset';
+  const libraryVisible = presetMode || mode === 'edit';
+  const presetsTab = modal.querySelector('[data-tab="folder-editor-panel-presets"]');
+  const styleTab = modal.querySelector('[data-tab="folder-editor-panel-style"]');
+  if (presetMode) styleTab.before(presetsTab);
+  else styleTab.after(presetsTab);
+  modal.querySelector('[data-tab="folder-editor-panel-general"]').hidden = presetMode;
+  document.getElementById('folder-editor-panel-general').hidden = presetMode;
+  presetsTab.hidden = !libraryVisible;
+  document.getElementById('folder-editor-panel-presets').hidden = !libraryVisible;
   appearanceEditor?.refresh();
   setLocalImageSyncNoticeVisibility(imageUploadNotice, getStorageMode());
   clearErrors();
   syncStyleControls();
-  activateGeneralTab();
+  activateEditorTab(presetMode ? 'presets' : 'general');
   renderPreview();
   syncSaveButton();
   draftHistory.reset();
@@ -377,10 +434,11 @@ function renderPreview() {
 }
 
 function createFolderPreviewCard(folder) {
+  const isPresetPreview = mode === 'preset';
   const bookmarks = activeFolderId
     ? previewBookmarks.filter(bookmark => bookmark.folderId === activeFolderId)
-    : [];
-  const count = bookmarks.length;
+    : isPresetPreview ? [{ ...DEFAULT_BOOKMARK_STYLE, name: 'New DeskTab', url: '' }] : [];
+  const count = activeFolderId ? bookmarks.length : 0;
   const name = folder.name.trim() || t('folder.editor.previewName');
   const card = document.createElement('div');
   card.className = 'folder-editor-preview-card';
@@ -390,7 +448,9 @@ function createFolderPreviewCard(folder) {
 
   const content = document.createElement('div');
   content.className = 'folder-card-content';
-  content.append(createFolderVisual(folder, bookmarks));
+  content.append(createFolderVisual(folder, bookmarks, {
+    faviconUrl: isPresetPreview ? chrome.runtime.getURL('assets/icons/icon-128.png') : null
+  }));
 
   const caption = document.createElement('span');
   caption.className = 'folder-caption';
@@ -405,6 +465,10 @@ function createFolderPreviewCard(folder) {
 
 async function handleSave() {
   if (submitting) return;
+  if (mode === 'preset') {
+    await handlePresetSave();
+    return;
+  }
   if (mode === 'create') {
     await handleCreate();
     return;
@@ -426,6 +490,27 @@ async function handleSave() {
     closeFolderEditor();
   } catch {
     flashError('settingsModal.sync.status.error');
+  } finally {
+    submitting = false;
+    syncSaveButton();
+  }
+}
+
+async function handlePresetSave() {
+  if (!isDirty()) return;
+  const result = validateFolderDraft(currentValue());
+  if (!result.isValid) {
+    renderErrors(result.errors);
+    return;
+  }
+  submitting = true;
+  saveButton.disabled = true;
+  try {
+    await applyPreset(normalizeFolderPreset(result.value));
+    closeFolderEditor();
+  } catch (error) {
+    console.error('[FOLDER] Could not apply default folder style:', error);
+    flashError('flash.settings.folderDefaultError');
   } finally {
     submitting = false;
     syncSaveButton();
@@ -471,7 +556,8 @@ async function handleCreate() {
 async function handleCancel() {
   if (isDirty()) {
     const confirmed = await showAlert(t(
-      mode === 'create' ? 'alert.folder.createCancel' : 'alert.folder.cancel'
+      mode === 'preset' ? 'alert.settings.folder.cancel'
+        : mode === 'create' ? 'alert.folder.createCancel' : 'alert.folder.cancel'
     ), { type: 'confirm' });
     if (!confirmed) return false;
   }
@@ -511,22 +597,22 @@ function clearErrors() {
   }
 }
 
-function activateGeneralTab() {
+function activateEditorTab(tab) {
   for (const button of modal.querySelectorAll('.edit-bookmark-modal-tab-btn')) {
-    const active = button.dataset.tab === 'folder-editor-panel-general';
+    const active = button.dataset.tab === `folder-editor-panel-${tab}`;
     button.classList.toggle('active', active);
     button.setAttribute('aria-selected', String(active));
     button.tabIndex = active ? 0 : -1;
   }
   for (const panel of modal.querySelectorAll('.edit-bookmark-modal-tab-content')) {
-    panel.classList.toggle('is-hidden', panel.id !== 'folder-editor-panel-general');
+    panel.classList.toggle('is-hidden', panel.id !== `folder-editor-panel-${tab}`);
   }
 }
 
 function setCreateCompactMode(compact) {
   const isCreateMode = mode === 'create';
   const nextCompact = isCreateMode && compact;
-  if (nextCompact) activateGeneralTab();
+  if (nextCompact) activateEditorTab('general');
 
   modal.classList.toggle('is-add-compact', nextCompact);
   densityToggle.classList.toggle('is-hidden', !isCreateMode);
@@ -545,6 +631,9 @@ function setCreateCompactMode(compact) {
 }
 
 function closeFolderEditor() {
+  presetLibrary?.destroy();
+  presetLibrary = null;
+  applyPreset = null;
   draftHistory.reset();
   modal.classList.remove('is-add-compact');
   densityToggle.classList.add('is-hidden');

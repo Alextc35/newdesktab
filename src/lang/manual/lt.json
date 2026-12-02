@@ -329,7 +329,7 @@
         "Atidarykite poaplankius ir grįžkite naudodami Atgal arba naršymo kelį. Sąrašo redagavimo režimu pasirinkite eilutę ir naudokite Judėti aukštyn arba Judėti žemyn; Alt + ↑ / ↓ taip pat perkelia paryškintą eilutę.",
         "Redagavimo, ištrynimo ir perkėlimo valdikliai rodomi kiekvienos sąrašo eilutės dešinėje. Spustelėkite aplanko pavadinimą, kad jį pervardytumėte, arba jo išvaizdos valdiklį, kad pakeistumėte jo stilių."
       ],
-      "note": "Aplankai neturi fiksuoto elementų skaičiaus limito. Žymių ir poaplankių tvarka išsaugoma kartu. Aplanko perkėlimas, kopijavimas, trynimas ar atkūrimas apima visą jo pomedį; peržiūrėti ištrynimo patvirtinimus.",
+      "note": "Aplankai neturi fiksuoto elementų skaičiaus limito. Žymių ir poaplankių tvarka išsaugoma kartu. Aplanko perkėlimas, kopijavimas, trynimas ar atkūrimas apima visą jo pomedį; peržiūrėti ištrynimo patvirtinimus. Numatytasis aplankas: Nustatymai → Žymės → Konfigūruoti numatytąjį aplanką.",
       "tip": "Dideliuose aplankuose yra 54 elementų paieška ir puslapiai. Sąrašo redagavimo režimu pasirinkite eilutę ir naudokite Judėti aukštyn arba Judėti žemyn arba pažymėtoje eilutėje paspauskite Alt + ↑ / ↓."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Kaip pakartotinai panaudoti man patinkantį stilių?",
       "searchTerms": "išsaugoti stilių; pakartotinio naudojimo išvaizda; numatytieji stiliai; iš anksto nustatyta biblioteka; taikyti stilių",
       "title": "Pakartotinai naudokite pasirodymus",
-      "summary": "Išsaugokite išvaizdą ir pritaikykite jį kitoms žymėms.",
+      "summary": "Išsaugokite žymių ir aplankų stilius ir naudokite juos pakartotinai.",
       "steps": [
         "Atidarykite redaktoriaus biblioteką, kad pasirinktumėte išvaizdą iš turimos kolekcijos.",
         "Išsaugokite tinkintą išvaizdą kaip išankstinį nustatymą, kad galėtumėte pakartotinai naudoti jos spalvas, tekstą ir piktogramą nekopijuodami žymės pavadinimo ar adreso.",
-        "Skiltyje Nustatymai → Žymės sukonfigūruokite numatytąją naujų žymių išvaizdą. Pasirinkimo juosta gali pritaikyti ją suderinamiems elementams."
+        "Skiltyje Nustatymai → Žymės naudokite „Konfigūruoti numatytąją žymę“ arba „Konfigūruoti numatytąjį aplanką“, kad pasirinktumėte naujų elementų išvaizdą. Kiekvienas turi atskirą stilių biblioteką."
       ],
-      "note": "Išankstinis nustatymas pakeičia išvaizdą, o ne žymės tapatybę, paskirties vietą ar vietą.",
+      "note": "Išankstiniai nustatymai keičia tik išvaizdą. Pavadinimai, adresai, aplankų turinys ir vietos tinklelyje nesikeičia.",
       "tip": "Išsaugokite jums patinkančią išvaizdą išvaizdos bibliotekoje. Pakartotinai naudokite jį kitose kortelėse nekeisdami jų vardų ar adresų."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Kaip panaudoti tą pačią vietą kitame kompiuteryje?",
-      "searchTerms": "kitas kompiuteris; sinchronizuoti įrenginius; sinchronizavimas; debesis; vietinis sinchronizavimas; sustabdyti sinchronizavimą; išjungti sinchronizavimą; vietinis režimas",
+      "searchTerms": "kitas kompiuteris; sinchronizuoti įrenginius; sinchronizavimas; debesis; vietinis sinchronizavimas; sustabdyti sinchronizavimą; išjungti sinchronizavimą; vietinis režimas; Google Chrome; Microsoft Edge",
       "title": "Sinchronizuoti įrenginiuose",
       "summary": "Bendrinkite savo erdvę naudodami naršyklės sinchronizavimą.",
       "steps": [
-        "Prisijunkite ir įgalinkite plėtinių sinchronizavimą savo Google Chrome profilyje.",
+        "Prisijunkite ir įgalinkite plėtinių sinchronizavimą savo Google Chrome / Microsoft Edge profilyje.",
         "Skiltyje Nustatymai → Sinchronizavimas pasirinkite Sinchronizuoti ir priimkite patvirtinimą. Perjungimas įsigalioja iš karto: esamos sinchronizuotos žymės ir nustatymai įkeliami arba išsaugoti vietiniai duomenys sinchronizuojami, jei jų nėra.",
-        "Kitame įrenginyje naudokite tą patį Google Chrome profilį ir plėtinį ID. Patikrinkite sinchronizavimo būseną ir laisvą vietą skydelyje. Prieš pašalindami padarykite atskirą visą atsarginę kopiją."
+        "Kitame įrenginyje naudokite tą patį Google Chrome / Microsoft Edge profilį ir plėtinį ID. Patikrinkite sinchronizavimo būseną ir laisvą vietą skydelyje. Prieš pašalindami padarykite atskirą visą atsarginę kopiją. Chrome ir Edge sinchronizuojami atskirai; visuose įrenginiuose naudokite tą pačią naršyklę ir paskyrą."
       ],
       "note": "Vietiniai failai, šiukšliadėžė ir kasdieniai patarimai priklauso kiekvienam įrenginiui. Sinchronizavimas turi saugojimo apribojimus; vietiniams vaizdams ir vaizdo įrašams naudoti alternatyvius URL. Pasirinkus Vietinis, taip pat prašoma patvirtinimo ir jis įsigalioja nedelsiant, o sinchronizuoti duomenys išsaugomi.",
       "tip": "Sinchronizuojant dalijamasi vieta visuose įrenginiuose, tačiau vietiniams failams reikia alternatyvaus URL. Žr. Nustatymai → Sinchronizavimas."

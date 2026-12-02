@@ -329,7 +329,7 @@
         "Odprite podmape in uporabite Nazaj ali drobtinico za vrnitev. V načinu urejanja seznama izberite vrstico in uporabite Premakni se navzgor ali Premakni se navzdol; Alt + ↑ / ↓ premakne tudi izbrano vrstico.",
         "Kontrolniki za urejanje, brisanje in premikanje se prikažejo na desni strani vsake vrstice seznama. Kliknite ime mape, da jo preimenujete, ali njen nadzor videza, da spremenite njen slog."
       ],
-      "note": "Mape nimajo fiksne omejitve števila elementov. Vrstni red zaznamkov in podmap se shrani skupaj. Premikanje, podvajanje, brisanje ali obnavljanje mape vključuje njeno celotno poddrevo; preglejte potrditve izbrisa.",
+      "note": "Mape nimajo fiksne omejitve števila elementov. Vrstni red zaznamkov in podmap se shrani skupaj. Premikanje, podvajanje, brisanje ali obnavljanje mape vključuje njeno celotno poddrevo; preglejte potrditve izbrisa. Privzeta mapa: nastavitve → Zaznamki → Konfigurirajte privzeto mapo.",
       "tip": "Velike mape imajo iskanje in strani z 54 elementov. V načinu urejanja seznama izberite vrstico in uporabite Premakni se navzgor ali Premakni se navzdol ali pritisnite Alt + ↑ / ↓ v izbrani vrstici."
     },
     "workspaces": {
@@ -388,13 +388,13 @@
       "question": "Kako ponovno uporabim slog, ki mi je všeč?",
       "searchTerms": "prihranite slog; videz ponovne uporabe; privzeti slogi; prednastavljena knjižnica; uporabite slog",
       "title": "Ponovno uporabite videze",
-      "summary": "Shranite videz in ga uporabite za druge zaznamke.",
+      "summary": "Shranite sloge zaznamkov in map ter jih znova uporabite.",
       "steps": [
         "Odprite urednikovo knjižnico, da izberete videz iz razpoložljive zbirke.",
         "Shranite videz po meri kot prednastavitev, da znova uporabite njegove barve, besedilo in ikono, ne da bi kopirali ime ali naslov zaznamka.",
-        "V Nastavitve → Zaznamki konfigurirajte privzeti videz novih zaznamkov. Izbirna vrstica ga lahko uporabi za združljive elemente."
+        "V nastavitve → Zaznamki uporabite »Konfigurirajte privzeti zaznamek« ali »Konfigurirajte privzeto mapo«, da izberete videz novih elementov. Vsak ima svojo knjižnico slogov."
       ],
-      "note": "Prednastavitev spremeni videz, ne identitete, cilja ali položaja zaznamka.",
+      "note": "Prednastavitve spreminjajo samo videz. Imena, naslovi, vsebina map in položaji v mreži ostanejo nespremenjeni.",
       "tip": "Shranite videz, ki vam je všeč, v knjižnico videza. Ponovno ga uporabite na drugih karticah, ne da bi spremenili njihova imena ali naslove."
     },
     "wallpapers": {
@@ -464,13 +464,13 @@
     },
     "sync": {
       "question": "Kako uporabim isti prostor na drugem računalniku?",
-      "searchTerms": "drug računalnik; sinhronizirati naprave; sinhronizacija; oblak; lokalna sinhronizacija; zaustavitev sinhronizacije; onemogoči sinhronizacijo; lokalni način",
+      "searchTerms": "drug računalnik; sinhronizirati naprave; sinhronizacija; oblak; lokalna sinhronizacija; zaustavitev sinhronizacije; onemogoči sinhronizacijo; lokalni način; Google Chrome; Microsoft Edge",
       "title": "Sinhronizirajte med napravami",
       "summary": "Delite svoj prostor s sinhronizacijo brskalnika.",
       "steps": [
-        "Prijavite se in omogočite sinhronizacijo razširitev v svojem profilu Google Chrome.",
+        "Prijavite se in omogočite sinhronizacijo razširitev v svojem profilu Google Chrome / Microsoft Edge.",
         "V Nastavitve → Sinhronizacija izberite Sinhronizirano in sprejmite potrditev. Preklop začne veljati takoj: naložijo se obstoječi sinhronizirani zaznamki in nastavitve ali pa se sinhronizirajo vaši shranjeni lokalni podatki, če ne obstajajo.",
-        "Uporabite isti profil Google Chrome in razširitev ID v drugi napravi. Preverite stanje sinhronizacije in razpoložljiv prostor na plošči. Pred odstranitvijo shranite ločeno popolno varnostno kopijo."
+        "Uporabite isti profil Google Chrome / Microsoft Edge in razširitev ID v drugi napravi. Preverite stanje sinhronizacije in razpoložljiv prostor na plošči. Pred odstranitvijo shranite ločeno popolno varnostno kopijo. Chrome in Edge se sinhronizirata ločeno; v vseh napravah uporabljajte isti brskalnik in račun."
       ],
       "note": "Lokalne datoteke, koš in dnevni nasveti pripadajo vsaki napravi. Sinhronizacija ima omejitve prostora za shranjevanje; uporabite alternativne URL-je za lokalne slike in videoposnetke. Izbira Lokalno zahteva tudi potrditev in začne veljati takoj, sinhronizirani podatki pa ostanejo shranjeni.",
       "tip": "Sinhronizacija deli vaš prostor med napravami, vendar lokalne datoteke potrebujejo alternativni URL. Glejte Nastavitve → Sinhronizacija."

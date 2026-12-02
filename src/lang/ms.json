@@ -13,7 +13,7 @@
     "success": "{{count}} penanda halaman dan {{folders}} folder diimport.",
     "empty": "Tiada penanda halaman ditemui untuk diimport.",
     "error": "Tidak dapat mengimport penanda halaman anda. Cuba lagi atau pilih fail lain.",
-    "quotaError": "Penanda halaman ini melebihi Chrome Sync storan. Tukar kepada mod Tempatan dalam tetapan → Segerakkan, kemudian cuba lagi.",
+    "quotaError": "Penanda halaman ini melebihi Chrome / Edge Sync storan. Tukar kepada mod Tempatan dalam tetapan → Segerakkan, kemudian cuba lagi.",
     "unavailable": "Mengimport terus daripada Chrome tidak tersedia. Anda boleh mengimport fail penanda halaman HTML sebaliknya.",
     "chromeButton": "Import daripada Google Chrome",
     "htmlButton": "Import fail HTML",
@@ -39,6 +39,11 @@
     "mainFull": "Utama tidak mempunyai ruang kosong untuk penanda halaman ini. Kosongkan satu sel grid dan cuba lagi."
   },
   "releaseNotes": {
+    "v1_2_0": {
+      "title": "Folder lalai · Microsoft Edge",
+      "folders": "Pilih penampilan yang digunakan semasa mencipta folder baharu. Simpan gaya dan gunakan semula apabila menyediakan folder lalai.",
+      "sync": "Microsoft Edge menyegerakkan New DeskTab melalui Akaun Microsoft anda. New DeskTab tidak menjalankan pelayan penyegerakannya sendiri. Log masuk dan dayakan penyegerakan sambungan dalam profil Microsoft Edge anda."
+    },
     "v1_1_2": {
       "title": "Segerakkan tanpa menukar mod",
       "sync": "Perubahan yang diterima melalui Chrome Sync kini memuat semula tab New DeskTab tanpa beralih kepada Setempat dan kembali kepada Penyegerakan.",
@@ -124,13 +129,13 @@
       },
       "style": {
         "title": "Jadikan ia berasa seperti anda.",
-        "body": "Dalam Tetapan → [[wallpapers|Tema]], pilih warna, imej atau latar belakang video dan putar kertas dinding kegemaran anda. Dalam Tetapan → [[sync|Penyegerakan]], segerakkan ruang anda merentas peranti menggunakan akaun yang dilog masuk ke profil Chrome anda.",
+        "body": "Dalam Tetapan → [[wallpapers|Tema]], pilih warna, imej atau latar belakang video dan putar kertas dinding kegemaran anda. Dalam Tetapan → [[sync|Penyegerakan]], segerakkan ruang anda merentas peranti menggunakan akaun yang dilog masuk ke profil Google Chrome / Microsoft Edge anda.",
         "hint": "Tambahkan [[clock|jam]] daripada + → Widget. Anda juga boleh menyesuaikan [[appearance|penampilan]] folder anda."
       },
       "ready": {
         "title": "Anda tahu perkara penting.",
         "body": "Tekan [[search|/]] untuk mencari penanda halaman. Gunakan anak panah [[history|buat asal dan buat semula]] untuk memulihkan perubahan; penanda halaman yang dipadam pergi ke [[trash|tong kitar semula]].",
-        "hint": "Perubahan disimpan secara automatik. Dalam Tetapan, eksport [[backup|sandaran]] atau dayakan Google Chrome [[sync|penyegerakan]] pilihan."
+        "hint": "Perubahan disimpan secara automatik. Dalam Tetapan, eksport [[backup|sandaran]] atau dayakan Google Chrome / Microsoft Edge [[sync|penyegerakan]] pilihan."
       }
     }
   },
@@ -400,6 +405,8 @@
       "moved": "Item dialihkan ke ruang kerja yang dipilih"
     },
     "settings": {
+      "folderDefaultSaved": "Penampilan folder lalai telah disimpan.",
+      "folderDefaultError": "Tidak dapat menyimpan penampilan folder lalai.",
       "saved": "Tetapan disimpan",
       "bookmarkDefaultSaved": "Penanda halaman penampilan lalai disimpan",
       "bookmarkDefaultError": "Tidak dapat menyimpan penampilan penanda halaman lalai",
@@ -479,6 +486,9 @@
       "cancel": "Buang perubahan tong kitar semula?"
     },
     "settings": {
+      "folder": {
+        "cancel": "Buang perubahan pada penampilan folder lalai?"
+      },
       "cancel": "Buang perubahan tetapan?",
       "reset": "Tetapkan semula semua tetapan? Penanda halaman tidak akan dipadamkan.",
       "deleteAllData": "Padamkan semua data NewDeskTab setempat daripada peranti ini? Penanda halaman, folder, widget, tetapan, item tong kitar semula, imej tempatan dan video tempatan akan dipadamkan secara kekal. Data awan tidak akan diubah. Jika Penyegerakan aktif, peranti ini akan bertukar kepada Setempat dahulu. Tindakan ini tidak boleh dibuat asal.",
@@ -777,6 +787,16 @@
       "help": "Tolong",
       "information": "Maklumat"
     },
+    "folder": {
+      "title": "Folder lalai",
+      "description": "Pilih penampilan yang digunakan semasa mencipta folder baharu.",
+      "configure": "Konfigurasikan folder lalai",
+      "editorTitle": "Penampilan folder lalai",
+      "presets": {
+        "title": "Pustaka gaya",
+        "description": "Simpan gaya dan gunakan semula apabila menyediakan folder lalai."
+      }
+    },
     "general": {
       "title": "Umum",
       "subtitle": "tetapan",
@@ -835,6 +855,8 @@
       "synced": {
         "title": "disegerakkan",
         "description": "Tersedia dalam Google Chrome profil yang disambungkan ke akaun yang sama.",
+        "edgeDescription": "Tersedia dalam Microsoft Edge profil yang disambungkan ke akaun yang sama.",
+        "unavailableDescription": "Penyegerakan tidak tersedia dalam pelayar ini.",
         "tooltip": "Maklumat penyegerakan"
       },
       "compatibility": {
@@ -868,8 +890,9 @@
       },
       "browserSupport": {
         "chrome": "Google Chrome menyegerakkan New DeskTab melalui Akaun Google anda. New DeskTab tidak menjalankan pelayan penyegerakannya sendiri.",
+        "edge": "Microsoft Edge menyegerakkan New DeskTab melalui Akaun Microsoft anda. New DeskTab tidak menjalankan pelayan penyegerakannya sendiri. Log masuk dan dayakan penyegerakan sambungan dalam profil Microsoft Edge anda.",
         "brave": "Tidak tersedia dalam Brave: ia boleh menyimpan New DeskTab data dalam chrome.storage.sync, tetapi pada masa ini tidak menyebarkannya antara peranti.",
-        "unsupported": "Storan yang disegerakkan hanya tersedia di Google Chrome buat masa ini. Pelayar lain kekal dilumpuhkan sehingga sokongan merentas peranti disahkan."
+        "unsupported": "Penyegerakan tidak tersedia dalam pelayar ini."
       },
       "existingNotice": "Menerima suis kepada Disegerakkan memuatkan sebarang data disegerakkan yang telah wujud.",
       "deleteData": "Padamkan data yang disegerakkan",
