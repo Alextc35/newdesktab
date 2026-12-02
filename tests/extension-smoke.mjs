@@ -10,6 +10,9 @@ const extensionPath = process.env.NEWDESKTAB_EXTENSION_PATH
   ? resolve(process.env.NEWDESKTAB_EXTENSION_PATH)
   : fileURLToPath(new URL('..', import.meta.url));
 const manifest = JSON.parse(readFileSync(resolve(extensionPath, 'manifest.json'), 'utf8'));
+let page;
+const errors = [];
+const consoleErrors = [];
 const context = await chromium.launchPersistentContext('', {
   ...(executablePath ? { executablePath } : { channel: 'chromium' }),
   ...(loadThroughDevTools ? { ignoreDefaultArgs: ['--disable-extensions'] } : {}),
@@ -27,14 +30,12 @@ const context = await chromium.launchPersistentContext('', {
 try {
   // Use a fresh profile and keep the smoke check independent of image providers.
   await context.route(/^https?:/, route => route.abort());
-  const page = await context.newPage();
+  page = await context.newPage();
   if (loadThroughDevTools) {
     const session = await context.browser().newBrowserCDPSession();
     await session.send('Extensions.loadUnpacked', { path: extensionPath });
     await session.detach();
   }
-  const errors = [];
-  const consoleErrors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if (message.type() === 'error') consoleErrors.push(message.text());
@@ -67,11 +68,14 @@ try {
   await page.locator('#daily-tip').waitFor({ state: 'visible' });
   await page.evaluate(async () => {
     const { addBookmark } = await import('./features/bookmarks/bookmarkActions.js');
-    addBookmark({ name: 'Release smoke', url: 'https://smoke.internal', gx: 5, gy: 0 });
-  });
-  await page.waitForFunction(async () => {
-    const { getState } = await import('./state/appStore.js');
-    return getState().ui.persistence.status === 'saved';
+    const { requirePersistence } = await import('./state/appStore.js');
+    const bookmark = addBookmark({ name: 'Release smoke', url: 'https://smoke.internal', gx: 5, gy: 0 });
+    if (!bookmark) throw new Error('The smoke bookmark was rejected.');
+    await requirePersistence();
+    const { bookmarks } = await chrome.storage.local.get('bookmarks');
+    if (!bookmarks?.some(item => item.id === bookmark.id)) {
+      throw new Error('The smoke bookmark was not saved before reloading.');
+    }
   });
   await page.reload();
   await page.getByRole('link', { name: /Release smoke/ }).waitFor({ state: 'visible' });
@@ -304,6 +308,21 @@ try {
   assert.equal(consoleErrors.some(message => message.includes('[NewDeskTab] Could not initialize the page:')),
     false, `Startup errors: ${consoleErrors.join(' | ')}`);
   console.log(`Extension smoke passed: ${manifest.version}, new tab, folder editing, popup save, reload, shortcuts, ZIP video backup, local grid scroll and caption position.`);
+} catch (error) {
+  const state = await page?.evaluate(async () => {
+    const { getState } = await import('./state/appStore.js');
+    const { bookmarks } = await chrome.storage.local.get('bookmarks');
+    return {
+      persistence: getState().ui.persistence,
+      liveBookmarks: getState().data.bookmarks.map(item => item.name),
+      savedBookmarks: bookmarks?.map(item => item.name),
+      openModals: [...document.querySelectorAll('.is-open')].map(element => element.id)
+    };
+  }).catch(diagnosticError => ({ error: diagnosticError.message }));
+  console.error('Extension smoke diagnostics:', JSON.stringify({
+    extensionPath, url: page?.url(), errors, consoleErrors, state
+  }, null, 2));
+  throw error;
 } finally {
   await context.close();
 }

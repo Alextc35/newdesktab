@@ -130,42 +130,48 @@ export async function setState(partial, { recordHistory = true, debugTrace } = {
     };
     trace.mark('Data preparation');
 
-    try {
-      persistenceQueue = persistenceQueue
-        .catch(() => undefined)
-        .then(async () => {
-          trace.mark('Queue wait');
-          persistenceMode = storage.getMode();
-          try {
-            pendingPersistenceBase ??= structuredClone(prevState.data);
-            const result = await storage.commit(pendingPersistenceBase, dataToPersist);
-            pendingPersistenceBase = null;
-            if (result.rebased) {
-              // Keep operations queued locally since this snapshot was taken.
-              state.data = mergeChanges(dataToPersist, state.data, result.data);
-              clearBookmarkHistory();
-            }
-          } finally {
-            trace.mark('Storage write');
+    const queuedPersistence = persistenceQueue
+      .catch(() => undefined)
+      .then(async () => {
+        trace.mark('Queue wait');
+        persistenceMode = storage.getMode();
+        try {
+          pendingPersistenceBase ??= structuredClone(prevState.data);
+          const result = await storage.commit(pendingPersistenceBase, dataToPersist);
+          pendingPersistenceBase = null;
+          if (result.rebased) {
+            // Keep operations queued locally since this snapshot was taken.
+            state.data = mergeChanges(dataToPersist, state.data, result.data);
+            clearBookmarkHistory();
           }
-        });
+        } finally {
+          trace.mark('Storage write');
+        }
+      });
+    persistenceQueue = queuedPersistence;
 
-      await persistenceQueue;
-      state.ui.persistence = {
-        status: 'saved',
-        error: null,
-        updatedAt: Date.now()
-      };
+    try {
+      await queuedPersistence;
+      // Earlier writes must not mark later queued changes as saved.
+      if (persistenceQueue === queuedPersistence) {
+        state.ui.persistence = {
+          status: 'saved',
+          error: null,
+          updatedAt: Date.now()
+        };
+      }
 
       persisted = true;
     } catch (err) {
       persistenceError = err?.message || 'Storage persistence failed';
       console.error('[STORE] Storage persist failed:', err);
-      state.ui.persistence = {
-        status: 'error',
-        error: err?.message || 'Storage persistence failed',
-        updatedAt: Date.now()
-      };
+      if (persistenceQueue === queuedPersistence) {
+        state.ui.persistence = {
+          status: 'error',
+          error: err?.message || 'Storage persistence failed',
+          updatedAt: Date.now()
+        };
+      }
     }
   } else {
     trace.mark('Data preparation');

@@ -31,7 +31,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
       - run: npm run test:packaging
       - run: npm run package:all
       - name: Extract Store and development packages
@@ -45,12 +44,15 @@ jobs:
               with ZipFile(f'dist/newdesktab-{version}{suffix}.zip') as archive:
                   archive.extractall(target)
           PY
-      - run: npm run test:extension
+      - name: Smoke-test Store package
+        run: npm run test:extension
         env:
           NEWDESKTAB_EXTENSION_PATH: dist/unpacked-store
-      - run: npm run test:extension
+      - name: Smoke-test development package
+        run: npm run test:extension
         env:
           NEWDESKTAB_EXTENSION_PATH: dist/unpacked-dev
+      - run: npm run test:e2e
 
   promo-video:
     runs-on: ubuntu-latest

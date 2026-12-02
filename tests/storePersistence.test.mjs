@@ -91,3 +91,58 @@ test('consecutive queued failures retain all unsaved edits for one successful re
   assert.equal(data.settings.language, 'pt_BR');
   assert.deepEqual(data.bookmarks.map(item => item.name), ['Renamed', 'Renamed']);
 });
+
+for (const firstFailure of [false, true]) {
+  test(`an earlier ${firstFailure ? 'failed' : 'saved'} write cannot finish a pending edit`, async t => {
+    t.mock.method(console, 'error', () => {});
+    const nextWrite = controlDataWrites(t);
+    const language = firstFailure ? 'fr' : 'de';
+    const first = setState({ data: { settings: { ...getSettings(), language } } });
+    const finishFirst = await nextWrite();
+    const bookmark = {
+      id: `queued-${firstFailure ? 'failure' : 'success'}`,
+      name: 'Latest queued bookmark', url: 'https://queued.test', gx: 2, gy: 0
+    };
+    const second = setState({ data: { bookmarks: [...getState().data.bookmarks, bookmark] } });
+
+    finishFirst(firstFailure ? 'Storage quota exceeded' : null);
+    await first;
+    const finishSecond = await nextWrite();
+    const whilePending = {
+      persistence: getState().ui.persistence,
+      stored: data.bookmarks.some(item => item.id === bookmark.id)
+    };
+    finishSecond();
+    await second;
+    await requirePersistence();
+
+    assert.equal(whilePending.stored, false, 'the latest bookmark is still waiting for storage');
+    assert.equal(whilePending.persistence.status, 'saving');
+    assert.equal(whilePending.persistence.error, null);
+    assert.equal(getState().ui.persistence.status, 'saved');
+    assert.ok(data.bookmarks.some(item => item.id === bookmark.id));
+    assert.equal(data.settings.language, language);
+  });
+}
+
+/** Hold application writes at the browser-storage boundary until explicitly completed. */
+function controlDataWrites(t) {
+  const writes = [];
+  const waiters = [];
+  const originalSet = area.set;
+  t.mock.method(area, 'set', (items, callback) => {
+    if (!Object.hasOwn(items, 'bookmarks')) return originalSet(items, callback);
+    const finish = error => {
+      if (!error) return originalSet(items, callback);
+      chrome.runtime.lastError = { message: error };
+      callback?.();
+      chrome.runtime.lastError = null;
+    };
+    const waiting = waiters.shift();
+    if (waiting) waiting(finish);
+    else writes.push(finish);
+  });
+  return () => writes.length
+    ? Promise.resolve(writes.shift())
+    : new Promise(resolve => waiters.push(resolve));
+}
